@@ -50,7 +50,8 @@ h2{font-size:18px;font-weight:800;margin:26px 0 10px}
 .toast.on{transform:translate(-50%,0)}
 .inp{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;resize:vertical}
 .line{display:flex;gap:8px}.line .inp{flex:1;min-width:0}.line .btn{margin-bottom:8px}
-.acts{display:flex;gap:6px}
+.acts{display:flex;gap:6px;align-items:center}
+.inp.pts{width:64px;margin:0;text-align:center;padding:6px}
 .seg{display:flex;gap:4px;flex:none}
 .seg button{border:2px solid var(--line);background:none;color:var(--mute);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .seg button.l-plein[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -67,8 +68,8 @@ h2{font-size:18px;font-weight:800;margin:26px 0 10px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ================== À REMPLIR (voir le GUIDE, étape 4) ==================
-const SB_URL="https://aexbbisaygmqnlxaaiic.supabase.co";
-const SB_KEY="sb_publishable_errspQsYrA0pxEOui4YOsw_k6qtrmAI";
+const SB_URL="https://aexbbisaygmqnlxaaiic.supabase.co";   // ex. : https://abcdefgh.supabase.co
+const SB_KEY="sb_publishable_errspQsYrA0pxEOui4YOsw_k6qtrmAI";       // commence par sb_publishable_
 // =========================================================================
 const APP="Foyer Mazouz";
 const READY=/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(SB_URL)&&SB_KEY.length>20;
@@ -80,11 +81,13 @@ const TWO=[
  {id:"lave",n:"Machine à laver",ic:"🧺",s:1,e:3,end:"J’ai étendu le linge"},
  {id:"vais",n:"Lave-vaisselle",ic:"🍽️",s:1,e:3,end:"J’ai rangé la vaisselle"},
  {id:"seche",n:"Sèche-linge",ic:"👕",s:1,e:3,end:"J’ai plié et rangé le linge"}];
-const ONE=[
- {n:"Passer l’aspirateur",ic:"🧹",p:2},{n:"Sortir les poubelles",ic:"🗑️",p:1},{n:"Préparer le repas",ic:"🍳",p:4},
- {n:"Nettoyer la salle de bain",ic:"🚿",p:3},{n:"Emmener Mellina",ic:"🎒",p:2},{n:"Ramener Mellina",ic:"🏠",p:2},
- {n:"Faire les devoirs avec Mellina",ic:"✏️",p:2}];
-const PERSO=[{n:"J’ai rangé ma chambre",ic:"🛏️",p:1},{n:"J’ai fait mon lit",ic:"✨",p:1},{n:"J’ai fait mes devoirs",ic:"📚",p:1}];
+// Tâches par défaut (utilisées tant que la table « tasks » n'existe pas dans Supabase)
+const DEF_TASKS=[["Passer l’aspirateur","🧹",2,"maison"],["Sortir les poubelles","🗑️",1,"maison"],["Préparer le repas","🍳",4,"maison"],
+ ["Nettoyer la salle de bain","🚿",3,"maison"],["Emmener Mellina","🎒",2,"maison"],["Ramener Mellina","🏠",2,"maison"],
+ ["Faire les devoirs avec Mellina","✏️",2,"maison"],["J’ai rangé ma chambre","🛏️",1,"perso"],["J’ai fait mon lit","✨",1,"perso"],["J’ai fait mes devoirs","📚",1,"perso"]]
+ .map(([name,icon,points,kind],i)=>({id:"d"+i,name,icon,points,kind,parent_only:false,sort:i}));
+const TASKS=k=>(D.tasks.length?D.tasks:DEF_TASKS).filter(t=>t.kind===k).sort((a,b)=>(a.sort-b.sort)||(a.id>b.id?1:-1));
+const findTask=id=>(D.tasks.length?D.tasks:DEF_TASKS).find(t=>String(t.id)===String(id));
 const PLACES=[["frigo","🧊","Frigo"],["placard","🥫","Placard"],["congelo","❄️","Congélateur"],["autre","🧴","Maison"]];
 const LEVELS=[["plein","Plein"],["peu","Peu"],["plus","Plus"]];
 const SHOP_PTS=3; // points pour celui qui fait les courses (1 fois par sortie de 3 h)
@@ -93,8 +96,8 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const now=()=>new Date().toISOString();
 const norm=s=>String(s).toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const same=(a,b)=>{const x=norm(a),y=norm(b);return x===y||x+"s"===y||x===y+"s"||x+"x"===y||x===y+"x"};
-let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,closed=new Set(),MEMBERS=[];
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[]};
+let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(),MEMBERS=[];
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false};
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -109,8 +112,9 @@ const byName=(a,b)=>a.name.localeCompare(b.name,"fr");
 
 async function load(){
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  const r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member")]);
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles"].forEach((n,i)=>D[n]=r[i].data||[]);
+  const r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id")]);
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks"].forEach((n,i)=>D[n]=r[i].data||[]);
+  D.tasksErr=!!r[10].error;
   D.set=D.set[0]||{};
   MEMBERS=D.profiles.map(p=>p.member);
   if(first){D.outs.forEach(o=>{if(new Date(o.leave_at)<=Date.now())seen.add(o.id)});first=false}
@@ -143,6 +147,28 @@ function shop(m){
   v+=edit?`<h2>Ajouter un produit</h2><form id="fcat"><input class="inp" id="cname" placeholder="Nom du produit (ex. : Moutarde)" autocomplete="off" required><select class="inp" id="cplace">${PLACES.map(([k,ic,l])=>`<option value="${k}">${ic} ${l}</option>`).join("")}</select><button class="btn" style="width:100%">Ajouter à la maison</button></form><button class="btn ghost" data-edit="1" style="width:100%;margin-top:12px">Terminé</button>`
     :`<button class="btn ghost" data-edit="1" style="width:100%;margin-top:8px">✏️ Ajouter ou retirer des produits</button>`;
   return v;
+}
+// ---------- Panneau des parents : tâches et points
+function parentPanel(m){
+  let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2><h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>`<option>${esc(x)}</option>`).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`;
+  if(D.tasksErr)return v+`<h2>Les tâches</h2><div class="row wait"><div class="t">Pour modifier les tâches, lance d’abord le fichier <b>4_taches.sql</b> dans Supabase (SQL Editor).</div></div><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
+  [["maison","Tâches de la maison"],["perso","Points perso"]].forEach(([k,l])=>{
+    v+=`<h2>${l}</h2>`+TASKS(k).map(T=>R(esc(T.icon),esc(T.name),T.parent_only?"parents seulement":"",`<div class="acts"><input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div>`)).join("");
+  });
+  v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Type"><option value="maison">Tâche de la maison</option><option value="perso">Point perso</option></select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label><button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
+  return v;
+}
+async function taskAdd(){
+  const name=$("tname").value.trim(),points=parseInt($("tpts").value,10);
+  if(!name)return;if(!(points>=1&&points<=50)){toast("Points : entre 1 et 50");return}
+  await db(sb.from("tasks").insert({name,icon:$("ticon").value.trim()||"✅",points,kind:$("tkind").value,parent_only:$("tpar").checked}));
+  toast(`Tâche ajoutée : ${name}`);document.activeElement.blur();load();
+}
+async function bonus(){
+  const who=$("bwho").value,n=parseInt($("bpts").value,10),why=$("bwhy").value.trim();
+  if(!n){toast("Indique un nombre de points (ex. : 2 ou -2)");return}if(!why){toast("Dis pourquoi");return}
+  await db(sb.from("log").insert({member:who,label:`${n>0?"Bonus":"Retrait"} · ${why}`,points:n,kind:"f"}));
+  toast(`${n>0?"+":""}${n} pt${Math.abs(n)>1?"s":""} pour ${who}`);$("bpts").value="";$("bwhy").value="";document.activeElement.blur();load();
 }
 async function setLevel(p,l){
   if(!p||p.level===l)return;const o={level:l};
@@ -183,9 +209,10 @@ function render(){
     v+="<h2>Services</h2>"+D.sreq.filter(r=>r.to_member===m).map(r=>R("🤝",`Service demandé par ${esc(r.from_member)}`,`${esc(r.what)} · ${ago(r.created_at)}`,`<button class="btn sun" data-sdone="${r.id}">Rendu</button>`," wait")).join("");
     v+=my>0?`<div class="row"><span class="ic">🎟️</span><div class="t"><b>${my} point${my>1?"s":""} de service</b><span class="mute">1 point = 1 service à demander à quelqu’un</span></div></div><select class="inp" id="sto">${MEMBERS.filter(x=>x!==m).map(x=>`<option>${esc(x)}</option>`).join("")}</select><input class="inp" id="swhat" placeholder="Quel service ? (ex. : ranger ma chambre)"><button class="btn" data-sask="1">Utiliser 1 point</button>`:`<p class="mute">Pas de point de service pour l’instant. Le premier du classement en gagne 1 chaque semaine.</p>`;
     v+="<h2>Machines</h2>"+TWO.map(T=>{const p=W.some(w=>w.task===T.id);return R(T.ic,T.n,p?"déjà en cours":`+${T.s} pt au lancement, +${T.e} pour qui range`,`<button class="btn" data-start="${T.id}"${p?" disabled":""}>Lancer +${T.s}</button>`)}).join("");
-    v+="<h2>Tâches de la maison</h2>"+ONE.map((T,i)=>T.par&&!me.is_parent?"":R(T.ic,T.n,"",`<button class="btn" data-one="${i}">Fait +${T.p}</button>`)).join("");
+    v+="<h2>Tâches de la maison</h2>"+TASKS("maison").map(T=>T.parent_only&&!me.is_parent?"":R(esc(T.icon),esc(T.name),"",`<button class="btn" data-one="${T.id}">Fait +${T.points}</button>`)).join("");
     v+=`<p class="mute">Les courses se font dans l’onglet « Courses » : +${SHOP_PTS} pour celui qui les fait.</p>`;
-    v+=`<h2>Mes points perso</h2><p class="mute" style="margin:-4px 0 10px">Ils comptent aussi pour ton objectif de la semaine.</p>`+PERSO.map((T,i)=>R(T.ic,T.n,"",`<button class="btn ghost" data-perso="${i}">+${T.p}</button>`)).join("");
+    v+=`<h2>Mes points perso</h2><p class="mute" style="margin:-4px 0 10px">Ils comptent aussi pour ton objectif de la semaine.</p>`+TASKS("perso").map(T=>T.parent_only&&!me.is_parent?"":R(esc(T.icon),esc(T.name),"",`<button class="btn ghost" data-perso="${T.id}">+${T.points}</button>`)).join("");
+    if(me.is_parent)v+=tedit?parentPanel(m):`<button class="btn ghost" data-tedit="1" style="width:100%;margin-top:22px">✏️ Gérer les tâches et donner des points</button>`;
   }else if(tab==="shop"){
     v+=shop(m);
   }else if(tab==="rank"){
@@ -198,7 +225,7 @@ function render(){
     v+=`<h2>Mon emploi du temps</h2><p class="mute" style="margin:-4px 0 10px">Écris ce que tu fais chaque jour. Ça s’enregistre tout seul.</p>`+DAYS.map((d,i)=>`<label class="day"><span>${d}</span><input class="inp" data-day="${i}" value="${esc(mine[i]||"")}" placeholder="Ex. : école 8h–16h30"></label>`).join("");
     v+="<h2>Les emplois du temps de la famille</h2>"+MEMBERS.map(n=>{const sc=sch(n);return`<details class="row" style="display:block"><summary style="cursor:pointer"><b>${esc(n)}</b> <span class="mute">· aujourd’hui : ${esc(sc[td]||"pas rempli")}</span></summary>${DAYS.map((d,i)=>`<div class="mute" style="margin-top:6px"><b>${d}</b> : ${esc(sc[i]||"—")}</div>`).join("")}</details>`}).join("");
   }else{
-    v+="<h2>Qui a fait quoi</h2>"+D.log.slice(0,40).map(x=>R(x.kind==="p"?"🙋":"✅",esc(x.label),`${esc(x.member)} · ${ago(x.created_at)}`,`<b style="font-weight:800">+${x.points}</b>`)).join("");
+    v+="<h2>Qui a fait quoi</h2>"+D.log.slice(0,40).map(x=>R(x.kind==="p"?"🙋":"✅",esc(x.label),`${esc(x.member)} · ${ago(x.created_at)}`,`<b style="font-weight:800">${x.points>0?"+":""}${x.points}</b>`)).join("");
   }
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
   const TABS=[["do","À faire"],["shop",`Courses${free?` <span class="badge">${free}</span>`:""}`],["rank","Classement"],["plan","Planning"],["log","Historique"]];
@@ -226,13 +253,15 @@ async function add(label,points,kind){await db(sb.from("log").insert({member:me.
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b||!me||b.closest("form"))return;const d=b.dataset,m=me.member,val=i=>$(i).value.trim();
   try{
-    if(d.tab){tab=d.tab;edit=false;render()}
+    if(d.tab){tab=d.tab;edit=false;tedit=false;render()}
     else if(d.push){await pushClick()}
     else if(d.logout){await sb.auth.signOut();sb.removeAllChannels();me=null;render()}
     else if(d.start){const T=TWO.find(a=>a.id===d.start);await db(sb.from("waiting").insert({task:T.id,member:m}));await add(`${T.n} · lancé`,T.s,"f")}
     else if(d.end){const w=D.waiting.find(x=>x.id==d.end),T=TWO.find(a=>a.id===w.task);await db(sb.from("waiting").delete().eq("id",w.id));await add(`${T.n} · terminé`,T.e,"f")}
-    else if(d.one){const T=ONE[d.one];await add(T.n,T.p,"f")}
-    else if(d.perso){const T=PERSO[d.perso];await add(T.n,T.p,"p")}
+    else if(d.one){const T=findTask(d.one);if(T)await add(T.name,T.points,"f")}
+    else if(d.perso){const T=findTask(d.perso);if(T)await add(T.name,T.points,"p")}
+    else if(d.tedit){tedit=!tedit;render()}
+    else if(d.tdel){const T=findTask(d.tdel);if(T&&confirm(`Supprimer la tâche « ${T.name} » ?`)){await db(sb.from("tasks").delete().eq("id",T.id));toast("Tâche supprimée");load()}}
     else if(d.sask){const w=val("swhat"),to=$("sto").value,my=(D.svc.find(s=>s.member===m)||{}).points||0;if(!w){toast("Dis quel service tu demandes");return}if(my<1)return;await db(sb.from("service_points").update({points:my-1}).eq("member",m));await db(sb.from("service_requests").insert({from_member:m,to_member:to,what:w}));toast(`Service demandé à ${to}`);load()}
     else if(d.sdone){await db(sb.from("service_requests").delete().eq("id",d.sdone));toast("Merci ! Service rendu");load()}
     else if(d.out){const w=val("owhat"),hm=$("oat").value;if(!w){toast("Dis où tu vas");return}let at=new Date();if(hm){const p=hm.split(":"),t=new Date();t.setHours(+p[0],+p[1],0,0);if(t>at)at=t}await db(sb.from("outings").insert({member:m,what:w,back:$("oback").value||null,leave_at:at.toISOString()}));toast("Tout le monde est prévenu");load()}
@@ -247,13 +276,15 @@ document.addEventListener("click",async e=>{
     else if(d.del){const p=D.products.find(x=>x.id==d.del);if(p&&confirm(`Retirer « ${p.name} » de la liste de la maison ?`)){await db(sb.from("products").delete().eq("id",p.id));load()}}
   }catch(_){}
 });
-document.addEventListener("change",async e=>{const el=e.target;if(me&&el.dataset&&el.dataset.day!==undefined){try{await db(sb.from("schedule").upsert({member:me.member,day:+el.dataset.day,entry:el.value.trim()},{onConflict:"member,day"}));toast("Enregistré")}catch(_){}}});
+document.addEventListener("change",async e=>{const el=e.target;if(me&&el.dataset&&el.dataset.tpts){const n=parseInt(el.value,10);if(!(n>=1&&n<=50)){toast("Points : entre 1 et 50");return}try{await db(sb.from("tasks").update({points:n}).eq("id",el.dataset.tpts));toast("Points modifiés")}catch(_){}return}if(me&&el.dataset&&el.dataset.day!==undefined){try{await db(sb.from("schedule").upsert({member:me.member,day:+el.dataset.day,entry:el.value.trim()},{onConflict:"member,day"}));toast("Enregistré")}catch(_){}}});
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.place;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
 document.addEventListener("submit",async e=>{
   e.preventDefault();const id=e.target.id;
   try{
     if(id==="fadd"&&me)await quickAdd();
     else if(id==="fcat"&&me)await catAdd();
+    else if(id==="ftask"&&me)await taskAdd();
+    else if(id==="fbonus"&&me)await bonus();
     else if(id==="lg"){const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(error){$("err").textContent="E-mail ou mot de passe incorrect.";return}start()}
   }catch(_){}
 });
