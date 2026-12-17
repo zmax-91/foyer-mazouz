@@ -37,7 +37,7 @@ h2{font-size:18px;font-weight:800;margin:26px 0 10px}
 .taken{opacity:.75}
 .tabs{display:flex;gap:2px;margin-top:24px;border-bottom:2px solid var(--line)}
 .tabs button{flex:1;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 0;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
-@media (max-width:380px){.tabs button{font-size:12.5px}main{padding-left:12px;padding-right:12px}}
+@media (max-width:380px){.tabs button{font-size:10.5px}main{padding-left:12px;padding-right:12px}}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--teal)}
 .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;line-height:20px}
 .rank{display:flex;align-items:center;gap:12px;margin-bottom:10px}
@@ -59,6 +59,28 @@ h2{font-size:18px;font-weight:800;margin:26px 0 10px}
 .seg button.l-plus[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
 .grp{margin-bottom:10px}.grp summary{cursor:pointer;padding:8px 2px;font-size:17px;list-style-position:inside}
 .grp .row{padding:10px 12px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;padding:8px 0 6px;position:relative}
+.tabs .ti{font-size:20px;line-height:1.1}
+.tabs .badge{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;line-height:18px;font-size:11px;padding:0 5px}
+.seg2{display:flex;background:var(--line);border-radius:12px;padding:3px;margin:18px 0 4px}
+.seg2 button{flex:1;border:0;background:none;font:inherit;font-weight:700;padding:8px;border-radius:10px;color:var(--mute);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.todo{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;border-left:6px solid var(--line)}
+.todo.u1{border-left-color:var(--coral)}.todo.u2{border-left-color:var(--sun)}.todo.u3{border-left-color:var(--ok)}
+.todo .hd{display:flex;align-items:center;gap:10px}.todo .hd .t{flex:1;min-width:0}.todo .hd b{display:block;font-weight:700;overflow-wrap:anywhere}
+.todo .bar{height:8px;margin:10px 0 2px}
+.steps label{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.steps input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.steps .ok{text-decoration:line-through;color:var(--mute)}
+.late{color:var(--coral);font-weight:700}
+details.more summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px;margin-top:8px}
+details.more[open] summary{margin-bottom:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.chips button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.idea{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.idea p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.box{background:var(--card);border-radius:16px;padding:14px;margin-top:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -96,12 +118,12 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const now=()=>new Date().toISOString();
 const norm=s=>String(s).toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const same=(a,b)=>{const x=norm(a),y=norm(b);return x===y||x+"s"===y||x===y+"s"||x+"x"===y||x===y+"x"};
-let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(),MEMBERS=[];
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false};
+let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="";
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false};
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-const busy=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");
+const busy=()=>{const a=document.activeElement;return!!a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="checkbox"};
 const wkStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
 const pts=m=>D.log.filter(x=>x.member===m&&new Date(x.created_at)>=wkStart()).reduce((a,x)=>a+x.points,0);
 const goal=m=>(D.goals.find(g=>g.member===m)||{}).goal||20;
@@ -112,9 +134,10 @@ const byName=(a,b)=>a.name.localeCompare(b.name,"fr");
 
 async function load(){
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  const r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id")]);
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks"].forEach((n,i)=>D[n]=r[i].data||[]);
-  D.tasksErr=!!r[10].error;
+  const r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false})]);
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas"].forEach((n,i)=>D[n]=r[i].data||[]);
+  D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;
+  D.todos.forEach(t=>{if(!Array.isArray(t.steps))t.steps=[]});
   D.set=D.set[0]||{};
   MEMBERS=D.profiles.map(p=>p.member);
   if(first){D.outs.forEach(o=>{if(new Date(o.leave_at)<=Date.now())seen.add(o.id)});first=false}
@@ -170,6 +193,110 @@ async function bonus(){
   await db(sb.from("log").insert({member:who,label:`${n>0?"Bonus":"Retrait"} · ${why}`,points:n,kind:"f"}));
   toast(`${n>0?"+":""}${n} pt${Math.abs(n)>1?"s":""} pour ${who}`);$("bpts").value="";$("bwhy").value="";document.activeElement.blur();load();
 }
+// ---------- Outils communs
+const URG={1:["🔴","Urgent"],2:["🟠","Normal"],3:["🟢","Pas pressé"]};
+const REP={day:"chaque jour",week:"chaque semaine",month:"chaque mois"};
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const dayDiff=s=>Math.round((new Date(s+"T12:00")-new Date(today()+"T12:00"))/864e5);
+const dueTxt=s=>{const n=dayDiff(s),f=new Date(s+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});return n<0?`<span class="late">en retard (${f})</span>`:n===0?`<span class="late">aujourd’hui</span>`:n===1?"pour demain":`pour ${f}`};
+const nextDate=(s,r)=>{const base=s&&dayDiff(s)>=0?s:today(),d=new Date(base+"T12:00");if(r==="day")d.setDate(d.getDate()+1);else if(r==="week")d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);return d.toISOString().slice(0,10)};
+const download=(f,c,t)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=f;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+const needSql=f=>`<div class="row wait" style="margin-top:16px"><div class="t">Pour utiliser cet onglet, lance d’abord le fichier <b>${f}</b> dans Supabase (SQL Editor).</div></div>`;
+const sortT=(a,b)=>{const la=a.due&&dayDiff(a.due)<0,lb=b.due&&dayDiff(b.due)<0;return(lb-la)||(a.urgency-b.urgency)||((a.due||"9999")<(b.due||"9999")?-1:(a.due||"9999")>(b.due||"9999")?1:0)||(a.id-b.id)};
+const myTodoAlerts=m=>D.todos.filter(t=>!t.done&&!t.is_template&&(t.scope==="perso"||t.assignee===m)&&(t.urgency===1||(t.due&&dayDiff(t.due)<=0))).length;
+
+// ---------- Onglet To-do
+function todoCard(t){
+  const n=t.steps.length,k=t.steps.filter(s=>s.d).length,pc=n?Math.round(k/n*100):0;
+  const sub=[URG[t.urgency][1],t.due?dueTxt(t.due):"",t.scope==="famille"?(t.assignee?"pour "+esc(t.assignee):"pour tout le monde"):"",t.repeat?"🔁 "+REP[t.repeat]:""].filter(Boolean).join(" · ");
+  return`<div class="todo u${t.urgency}"><div class="hd"><div class="t"><b>${esc(t.title)}</b><span class="mute">${sub}</span></div><button class="btn sm${n&&pc<100?" ghost":""}" data-tddone="${t.id}">Fini ✓</button></div>
+  ${n?`<div class="bar${pc===100?" done":""}"><i style="width:${pc}%"></i></div><div class="mute">${k} / ${n} étapes · ${pc} %</div>`:""}
+  <details class="more" data-todo="${t.id}"${openT.has(String(t.id))?" open":""}><summary>${n?"Étapes et options":"Options"}</summary>
+  ${n?`<div class="steps">${t.steps.map((s,i)=>`<label><input type="checkbox" data-step="${t.id}:${i}"${s.d?" checked":""}><span class="${s.d?"ok":""}">${esc(s.t)}</span></label>`).join("")}</div>`:""}
+  <form class="line" data-addstep="${t.id}" style="margin-top:8px"><input class="inp" placeholder="Ajouter une étape" autocomplete="off" aria-label="Nouvelle étape"><button class="btn ghost sm">＋</button></form>
+  <div class="line"><select class="inp" data-turg="${t.id}" aria-label="Urgence">${[1,2,3].map(u=>`<option value="${u}"${t.urgency===u?" selected":""}>${URG[u][0]} ${URG[u][1]}</option>`).join("")}</select><button class="btn ghost sm" data-tddel="${t.id}" aria-label="Supprimer la tâche" style="margin-bottom:8px">🗑️</button></div>
+  </details></div>`;
+}
+function todoTab(m){
+  if(D.todosErr)return needSql("5_lot1.sql");
+  let v=`<div class="seg2" role="group" aria-label="Quelle liste">${[["perso","🙋 Moi"],["famille","👨‍👩‍👧 Famille"]].map(([k,l])=>`<button data-tds="${k}" aria-pressed="${tdScope===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:2px 0 0">${tdScope==="perso"?"Visible par toi seul.":"Visible par toute la famille."}</p>`;
+  const all=D.todos.filter(t=>t.scope===tdScope),open=all.filter(t=>!t.done&&!t.is_template).sort(sortT),tpl=all.filter(t=>t.is_template).sort((a,b)=>a.title.localeCompare(b.title,"fr"));
+  const recent=all.filter(t=>t.done&&!t.is_template&&Date.now()-new Date(t.done_at)<7*864e5).sort((a,b)=>new Date(b.done_at)-new Date(a.done_at));
+  if(tdForm)v+=`<form id="ftodo" class="box"><input class="inp" id="tdt" placeholder="Quoi ? (ex. : Ranger le garage)" autocomplete="off" required>
+    <div class="line"><select class="inp" id="tdu" aria-label="Urgence"><option value="1">🔴 Urgent</option><option value="2" selected>🟠 Normal</option><option value="3">🟢 Pas pressé</option></select><input class="inp" id="tdd" type="date" aria-label="Pour quand (facultatif)"></div>
+    ${tdScope==="famille"?`<select class="inp" id="tda" aria-label="Pour qui"><option value="">👨‍👩‍👧 Pour tout le monde</option>${MEMBERS.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:""}
+    <textarea class="inp" id="tds" rows="4" placeholder="Étapes à cocher, une par ligne (facultatif)"></textarea>
+    <select class="inp" id="tdr" aria-label="Répétition"><option value="">Ne se répète pas</option><option value="day">🔁 Chaque jour</option><option value="week">🔁 Chaque semaine</option><option value="month">🔁 Chaque mois</option></select>
+    <label class="mute"><input type="checkbox" id="tdm"> Garder aussi comme modèle réutilisable</label>
+    <div class="line" style="margin-top:12px"><button type="button" class="btn ghost" data-tdnew="1">Annuler</button><button class="btn" style="flex:1">Ajouter</button></div></form>`;
+  else{
+    v+=`<button class="btn" data-tdnew="1" style="width:100%;margin-top:14px">＋ Nouvelle tâche</button>`;
+    if(tpl.length)v+=`<div class="line" style="margin-top:8px"><select class="inp" id="tplsel" aria-label="Modèle">${tpl.map(t=>`<option value="${t.id}">📋 ${esc(t.title)} (${t.steps.length} étapes)</option>`).join("")}</select><button class="btn ghost" data-tpluse="1">Utiliser</button></div>`;
+  }
+  v+=`<h2>À faire${open.length?` (${open.length})`:""}</h2>`+(open.length?open.map(todoCard).join(""):`<p class="mute">Rien à faire pour l’instant.</p>`);
+  if(recent.length)v+=`<h2>Terminées cette semaine</h2>`+recent.map(t=>R("✅",esc(t.title),`${t.done_by?esc(t.done_by)+" · ":""}${ago(t.done_at)}`,`<button class="btn ghost sm" data-tdre="${t.id}">Rouvrir</button>`)).join("");
+  if(tpl.length)v+=`<h2>Modèles</h2>`+tpl.map(t=>R("📋",esc(t.title),`${t.steps.length} étapes · ${esc(t.steps.map(s=>s.t).join(", ")).slice(0,90)}…`,`<button class="btn ghost sm" data-tddel="${t.id}" aria-label="Supprimer le modèle ${esc(t.title)}">🗑️</button>`)).join("");
+  return v;
+}
+const findTodo=id=>D.todos.find(t=>String(t.id)===String(id));
+const parseSteps=s=>s.split("\n").map(x=>x.replace(/^\s*[-•*]\s*/,"").trim()).filter(Boolean).map(t=>({t,d:false}));
+async function todoAdd(){
+  const m=me.member,title=$("tdt").value.trim();if(!title)return;
+  const row={title,scope:tdScope,owner:m,urgency:+$("tdu").value,due:$("tdd").value||null,assignee:tdScope==="famille"?($("tda").value||null):null,steps:parseSteps($("tds").value),repeat:$("tdr").value||null};
+  await db(sb.from("todos").insert(row));
+  if($("tdm").checked)await db(sb.from("todos").insert({...row,due:null,assignee:null,is_template:true}));
+  tdForm=false;toast("Tâche ajoutée");document.activeElement.blur();load();
+}
+async function todoDone(t){
+  const m=me.member;
+  await db(sb.from("todos").update({done:true,done_at:now(),done_by:m,steps:t.steps.map(s=>({...s,d:true}))}).eq("id",t.id));
+  if(t.repeat){const due=nextDate(t.due,t.repeat);await db(sb.from("todos").insert({title:t.title,scope:t.scope,owner:t.scope==="perso"?t.owner:m,assignee:t.assignee,urgency:t.urgency,due,steps:t.steps.map(s=>({t:s.t,d:false})),repeat:t.repeat}));toast(`Bravo ! Prochaine fois : ${new Date(due+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}`)}
+  else toast("Bravo, c’est terminé ! 🎉");
+  load();
+}
+async function stepToggle(id,i,val){
+  const t=findTodo(id);if(!t)return;const steps=t.steps.map((s,j)=>j===i?{...s,d:val}:s);t.steps=steps;
+  if(steps.length&&steps.every(s=>s.d))await todoDone(t);
+  else{await db(sb.from("todos").update({steps}).eq("id",t.id));load()}
+}
+
+// ---------- Onglet Idées (privé)
+const DEF_THEMES=["Si j’étais président","Idées d’applications","Divers"];
+const ideaThemes=()=>[...new Set(D.ideas.map(i=>i.theme).filter(Boolean).concat(DEF_THEMES))].sort((a,b)=>a.localeCompare(b,"fr"));
+function ideaTab(){
+  if(D.ideasErr)return needSql("5_lot1.sql");
+  const th=ideaThemes(),I=D.ideas;
+  let v=`<h2>Nouvelle idée</h2><form id="fidea"><textarea class="inp" id="itext" rows="3" placeholder="Note ton idée… (le micro 🎤 du clavier permet de dicter)" required></textarea><div class="line"><select class="inp" id="ith" aria-label="Thème"><option value="">📥 À trier plus tard</option>${th.map(t=>`<option${ideaTheme===t?" selected":""}>${esc(t)}</option>`).join("")}</select><button class="btn">Noter</button></div></form><p class="mute" style="margin-top:0">🔒 Visible par toi seul.</p>`;
+  const cnt=k=>I.filter(i=>k==="all"||(k===""?!i.theme:i.theme===k)).length;
+  const chips=[["all","Toutes"],["","📥 À trier"],...th.filter(t=>cnt(t)).map(t=>[t,t])];
+  v+=`<h2>Mes idées (${I.length})</h2><input class="inp" id="iq" type="search" placeholder="🔎 Rechercher dans mes idées" value="${esc(ideaQ)}" autocomplete="off"><div class="chips" role="group" aria-label="Thèmes">${chips.map(([k,l])=>`<button data-ith="${esc(k)}" aria-pressed="${ideaTheme===k}">${esc(l)} · ${cnt(k)}</button>`).join("")}</div>`;
+  const L=I.filter(i=>ideaTheme==="all"||(ideaTheme===""?!i.theme:i.theme===ideaTheme)),q=norm(ideaQ);
+  v+=`<datalist id="thl">${th.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>`;
+  v+=L.length?L.map(i=>{const hay=norm(i.body+" "+(i.theme||""));return`<div class="idea" data-q="${esc(hay)}"${q&&!hay.includes(q)?' style="display:none"':""}><p>${esc(i.body)}</p><span class="mute">${i.theme?esc(i.theme):"📥 À trier"} · ${ago(i.created_at)}</span>
+    <details class="more" data-idea="${i.id}"${openI.has(String(i.id))?" open":""}><summary>Modifier ou classer</summary><form data-iedit="${i.id}"><textarea class="inp" rows="4" name="b" aria-label="Texte de l’idée">${esc(i.body)}</textarea><input class="inp" name="th" list="thl" value="${esc(i.theme||"")}" placeholder="Thème (vide = à trier)" autocomplete="off" aria-label="Thème"><div class="line"><button type="button" class="btn ghost sm" data-idel="${i.id}" style="margin-bottom:8px">🗑️ Supprimer</button><button class="btn" style="flex:1;margin-bottom:8px">Enregistrer</button></div></form></details></div>`}).join(""):`<p class="mute">Aucune idée ici pour l’instant.</p>`;
+  if(I.length)v+=`<button class="btn ghost" data-iexp="1" style="width:100%;margin-top:12px">📄 Exporter mes idées (fichier texte)</button>`;
+  return v;
+}
+async function ideaAdd(){
+  const body=$("itext").value.trim();if(!body)return;
+  await db(sb.from("ideas").insert({owner:me.member,body,theme:$("ith").value||null}));
+  $("itext").value="";toast("Idée notée 💡");document.activeElement.blur();load();
+}
+async function ideaSave(id,f){
+  const body=f.elements.b.value.trim(),theme=f.elements.th.value.trim()||null;if(!body){toast("Le texte est vide");return}
+  await db(sb.from("ideas").update({body,theme,updated_at:now()}).eq("id",id));openI.delete(String(id));toast("Enregistré");document.activeElement.blur();load();
+}
+function ideaExport(){
+  const by={};D.ideas.forEach(i=>{(by[i.theme||"À trier"]??=[]).push(i)});
+  const txt=`Mes idées · ${me.member} · ${new Date().toLocaleDateString("fr-FR")}\n\n`+Object.keys(by).sort((a,b)=>a.localeCompare(b,"fr")).map(k=>`== ${k} ==\n`+by[k].map(i=>`- (${new Date(i.created_at).toLocaleDateString("fr-FR")}) ${i.body.replace(/\n/g,"\n  ")}`).join("\n")).join("\n\n")+"\n";
+  download(`mes-idees-${today()}.txt`,txt,"text/plain;charset=utf-8");
+}
+async function backupExport(){
+  toast("Préparation de la sauvegarde…");
+  const T=["profiles","log","waiting","service_points","service_requests","schedule","outings","goals","settings","products","tasks","todos","ideas"],out={app:APP,date:now(),par:me.member};
+  for(const t of T){const r=await sb.from(t).select("*");out[t]=r.error?null:r.data}
+  download(`foyer-mazouz-sauvegarde-${today()}.json`,JSON.stringify(out,null,1),"application/json");
+}
 async function setLevel(p,l){
   if(!p||p.level===l)return;const o={level:l};
   if(l==="plus"&&!p.need)Object.assign(o,{need:true,asked_by:me.member,asked_at:now(),taken_by:null,taken_at:null});
@@ -215,24 +342,29 @@ function render(){
     if(me.is_parent)v+=tedit?parentPanel(m):`<button class="btn ghost" data-tedit="1" style="width:100%;margin-top:22px">✏️ Gérer les tâches et donner des points</button>`;
   }else if(tab==="shop"){
     v+=shop(m);
+  }else if(tab==="todo"){
+    v+=todoTab(m);
+  }else if(tab==="idea"){
+    v+=ideaTab();
   }else if(tab==="rank"){
     v+="<h2>Objectif de chacun cette semaine</h2>"+(D.set.report?`<div class="row wait"><div class="t">${esc(D.set.report)}</div></div>`:"");
     v+=MEMBERS.map(n=>({n,p:pts(n),g:goal(n)})).sort((a,b)=>b.p-a.p).map((s,i)=>`<div class="rank"><span class="n">${i===0&&s.p>0?"👑 ":""}${esc(s.n)}</span><div class="bar${s.p>=s.g?" done":""}"><i style="width:${Math.min(100,s.p/s.g*100)}%"></i></div><span class="p">${s.p}/${s.g}</span></div>`).join("");
+    v+="<h2>Qui a fait quoi</h2>"+D.log.slice(0,40).map(x=>R(x.kind==="p"?"🙋":"✅",esc(x.label),`${esc(x.member)} · ${ago(x.created_at)}`,`<b style="font-weight:800">${x.points>0?"+":""}${x.points}</b>`)).join("");
+    if(me.is_parent)v+=`<button class="btn ghost" data-backup="1" style="width:100%;margin-top:16px">💾 Télécharger une sauvegarde de tout</button><p class="mute">Une copie est aussi faite automatiquement chaque dimanche dans Supabase.</p>`;
   }else if(tab==="plan"){
     const td=(new Date().getDay()+6)%7,nw=Date.now(),mine=sch(m);
     v+="<h2>Qui est sorti ?</h2>"+(D.outs.length?D.outs.map(o=>{const pl=new Date(o.leave_at)>nw;return R(pl?"🕒":"🚪",pl?`${esc(o.member)} sort dans ${Math.ceil((new Date(o.leave_at)-nw)/6e4)} min`:`${esc(o.member)} est sorti`,`${esc(o.what)}${o.back?` · retour vers ${esc(o.back)}`:""} · ${pl?`prévu à ${hhmm(o.leave_at)}`:ago(o.leave_at)}`,o.member===m?`<button class="btn sun" data-home="${o.id}">${pl?"Annuler":"Je suis rentré"}</button>`:""," wait")}).join(""):`<p class="mute">Tout le monde est à la maison.</p>`);
     v+=`<h2>Je préviens que je sors</h2><input class="inp" id="owhat" placeholder="Où tu vas ? (ex. : chez Inès, foot, courses)"><label class="mute" for="oat">Heure de départ (vide = je sors maintenant)</label><input class="inp" id="oat" type="time"><label class="mute" for="oback">Retour vers (facultatif)</label><div style="display:flex;gap:8px"><input class="inp" id="oback" type="time"><button class="btn" data-out="1" style="margin-bottom:8px">Je sors</button></div>`;
     v+=`<h2>Mon emploi du temps</h2><p class="mute" style="margin:-4px 0 10px">Écris ce que tu fais chaque jour. Ça s’enregistre tout seul.</p>`+DAYS.map((d,i)=>`<label class="day"><span>${d}</span><input class="inp" data-day="${i}" value="${esc(mine[i]||"")}" placeholder="Ex. : école 8h–16h30"></label>`).join("");
     v+="<h2>Les emplois du temps de la famille</h2>"+MEMBERS.map(n=>{const sc=sch(n);return`<details class="row" style="display:block"><summary style="cursor:pointer"><b>${esc(n)}</b> <span class="mute">· aujourd’hui : ${esc(sc[td]||"pas rempli")}</span></summary>${DAYS.map((d,i)=>`<div class="mute" style="margin-top:6px"><b>${d}</b> : ${esc(sc[i]||"—")}</div>`).join("")}</details>`}).join("");
-  }else{
-    v+="<h2>Qui a fait quoi</h2>"+D.log.slice(0,40).map(x=>R(x.kind==="p"?"🙋":"✅",esc(x.label),`${esc(x.member)} · ${ago(x.created_at)}`,`<b style="font-weight:800">${x.points>0?"+":""}${x.points}</b>`)).join("");
   }
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
-  const TABS=[["do","À faire"],["shop",`Courses${free?` <span class="badge">${free}</span>`:""}`],["rank","Classement"],["plan","Planning"],["log","Historique"]];
+  const ta=myTodoAlerts(m),bd=n=>n?`<span class="badge">${n}</span>`:"";
+  const TABS=[["do","🏠","Maison",""],["shop","🛒","Courses",bd(free)],["todo","✅","To-do",bd(ta)],["idea","💡","Idées",""],["plan","📅","Planning",""],["rank","🏆","Score",""]];
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button></h1>
   ${PUSH&&!pushOn?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
-  <section class="goal" aria-live="polite"><div class="big">${f}<small> / ${G} points cette semaine</small></div><div class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></div><div class="mute">${f>=G?`Objectif atteint, ${esc(m)} !`:`Encore ${G-f} points avant dimanche soir.`} Sinon : ${PENALTY}.</div></section>
-  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</div>${v}`;
+  ${tab==="do"||tab==="rank"?`<section class="goal" aria-live="polite"><div class="big">${f}<small> / ${G} points cette semaine</small></div><div class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></div><div class="mute">${f>=G?`Objectif atteint, ${esc(m)} !`:`Encore ${G-f} points avant dimanche soir.`} Sinon : ${PENALTY}.</div></section>`:""}
+  <div class="tabs" role="tablist">${TABS.map(([k,i,l,b])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}"><span class="ti" aria-hidden="true">${i}</span>${l}${b}</button>`).join("")}</div>${v}`;
 }
 
 // ---------- Notifications (désactivées tant que PUSH=false)
@@ -251,9 +383,9 @@ async function pushClick(){
 async function add(label,points,kind){await db(sb.from("log").insert({member:me.member,label,points,kind}));toast(`+${points} pt${points>1?"s":""} pour ${me.member} · ${label}`);load()}
 
 document.addEventListener("click",async e=>{
-  const b=e.target.closest("button");if(!b||!me||b.closest("form"))return;const d=b.dataset,m=me.member,val=i=>$(i).value.trim();
+  const b=e.target.closest("button");if(!b||!me||(b.closest("form")&&b.type!=="button"))return;const d=b.dataset,m=me.member,val=i=>$(i).value.trim();
   try{
-    if(d.tab){tab=d.tab;edit=false;tedit=false;render()}
+    if(d.tab){tab=d.tab;edit=false;tedit=false;tdForm=false;render();window.scrollTo(0,0)}
     else if(d.push){await pushClick()}
     else if(d.logout){await sb.auth.signOut();sb.removeAllChannels();me=null;render()}
     else if(d.start){const T=TWO.find(a=>a.id===d.start);await db(sb.from("waiting").insert({task:T.id,member:m}));await add(`${T.n} · lancé`,T.s,"f")}
@@ -273,11 +405,24 @@ document.addEventListener("click",async e=>{
     else if(d.buy){await buy(D.products.find(p=>p.id==d.buy))}
     else if(d.lvl){const [id,l]=d.lvl.split(":");await setLevel(D.products.find(p=>p.id==id),l)}
     else if(d.edit){edit=!edit;render()}
+    // To-do
+    else if(d.tds){tdScope=d.tds;tdForm=false;render()}
+    else if(d.tdnew){tdForm=!tdForm;render();if(tdForm)setTimeout(()=>$("tdt")&&$("tdt").focus(),50)}
+    else if(d.tddone){const t=findTodo(d.tddone);if(t)await todoDone(t)}
+    else if(d.tdre){await db(sb.from("todos").update({done:false,done_at:null,done_by:null}).eq("id",d.tdre));toast("Tâche rouverte");load()}
+    else if(d.tddel){const t=findTodo(d.tddel);if(t&&confirm(`Supprimer « ${t.title} »${t.is_template?" (modèle)":""} ?`)){await db(sb.from("todos").delete().eq("id",t.id));toast("Supprimé");load()}}
+    else if(d.tpluse){const t=findTodo($("tplsel").value);if(t){await db(sb.from("todos").insert({title:t.title,scope:t.scope,owner:m,urgency:t.urgency,steps:t.steps.map(s=>({t:s.t,d:false})),repeat:t.repeat}));toast(`« ${t.title} » ajoutée`);load()}}
+    // Idées
+    else if(d.ith!==undefined){ideaTheme=d.ith;render()}
+    else if(d.idel){const i=D.ideas.find(x=>String(x.id)===d.idel);if(i&&confirm("Supprimer définitivement cette idée ?")){await db(sb.from("ideas").delete().eq("id",i.id));toast("Idée supprimée");load()}}
+    else if(d.iexp){ideaExport()}
+    else if(d.backup){await backupExport()}
     else if(d.del){const p=D.products.find(x=>x.id==d.del);if(p&&confirm(`Retirer « ${p.name} » de la liste de la maison ?`)){await db(sb.from("products").delete().eq("id",p.id));load()}}
   }catch(_){}
 });
-document.addEventListener("change",async e=>{const el=e.target;if(me&&el.dataset&&el.dataset.tpts){const n=parseInt(el.value,10);if(!(n>=1&&n<=50)){toast("Points : entre 1 et 50");return}try{await db(sb.from("tasks").update({points:n}).eq("id",el.dataset.tpts));toast("Points modifiés")}catch(_){}return}if(me&&el.dataset&&el.dataset.day!==undefined){try{await db(sb.from("schedule").upsert({member:me.member,day:+el.dataset.day,entry:el.value.trim()},{onConflict:"member,day"}));toast("Enregistré")}catch(_){}}});
-document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.place;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
+document.addEventListener("change",async e=>{const el=e.target;if(me&&el.dataset&&el.dataset.step){const [id,i]=el.dataset.step.split(":");el.blur();try{await stepToggle(id,+i,el.checked)}catch(_){}return}if(me&&el.dataset&&el.dataset.turg){el.blur();try{await db(sb.from("todos").update({urgency:+el.value}).eq("id",el.dataset.turg));load()}catch(_){}return}if(me&&el.dataset&&el.dataset.tpts){const n=parseInt(el.value,10);if(!(n>=1&&n<=50)){toast("Points : entre 1 et 50");return}try{await db(sb.from("tasks").update({points:n}).eq("id",el.dataset.tpts));toast("Points modifiés")}catch(_){}return}if(me&&el.dataset&&el.dataset.day!==undefined){try{await db(sb.from("schedule").upsert({member:me.member,day:+el.dataset.day,entry:el.value.trim()},{onConflict:"member,day"}));toast("Enregistré")}catch(_){}}});
+document.addEventListener("toggle",e=>{const ds=e.target.dataset||{};if(ds.place)e.target.open?closed.delete(ds.place):closed.add(ds.place);if(ds.todo)e.target.open?openT.add(ds.todo):openT.delete(ds.todo);if(ds.idea)e.target.open?openI.add(ds.idea):openI.delete(ds.idea)},true);
+document.addEventListener("input",e=>{if(e.target.id==="iq"){ideaQ=e.target.value;const q=norm(ideaQ);document.querySelectorAll(".idea").forEach(c=>c.style.display=!q||c.dataset.q.includes(q)?"":"none")}});
 document.addEventListener("submit",async e=>{
   e.preventDefault();const id=e.target.id;
   try{
@@ -285,6 +430,10 @@ document.addEventListener("submit",async e=>{
     else if(id==="fcat"&&me)await catAdd();
     else if(id==="ftask"&&me)await taskAdd();
     else if(id==="fbonus"&&me)await bonus();
+    else if(id==="ftodo"&&me)await todoAdd();
+    else if(id==="fidea"&&me)await ideaAdd();
+    else if(e.target.dataset.addstep&&me){const inp=e.target.querySelector("input"),txt=inp.value.trim(),t=findTodo(e.target.dataset.addstep);if(txt&&t){await db(sb.from("todos").update({steps:[...t.steps,{t:txt,d:false}]}).eq("id",t.id));openT.add(String(t.id));inp.value="";inp.blur();load()}}
+    else if(e.target.dataset.iedit&&me)await ideaSave(e.target.dataset.iedit,e.target);
     else if(id==="lg"){const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(error){$("err").textContent="E-mail ou mot de passe incorrect.";return}start()}
   }catch(_){}
 });
