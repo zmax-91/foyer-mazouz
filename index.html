@@ -93,6 +93,11 @@ details.more[open] summary{margin-bottom:6px}
 .hd2{display:flex;align-items:center;gap:12px}.hd2 .t{flex:1;min-width:0}.hd2 b{display:block}
 .gift{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.gift input{width:20px;height:20px;accent-color:var(--teal)}.gift span{flex:1}.gift .ok{text-decoration:line-through;color:var(--mute)}
 .row a{color:var(--teal);font-weight:700}
+.mic{margin-bottom:8px;padding:8px 10px}
+.chip{display:inline-block;background:color-mix(in srgb,var(--sun) 22%,var(--card));border-radius:99px;padding:2px 10px;margin:2px 2px 0 0;font-size:13px;font-weight:700;color:var(--ink)}
+.appr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.appr .t{flex:1;min-width:0}.appr b{display:block}
+.appr img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--line);flex:none}
+.team .bar{margin:8px 0 4px}
 .off{background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -100,6 +105,7 @@ details.more[open] summary{margin-bottom:6px}
 <body>
 <main id="app"><p class="mute">Chargement…</p></main>
 <div class="toast" id="toast" role="status"></div>
+<input type="file" id="pfile" accept="image/*" capture="environment" hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ================== À REMPLIR (voir le GUIDE, étape 4) ==================
@@ -132,7 +138,7 @@ const now=()=>new Date().toISOString();
 const norm=s=>String(s).toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const same=(a,b)=>{const x=norm(a),y=norm(b);return x===y||x+"s"===y||x===y+"s"||x+"x"===y||x===y+"x"};
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false};
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -148,10 +154,11 @@ const byName=(a,b)=>a.name.localeCompare(b.name,"fr");
 async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans")])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due")])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans"].forEach((n,i)=>D[n]=r[i].data||[]);
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines"].forEach((n,i)=>D[n]=r[i].data||[]);
+  D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
   D.todos.forEach(t=>{if(!Array.isArray(t.steps))t.steps=[]});
@@ -223,7 +230,7 @@ function shop(m){
   let v=`<div class="seg2" role="group" aria-label="Vue">${[["list","🛒 Liste"],["menu","🍽️ Menu"]].map(([k,l])=>`<button data-shv="${k}" aria-pressed="${shopView===k}">${l}</button>`).join("")}</div>`;
   if(shopView==="menu")return v+menuView(m);
   const P=D.products,need=P.filter(p=>p.need).sort((a,b)=>(!!a.taken_by-!!b.taken_by)||byName(a,b)),free=need.filter(p=>!p.taken_by).length;
-  v+=`<h2>À racheter${need.length?` (${need.length})`:""}</h2><form id="fadd" class="line"><input class="inp" id="qadd" placeholder="Ajouter (ex. : 2 baguettes)" autocomplete="off" enterkeyhint="done"><button class="btn">Ajouter</button></form>`;
+  v+=`<h2>À racheter${need.length?` (${need.length})`:""}</h2><form id="fadd" class="line"><input class="inp" id="qadd" placeholder="Ajouter (ex. : 2 baguettes)" autocomplete="off" enterkeyhint="done">${micBtn("qadd")}<button class="btn">Ajouter</button></form>`;
   const rowNeed=p=>{
     const t=p.taken_by,mine=t===m;
     const sub=t?`${mine?"Tu le prends":esc(t)+" le prend"} · ${ago(p.taken_at)}`:p.asked_by?`demandé par ${esc(p.asked_by)} · ${ago(p.asked_at)}`:"";
@@ -380,6 +387,7 @@ function reminders(m){
   D.birthdays.forEach(b=>{const n=nextBday(b);if(n.days<=7)a.push(`🎂 Anniversaire de <b>${esc(b.name)}</b> ${n.days===0?"aujourd’hui !":n.days===1?"demain":`dans ${n.days} jours`}`)});
   const exp=D.products.filter(p=>p.place==="pharmacie"&&p.expires&&dayDiff(p.expires)<0).length;if(exp)a.push(`💊 ${exp} produit${exp>1?"s":""} de pharmacie périmé${exp>1?"s":""}`);
   const ol=D.loans.filter(l=>!l.back_at&&nw-new Date(l.created_at)>30*864e5);ol.forEach(l=>a.push(`🔁 ${esc(l.what)} ${l.direction==="prete"?"prêté à":"emprunté à"} ${esc(l.who)} depuis plus d’un mois`));
+  D.deadlines.forEach(x=>{const n=dayDiff(x.due);if(n<=30)a.push(`${DLC[x.category][0]} ${esc(x.title)} : ${n<0?`<span class="late">dépassée</span>`:n===0?"aujourd’hui":`dans ${n} jours`}`)});
   return a.length?`<div class="box remind"><b>📌 À ne pas oublier</b><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
 }
 function wall(m){
@@ -387,6 +395,112 @@ function wall(m){
   return`<h2>💬 Messages à la famille</h2><form id="fmsg" class="line"><input class="inp" id="mtext" placeholder="Ex. : je rentre tard ce soir" autocomplete="off" enterkeyhint="send" maxlength="300"><button class="btn">Envoyer</button></form>`+
     M.map(x=>R("💬",esc(x.body),`${esc(x.member)} · ${ago(x.created_at)}`,x.member===m?`<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer mon message">✕</button>`:"")).join("");
 }
+
+// ---------- Lot 4 : mode points, défi, boutique, badges, validation photo, échéances, position, dictée
+const PM=()=>D.set.points_mode!==false;
+const pp=n=>PM()?` +${n}`:"";
+const bal=n=>(D.wallet.find(w=>w.member===n)||{}).balance||0;
+let pendTask=null;const PH={};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micBtn=id=>SR?`<button type="button" class="btn ghost sm mic" data-mic="${id}" aria-label="Dicter à la voix">🎤</button>`:"";
+function listen(id){
+  const r=new SR();r.lang="fr-FR";r.interimResults=false;r.maxAlternatives=1;toast("🎤 Je t’écoute…");
+  r.onresult=async e=>{const t=e.results[0][0].transcript.trim();if(!t)return;
+    if(id==="qadd"){const parts=t.split(/,| et | puis /i).map(x=>x.trim()).filter(Boolean);for(const p of parts){$("qadd").value=p;await quickAdd()}}
+    else{const el=$(id);if(el){el.value=(el.value?el.value+" ":"")+t;el.focus()}}};
+  r.onerror=e=>toast(e.error==="not-allowed"?"Micro refusé : autorise-le dans les réglages":"Je n’ai pas compris, réessaie");
+  try{r.start()}catch(_){}
+}
+const dayKey=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+function streak(m){
+  const days=new Set(D.log.filter(x=>x.member===m&&x.points>0).map(x=>dayKey(x.created_at)));
+  let n=0;const d=new Date(today()+"T12:00");if(!days.has(today()))d.setDate(d.getDate()-1);
+  while(days.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n;
+}
+function badges(m){
+  const L=D.log.filter(x=>x.member===m&&x.points>0),c=re=>L.filter(x=>re.test(x.label)).length,b=[],s=streak(m);
+  if(s>=3)b.push(`🔥 ${s} jours d’affilée`);
+  if(c(/machine|linge|vaisselle|séche|sèche/i)>=5)b.push("🧺 Pro des machines");
+  if(c(/^Courses faites/)>=3)b.push("🛒 As des courses");
+  if(c(/repas/i)>=4)b.push("🍳 Chef");
+  if(c(/lit/i)>=5)b.push("🛏️ Lit impeccable");
+  if(c(/aspirateur|salle de bain|chambre/i)>=5)b.push("✨ Fée du ménage");
+  if(PM()&&pts(m)>=goal(m))b.push("⭐ Objectif atteint");
+  return b;
+}
+function teamBox(){
+  const g=D.set.team_goal;if(!g)return"";
+  const n=D.log.filter(x=>x.kind==="f"&&x.points>0&&new Date(x.created_at)>=wkStart()).length,pc=Math.min(100,Math.round(n/g*100));
+  return`<div class="box team"><b>🤝 Défi de la famille</b><div class="mute">${n} / ${g} tâches cette semaine${D.set.team_reward?` → ${esc(D.set.team_reward)}`:""}</div><div class="bar${n>=g?" done":""}"><i style="width:${pc}%"></i></div>${n>=g?`<b>Défi réussi ! 🎉</b>`:""}</div>`;
+}
+function approvals(m){
+  if(D.lot4Err)return"";
+  const mine=D.pending.filter(p=>p.member===m);
+  let v=mine.length&&!me.is_parent?`<div class="box"><b>⏳ En attente de validation</b>${mine.map(p=>`<div class="mute">${esc(p.label)} · ${ago(p.created_at)}</div>`).join("")}</div>`:"";
+  if(!me.is_parent)return v;
+  const P=D.pending,Q=D.redemptions.filter(x=>x.status==="demande");if(!P.length&&!Q.length)return v;
+  return v+`<div class="box remind"><b>✅ À valider</b>`+P.map(p=>`<div class="appr">${p.photo?`<img data-photo="${esc(p.photo)}" alt="Photo envoyée par ${esc(p.member)}">`:""}<div class="t"><b>${esc(p.member)} · ${esc(p.label)}</b><span class="mute">${p.photo?"":"sans photo · "}${PM()?`+${p.points} · `:""}${ago(p.created_at)}</span></div><div class="acts"><button class="btn ghost sm" data-pno="${p.id}" aria-label="Refuser">✕</button><button class="btn sm" data-pok="${p.id}">Valider</button></div></div>`).join("")
+    +Q.map(r=>`<div class="appr"><div class="t"><b>${esc(r.member)} veut : ${esc(r.reward)}</b><span class="mute">${r.cost} pts · tirelire : ${bal(r.member)} · ${ago(r.created_at)}</span></div><div class="acts"><button class="btn ghost sm" data-rno="${r.id}" aria-label="Refuser">✕</button><button class="btn sm" data-rok="${r.id}">Accepter</button></div></div>`).join("")+`</div>`;
+}
+function fillPhotos(){
+  document.querySelectorAll("img[data-photo]").forEach(async im=>{const k=im.dataset.photo;if(PH[k]){im.src=PH[k];return}
+    try{const {data}=await sb.storage.from("preuves").createSignedUrl(k,3600);if(data&&data.signedUrl){PH[k]=data.signedUrl;im.src=data.signedUrl}}catch(_){}});
+}
+async function shrink(file){
+  const img=await createImageBitmap(file),s=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",0.72));
+}
+async function doTask(T,kind){
+  if(T.validate&&!me.is_parent&&!D.lot4Err){
+    pendTask={T,kind};
+    if(confirm("Ajouter une photo pour montrer que c’est fait ?\n\nOK = prendre une photo · Annuler = envoyer sans photo"))$("pfile").click();
+    else await sendPending(null);
+    return;
+  }
+  await add(T.name,T.points,kind);
+}
+async function sendPending(file){
+  if(!pendTask)return;const {T,kind}=pendTask;let photo=null;
+  if(file){toast("Envoi de la photo…");try{const blob=await shrink(file);photo=`${norm(me.member).replace(/[^a-z0-9]/g,"")}-${Date.now()}.jpg`;const up=await sb.storage.from("preuves").upload(photo,blob,{contentType:"image/jpeg"});if(up.error){toast("Photo non envoyée : "+up.error.message);photo=null}}catch(_){photo=null;toast("Photo illisible, envoi sans photo")}}
+  await db(sb.from("pending").insert({member:me.member,label:T.name,points:T.points,kind,photo}));
+  pendTask=null;toast("Envoyé aux parents pour validation ⏳");load();
+}
+const rmPhoto=async k=>{if(k)try{await sb.storage.from("preuves").remove([k])}catch(_){}};
+function shopBox(m){
+  if(D.lot4Err)return"";
+  let v=`<h2>🐷 Tirelire</h2><p class="mute" style="margin:-4px 0 10px">Tous les points gagnés depuis le début, moins les récompenses.</p>`+MEMBERS.map(n=>R("🐷",esc(n),"",`<b>${bal(n)} pts</b>`)).join("");
+  v+=`<h2>🎁 Boutique</h2>`+(D.rewards.length?D.rewards.slice().sort((a,b)=>a.cost-b.cost).map(r=>{const ok=bal(m)>=r.cost;return R(esc(r.icon),esc(r.name),`${r.cost} pts`,`<button class="btn sm${ok?"":" ghost"}" data-redeem="${r.id}"${ok?"":" disabled"}>Échanger</button>`)}).join(""):`<p class="mute">Pas encore de récompense. Un parent peut en ajouter.</p>`);
+  const mine=D.redemptions.filter(x=>x.member===m).slice(0,5);
+  if(mine.length)v+=`<h2>Mes échanges</h2>`+mine.map(x=>R(x.status==="ok"?"✅":"⏳",esc(x.reward),`${x.cost} pts · ${x.status==="ok"?"accepté":"en attente d’un parent"} · ${ago(x.created_at)}`,"")).join("");
+  return v;
+}
+function parentExtras(){
+  if(D.lot4Err)return needSql("8_lot4.sql");
+  let v=`<h2>⚙️ Mode de la famille</h2><div class="seg2" role="group" aria-label="Mode">${[["1","🏆 Avec points"],["0","🙂 Sans points"]].map(([k,l])=>`<button data-pmode="${k}" aria-pressed="${(PM()?"1":"0")===k}">${l}</button>`).join("")}</div><p class="mute">${PM()?"Points, classement, tirelire et boutique visibles.":"Plus de points ni de classement : on coche, on remercie. Les points restent mémorisés si vous revenez en arrière."}</p>`;
+  v+=`<h2>🤝 Défi de la famille</h2><form id="fteam"><div class="line"><input class="inp" id="tgoal" type="number" inputmode="numeric" min="1" max="500" value="${D.set.team_goal||""}" placeholder="Nb de tâches" aria-label="Nombre de tâches par semaine" style="max-width:120px"><input class="inp" id="treward" value="${esc(D.set.team_reward||"")}" placeholder="Récompense (ex. : pizza samedi)" autocomplete="off"></div><button class="btn" style="width:100%">Enregistrer le défi</button></form><p class="mute">Vide = pas de défi. Compte toutes les tâches de la maison de la semaine.</p>`;
+  if(PM())v+=`<h2>🎁 Récompenses de la boutique</h2>`+D.rewards.slice().sort((a,b)=>a.cost-b.cost).map(r=>R(esc(r.icon),esc(r.name),`${r.cost} pts`,`<button class="btn ghost sm" data-rwdel="${r.id}" aria-label="Supprimer ${esc(r.name)}">🗑️</button>`)).join("")
+    +`<form id="frw" class="box"><div class="line"><input class="inp" id="rwic" placeholder="🎁" maxlength="4" style="max-width:64px;text-align:center" aria-label="Icône"><input class="inp" id="rwname" placeholder="Récompense (ex. : soirée jeux)" autocomplete="off" required></div><div class="line"><input class="inp" id="rwcost" type="number" inputmode="numeric" min="1" placeholder="Prix en points" required><button class="btn">Ajouter</button></div></form>`;
+  return v;
+}
+// Échéances
+const DLC={maison:["🏠","Maison"],voiture:["🚗","Voiture"],papiers:["📄","Papiers"],autre:["📌","Autre"]};
+const DL_SUG=[["Contrôle technique","voiture",24],["Révision de la voiture","voiture",12],["Assurance voiture","voiture",12],["Entretien de la chaudière","maison",12],["Piles des détecteurs de fumée","maison",12],["Assurance habitation","maison",12],["Ramonage","maison",12],["Carte d’identité","papiers",0],["Passeport","papiers",0],["Mutuelle","papiers",12]];
+function deadlinesView(){
+  if(D.dlErr)return needSql("8_lot4.sql");
+  const L=D.deadlines.slice().sort((a,b)=>a.due<b.due?-1:1);
+  let v=`<h2>⏰ Échéances</h2><p class="mute" style="margin:-4px 0 10px">Rappel dans « À ne pas oublier » 30 jours avant. 🚫 Jamais de numéro de papiers ici, seulement les dates.</p>`;
+  v+=L.length?L.map(d=>{const n=dayDiff(d.due);return R(DLC[d.category][0],esc(d.title),`<span class="${n<0?"late":n<=30?"warn":""}">${n<0?"dépassée depuis le":"le"} ${fmtDate(d.due)}</span>${d.repeat_months?` · 🔁 tous les ${d.repeat_months} mois`:""}${d.note?` · ${esc(d.note)}`:""}`,`<div class="acts"><button class="btn ghost sm" data-dldel="${d.id}" aria-label="Supprimer">🗑️</button><button class="btn sm" data-dldone="${d.id}">Fait</button></div>`)}).join(""):`<p class="mute">Aucune échéance notée.</p>`;
+  v+=`<form id="fdl" class="box"><b>Ajouter une échéance</b><div class="chips" style="margin-top:8px">${DL_SUG.map((x,i)=>`<button type="button" data-dlsug="${i}">${DLC[x[1]][0]} ${esc(x[0])}</button>`).join("")}</div>
+  <input class="inp" id="dlt" placeholder="Quoi ? (ex. : Contrôle technique)" autocomplete="off" required>
+  <div class="line"><select class="inp" id="dlc" aria-label="Catégorie">${Object.entries(DLC).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join("")}</select><input class="inp" id="dld" type="date" required aria-label="Date"></div>
+  <div class="line"><select class="inp" id="dlr" aria-label="Répétition"><option value="">Une seule fois</option>${[6,12,24,36,60,120].map(x=>`<option value="${x}">🔁 Tous les ${x>=12&&x%12===0?(x/12)+" an"+(x>12?"s":""):x+" mois"}</option>`).join("")}</select><input class="inp" id="dln" placeholder="Note (facultatif)" autocomplete="off"></div>
+  <button class="btn" style="width:100%">Ajouter</button></form>`;
+  return v;
+}
+// Position
+const mapUrl=(a,b)=>`https://www.google.com/maps/search/?api=1&query=${a},${b}`;
+const getPos=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)}),()=>res(null),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})});
 
 // ---------- Installation sur l'écran d'accueil
 let deferredPrompt=null;
@@ -405,18 +519,18 @@ function installBox(){
 }
 // ---------- Panneau des parents : tâches et points
 function parentPanel(m){
-  let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2><h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>`<option>${esc(x)}</option>`).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`;
+  let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2>${parentExtras()}${PM()?`<h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>`<option>${esc(x)}</option>`).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`:""}`;
   if(D.tasksErr)return v+`<h2>Les tâches</h2><div class="row wait"><div class="t">Pour modifier les tâches, lance d’abord le fichier <b>4_taches.sql</b> dans Supabase (SQL Editor).</div></div><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   [["maison","Tâches de la maison"],["perso","Points perso"]].forEach(([k,l])=>{
-    v+=`<h2>${l}</h2>`+TASKS(k).map(T=>R(esc(T.icon),esc(T.name),T.parent_only?"parents seulement":"",`<div class="acts"><input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div>`)).join("");
+    v+=`<h2>${l}</h2>`+TASKS(k).map(T=>R(esc(T.icon),esc(T.name),T.parent_only?"parents seulement":"",`<div class="acts">${D.lot4Err?"":`<button class="btn sm${T.validate?"":" ghost"}" data-tval="${T.id}" aria-pressed="${!!T.validate}" aria-label="Validation par un parent">📷</button>`}<input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div>`)).join("");
   });
-  v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Type"><option value="maison">Tâche de la maison</option><option value="perso">Point perso</option></select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label><button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
+  v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Type"><option value="maison">Tâche de la maison</option><option value="perso">Point perso</option></select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label>${D.lot4Err?"":`<br><label class="mute"><input type="checkbox" id="tval"> 📷 Validation par un parent (photo)</label>`}<button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   return v;
 }
 async function taskAdd(){
   const name=$("tname").value.trim(),points=parseInt($("tpts").value,10);
   if(!name)return;if(!(points>=1&&points<=50)){toast("Points : entre 1 et 50");return}
-  await db(sb.from("tasks").insert({name,icon:$("ticon").value.trim()||"✅",points,kind:$("tkind").value,parent_only:$("tpar").checked}));
+  await db(sb.from("tasks").insert({name,icon:$("ticon").value.trim()||"✅",points,kind:$("tkind").value,parent_only:$("tpar").checked,...($("tval")?{validate:$("tval").checked}:{})}));
   toast(`Tâche ajoutée : ${name}`);document.activeElement.blur();load();
 }
 async function bonus(){
@@ -454,7 +568,7 @@ function todoTab(m){
   let v=`<div class="seg2" role="group" aria-label="Quelle liste">${[["perso","🙋 Moi"],["famille","👨‍👩‍👧 Famille"]].map(([k,l])=>`<button data-tds="${k}" aria-pressed="${tdScope===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:2px 0 0">${tdScope==="perso"?"Visible par toi seul.":"Visible par toute la famille."}</p>`;
   const all=D.todos.filter(t=>t.scope===tdScope),open=all.filter(t=>!t.done&&!t.is_template).sort(sortT),tpl=all.filter(t=>t.is_template).sort((a,b)=>a.title.localeCompare(b.title,"fr"));
   const recent=all.filter(t=>t.done&&!t.is_template&&Date.now()-new Date(t.done_at)<7*864e5).sort((a,b)=>new Date(b.done_at)-new Date(a.done_at));
-  if(tdForm)v+=`<form id="ftodo" class="box"><input class="inp" id="tdt" placeholder="Quoi ? (ex. : Ranger le garage)" autocomplete="off" required>
+  if(tdForm)v+=`<form id="ftodo" class="box"><div class="line"><input class="inp" id="tdt" placeholder="Quoi ? (ex. : Ranger le garage)" autocomplete="off" required>${micBtn("tdt")}</div>
     <div class="line"><select class="inp" id="tdu" aria-label="Urgence"><option value="1">🔴 Urgent</option><option value="2" selected>🟠 Normal</option><option value="3">🟢 Pas pressé</option></select><input class="inp" id="tdd" type="date" aria-label="Pour quand (facultatif)"></div>
     ${tdScope==="famille"?`<select class="inp" id="tda" aria-label="Pour qui"><option value="">👨‍👩‍👧 Pour tout le monde</option>${MEMBERS.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:""}
     <textarea class="inp" id="tds" rows="4" placeholder="Étapes à cocher, une par ligne (facultatif)"></textarea>
@@ -498,7 +612,7 @@ const ideaThemes=()=>[...new Set(D.ideas.map(i=>i.theme).filter(Boolean).concat(
 function ideaTab(){
   if(D.ideasErr)return needSql("5_lot1.sql");
   const th=ideaThemes(),I=D.ideas;
-  let v=`<h2>Nouvelle idée</h2><form id="fidea"><textarea class="inp" id="itext" rows="3" placeholder="Note ton idée… (le micro 🎤 du clavier permet de dicter)" required></textarea><div class="line"><select class="inp" id="ith" aria-label="Thème"><option value="">📥 À trier plus tard</option>${th.map(t=>`<option${ideaTheme===t?" selected":""}>${esc(t)}</option>`).join("")}</select><button class="btn">Noter</button></div></form><p class="mute" style="margin-top:0">🔒 Visible par toi seul.</p>`;
+  let v=`<h2>Nouvelle idée</h2><form id="fidea"><textarea class="inp" id="itext" rows="3" placeholder="Note ton idée… (le micro 🎤 du clavier permet de dicter)" required></textarea><div class="line"><select class="inp" id="ith" aria-label="Thème"><option value="">📥 À trier plus tard</option>${th.map(t=>`<option${ideaTheme===t?" selected":""}>${esc(t)}</option>`).join("")}</select>${micBtn("itext")}<button class="btn">Noter</button></div></form><p class="mute" style="margin-top:0">🔒 Visible par toi seul.</p>`;
   const cnt=k=>I.filter(i=>k==="all"||(k===""?!i.theme:i.theme===k)).length;
   const chips=[["all","Toutes"],["","📥 À trier"],...th.filter(t=>cnt(t)).map(t=>[t,t])];
   v+=`<h2>Mes idées (${I.length})</h2><input class="inp" id="iq" type="search" placeholder="🔎 Rechercher dans mes idées" value="${esc(ideaQ)}" autocomplete="off"><div class="chips" role="group" aria-label="Thèmes">${chips.map(([k,l])=>`<button data-ith="${esc(k)}" aria-pressed="${ideaTheme===k}">${esc(l)} · ${cnt(k)}</button>`).join("")}</div>`;
@@ -535,15 +649,18 @@ function render(){
   let v="";
   if(tab==="do"){
     v+=installBox();
-    if(!D.famErr)v+=reminders(m)+wall(m);
-    if(W.length)v+="<h2>À terminer, points à prendre</h2>"+W.map(w=>{const T=TWO.find(a=>a.id===w.task);if(!T)return"";return R(T.ic,T.n,`lancé par ${esc(w.member)} · ${ago(w.created_at)}`,`<button class="btn sun" data-end="${w.id}">${T.end} +${T.e}</button>`," wait")}).join("");
+    v+=approvals(m);
+    if(!D.famErr)v+=reminders(m);
+    v+=teamBox();
+    if(!D.famErr)v+=wall(m);
+    if(W.length)v+="<h2>À terminer, points à prendre</h2>"+W.map(w=>{const T=TWO.find(a=>a.id===w.task);if(!T)return"";return R(T.ic,T.n,`lancé par ${esc(w.member)} · ${ago(w.created_at)}`,`<button class="btn sun" data-end="${w.id}">${T.end}${pp(T.e)}</button>`," wait")}).join("");
     const my=(D.svc.find(s=>s.member===m)||{}).points||0;
-    v+="<h2>Services</h2>"+D.sreq.filter(r=>r.to_member===m).map(r=>R("🤝",`Service demandé par ${esc(r.from_member)}`,`${esc(r.what)} · ${ago(r.created_at)}`,`<button class="btn sun" data-sdone="${r.id}">Rendu</button>`," wait")).join("");
-    v+=my>0?`<div class="row"><span class="ic">🎟️</span><div class="t"><b>${my} point${my>1?"s":""} de service</b><span class="mute">1 point = 1 service à demander à quelqu’un</span></div></div><select class="inp" id="sto">${MEMBERS.filter(x=>x!==m).map(x=>`<option>${esc(x)}</option>`).join("")}</select><input class="inp" id="swhat" placeholder="Quel service ? (ex. : ranger ma chambre)"><button class="btn" data-sask="1">Utiliser 1 point</button>`:`<p class="mute">Pas de point de service pour l’instant. Le premier du classement en gagne 1 chaque semaine.</p>`;
-    v+="<h2>Machines</h2>"+TWO.map(T=>{const p=W.some(w=>w.task===T.id);return R(T.ic,T.n,p?"déjà en cours":`+${T.s} pt au lancement, +${T.e} pour qui range`,`<button class="btn" data-start="${T.id}"${p?" disabled":""}>Lancer +${T.s}</button>`)}).join("");
-    v+="<h2>Tâches de la maison</h2>"+TASKS("maison").map(T=>T.parent_only&&!me.is_parent?"":R(esc(T.icon),esc(T.name),"",`<button class="btn" data-one="${T.id}">Fait +${T.points}</button>`)).join("");
-    v+=`<p class="mute">Les courses se font dans l’onglet « Courses » : +${SHOP_PTS} pour celui qui les fait.</p>`;
-    v+=`<h2>Mes points perso</h2><p class="mute" style="margin:-4px 0 10px">Ils comptent aussi pour ton objectif de la semaine.</p>`+TASKS("perso").map(T=>T.parent_only&&!me.is_parent?"":R(esc(T.icon),esc(T.name),"",`<button class="btn ghost" data-perso="${T.id}">+${T.points}</button>`)).join("");
+    if(PM()){v+="<h2>Services</h2>"+D.sreq.filter(r=>r.to_member===m).map(r=>R("🤝",`Service demandé par ${esc(r.from_member)}`,`${esc(r.what)} · ${ago(r.created_at)}`,`<button class="btn sun" data-sdone="${r.id}">Rendu</button>`," wait")).join("");
+    v+=my>0?`<div class="row"><span class="ic">🎟️</span><div class="t"><b>${my} point${my>1?"s":""} de service</b><span class="mute">1 point = 1 service à demander à quelqu’un</span></div></div><select class="inp" id="sto">${MEMBERS.filter(x=>x!==m).map(x=>`<option>${esc(x)}</option>`).join("")}</select><input class="inp" id="swhat" placeholder="Quel service ? (ex. : ranger ma chambre)"><button class="btn" data-sask="1">Utiliser 1 point</button>`:`<p class="mute">Pas de point de service pour l’instant. Le premier du classement en gagne 1 chaque semaine.</p>`;}
+    v+="<h2>Machines</h2>"+TWO.map(T=>{const p=W.some(w=>w.task===T.id);return R(T.ic,T.n,p?"déjà en cours":PM()?`+${T.s} pt au lancement, +${T.e} pour qui range`:"",`<button class="btn" data-start="${T.id}"${p?" disabled":""}>Lancer${pp(T.s)}</button>`)}).join("");
+    v+="<h2>Tâches de la maison</h2>"+TASKS("maison").map(T=>T.parent_only&&!me.is_parent?"":R(esc(T.icon),esc(T.name),T.validate?"📷 à valider par un parent":"",`<button class="btn" data-one="${T.id}">Fait${PM()?` +${T.points}`:" ✓"}</button>`)).join("");
+    v+=`<p class="mute">Les courses se font dans l’onglet « Courses »${PM()?` : +${SHOP_PTS} pour celui qui les fait`:""}.</p>`;
+    v+=`<h2>${PM()?"Mes points perso":"Pour moi"}</h2>${PM()?`<p class="mute" style="margin:-4px 0 10px">Ils comptent aussi pour ton objectif de la semaine.</p>`:""}`+TASKS("perso").map(T=>T.parent_only&&!me.is_parent?"":R(esc(T.icon),esc(T.name),T.validate?"📷 à valider par un parent":"",`<button class="btn ghost" data-perso="${T.id}">${PM()?`+${T.points}`:"✓"}</button>`)).join("");
     if(me.is_parent)v+=tedit?parentPanel(m):`<button class="btn ghost" data-tedit="1" style="width:100%;margin-top:22px">✏️ Gérer les tâches et donner des points</button>`;
   }else if(tab==="shop"){
     v+=shop(m);
@@ -552,17 +669,26 @@ function render(){
   }else if(tab==="idea"){
     v+=ideaTab();
   }else if(tab==="rank"){
+    v+=teamBox();
+    if(PM()){
     v+="<h2>Objectif de chacun cette semaine</h2>"+(D.set.report?`<div class="row wait"><div class="t">${esc(D.set.report)}</div></div>`:"");
     v+=MEMBERS.map(n=>({n,p:pts(n),g:goal(n)})).sort((a,b)=>b.p-a.p).map((s,i)=>`<div class="rank"><span class="n">${i===0&&s.p>0?"👑 ":""}${esc(s.n)}</span><div class="bar${s.p>=s.g?" done":""}"><i style="width:${Math.min(100,s.p/s.g*100)}%"></i></div><span class="p">${s.p}/${s.g}</span></div>`).join("");
-    v+="<h2>Qui a fait quoi</h2>"+D.log.slice(0,40).map(x=>R(x.kind==="p"?"🙋":"✅",esc(x.label),`${esc(x.member)} · ${ago(x.created_at)}`,`<b style="font-weight:800">${x.points>0?"+":""}${x.points}</b>`)).join("");
+    v+=shopBox(m);
+    }
+    v+=`<h2>🏅 Badges</h2>`+MEMBERS.map(n=>{const b=badges(n);return R("",esc(n),b.length?b.map(x=>`<span class="chip">${x}</span>`).join(" "):"pas encore de badge","")}).join("");
+    v+="<h2>Qui a fait quoi</h2>"+D.log.slice(0,40).map(x=>R(x.kind==="p"?"🙋":"✅",esc(x.label),`${esc(x.member)} · ${ago(x.created_at)}`,PM()?`<b style="font-weight:800">${x.points>0?"+":""}${x.points}</b>`:"✓")).join("");
     if(me.is_parent)v+=`<button class="btn ghost" data-backup="1" style="width:100%;margin-top:16px">💾 Télécharger une sauvegarde de tout</button><p class="mute">Une copie est aussi faite automatiquement chaque dimanche dans Supabase.</p>`;
   }else if(tab==="plan"){
-    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["cal","📅 Agenda"],["inf","📇 Infos"]].map(([k,l])=>`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
-    if(famView!=="out")v+=D.famErr?needSql("7_lot3.sql"):famView==="cal"?agendaView(m):infosView(m);
+    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["cal","📅 Agenda"],["inf","📇 Infos"],["dl","⏰ Dates"]].map(([k,l])=>`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
+    if(famView!=="out")v+=D.famErr?needSql("7_lot3.sql"):famView==="cal"?agendaView(m):famView==="dl"?deadlinesView():infosView(m);
     else{
     const td=(new Date().getDay()+6)%7,nw=Date.now(),mine=sch(m);
-    v+="<h2>Qui est sorti ?</h2>"+(D.outs.length?D.outs.map(o=>{const pl=new Date(o.leave_at)>nw;return R(pl?"🕒":"🚪",pl?`${esc(o.member)} sort dans ${Math.ceil((new Date(o.leave_at)-nw)/6e4)} min`:`${esc(o.member)} est sorti`,`${esc(o.what)}${o.back?` · retour vers ${esc(o.back)}`:""} · ${pl?`prévu à ${hhmm(o.leave_at)}`:ago(o.leave_at)}`,o.member===m?`<button class="btn sun" data-home="${o.id}">${pl?"Annuler":"Je suis rentré"}</button>`:""," wait")}).join(""):`<p class="mute">Tout le monde est à la maison.</p>`);
-    v+=`<h2>Je préviens que je sors</h2><input class="inp" id="owhat" placeholder="Où tu vas ? (ex. : chez Inès, foot, courses)"><label class="mute" for="oat">Heure de départ (vide = je sors maintenant)</label><input class="inp" id="oat" type="time"><label class="mute" for="oback">Retour vers (facultatif)</label><div style="display:flex;gap:8px"><input class="inp" id="oback" type="time"><button class="btn" data-out="1" style="margin-bottom:8px">Je sors</button></div>`;
+    v+="<h2>Qui est sorti ?</h2>"+(D.outs.length?D.outs.map(o=>{const pl=new Date(o.leave_at)>nw;
+      const pos=[o.lat_out!=null?`<a href="${mapUrl(o.lat_out,o.lng_out)}" target="_blank" rel="noopener">📍 départ</a>`:"",o.arrived_at?`✅ arrivé(e) ${ago(o.arrived_at)}${o.lat_arr!=null?` · <a href="${mapUrl(o.lat_arr,o.lng_arr)}" target="_blank" rel="noopener">📍 arrivée</a>`:""}`:""].filter(Boolean).join(" · ");
+      const btn=o.member===m?`<div class="acts">${!pl&&!o.arrived_at?`<button class="btn ghost sm" data-arr="${o.id}">📍 Arrivé(e)</button>`:""}<button class="btn sun sm" data-home="${o.id}">${pl?"Annuler":"Rentré(e)"}</button></div>`:"";
+      return R(pl?"🕒":o.arrived_at?"📍":"🚪",pl?`${esc(o.member)} sort dans ${Math.ceil((new Date(o.leave_at)-nw)/6e4)} min`:o.arrived_at?`${esc(o.member)} est arrivé(e)`:`${esc(o.member)} est sorti(e)`,`${esc(o.what)}${o.back?` · retour vers ${esc(o.back)}`:""} · ${pl?`prévu à ${hhmm(o.leave_at)}`:ago(o.leave_at)}${pos?`<br>${pos}`:""}`,btn," wait")}).join(""):`<p class="mute">Tout le monde est à la maison.</p>`);
+    v+=`<details class="more"><summary>🗺️ Suivre en direct avec Google Maps</summary><ol class="mute"><li>Google Maps → ta photo de profil → <b>Partage de position</b></li><li>Choisir les membres de la famille et la durée</li><li>Leur position s’affiche ensuite sur la carte de Google Maps</li></ol><a class="btn ghost" href="https://www.google.com/maps" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Ouvrir Google Maps</a></details>`;
+    v+=`<h2>Je préviens que je sors</h2><input class="inp" id="owhat" placeholder="Où tu vas ? (ex. : chez Inès, foot, courses)"><label class="mute" for="oat">Heure de départ (vide = je sors maintenant)</label><input class="inp" id="oat" type="time"><label class="mute" style="display:block;margin-bottom:8px"><input type="checkbox" id="ogps"> 📍 Joindre ma position au départ (effacée après 24 h)</label><label class="mute" for="oback">Retour vers (facultatif)</label><div style="display:flex;gap:8px"><input class="inp" id="oback" type="time"><button class="btn" data-out="1" style="margin-bottom:8px">Je sors</button></div>`;
     v+=`<h2>Mon emploi du temps</h2><p class="mute" style="margin:-4px 0 10px">Écris ce que tu fais chaque jour. Ça s’enregistre tout seul.</p>`+DAYS.map((d,i)=>`<label class="day"><span>${d}</span><input class="inp" data-day="${i}" value="${esc(mine[i]||"")}" placeholder="Ex. : école 8h–16h30"></label>`).join("");
     v+="<h2>Les emplois du temps de la famille</h2>"+MEMBERS.map(n=>{const sc=sch(n);return`<details class="row" style="display:block"><summary style="cursor:pointer"><b>${esc(n)}</b> <span class="mute">· aujourd’hui : ${esc(sc[td]||"pas rempli")}</span></summary>${DAYS.map((d,i)=>`<div class="mute" style="margin-top:6px"><b>${d}</b> : ${esc(sc[i]||"—")}</div>`).join("")}</details>`}).join("");
     }
@@ -573,8 +699,9 @@ function render(){
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button></h1>
   ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
   ${PUSH&&!pushOn?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
-  ${tab==="do"||tab==="rank"?`<section class="goal" aria-live="polite"><div class="big">${f}<small> / ${G} points cette semaine</small></div><div class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></div><div class="mute">${f>=G?`Objectif atteint, ${esc(m)} !`:`Encore ${G-f} points avant dimanche soir.`} Sinon : ${PENALTY}.</div></section>`:""}
+  ${(tab==="do"||tab==="rank")&&PM()?`<section class="goal" aria-live="polite"><div class="big">${f}<small> / ${G} points cette semaine</small></div><div class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></div><div class="mute">${f>=G?`Objectif atteint, ${esc(m)} !`:`Encore ${G-f} points avant dimanche soir.`} Sinon : ${PENALTY}.</div></section>`:""}
   <div class="tabs" role="tablist">${TABS.map(([k,i,l,b])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}"><span class="ti" aria-hidden="true">${i}</span>${l}${b}</button>`).join("")}</div>${v}`;
+  if(!D.lot4Err)fillPhotos();
 }
 
 // ---------- Notifications (désactivées tant que PUSH=false)
@@ -590,7 +717,7 @@ async function pushClick(){
   const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
   await db(saveSub(s));pushOn=true;toast("Notifications activées");render();
 }
-async function add(label,points,kind){await db(sb.from("log").insert({member:me.member,label,points,kind}));toast(`+${points} pt${points>1?"s":""} pour ${me.member} · ${label}`);load()}
+async function add(label,points,kind){await db(sb.from("log").insert({member:me.member,label,points,kind}));toast(PM()?`+${points} pt${points>1?"s":""} pour ${me.member} · ${label}`:`Bravo ${me.member} ! ${label} ✓`);load()}
 
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -603,13 +730,15 @@ document.addEventListener("click",async e=>{
     else if(d.logout){await sb.auth.signOut();sb.removeAllChannels();me=null;["fm_me","fm_cache","fm_out"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});OUT=[];render()}
     else if(d.start){const T=TWO.find(a=>a.id===d.start);await db(sb.from("waiting").insert({task:T.id,member:m}));await add(`${T.n} · lancé`,T.s,"f")}
     else if(d.end){const w=D.waiting.find(x=>x.id==d.end),T=TWO.find(a=>a.id===w.task);await db(sb.from("waiting").delete().eq("id",w.id));await add(`${T.n} · terminé`,T.e,"f")}
-    else if(d.one){const T=findTask(d.one);if(T)await add(T.name,T.points,"f")}
-    else if(d.perso){const T=findTask(d.perso);if(T)await add(T.name,T.points,"p")}
+    else if(d.one){const T=findTask(d.one);if(T)await doTask(T,"f")}
+    else if(d.perso){const T=findTask(d.perso);if(T)await doTask(T,"p")}
     else if(d.tedit){tedit=!tedit;render()}
     else if(d.tdel){const T=findTask(d.tdel);if(T&&confirm(`Supprimer la tâche « ${T.name} » ?`)){await db(sb.from("tasks").delete().eq("id",T.id));toast("Tâche supprimée");load()}}
     else if(d.sask){const w=val("swhat"),to=$("sto").value,my=(D.svc.find(s=>s.member===m)||{}).points||0;if(!w){toast("Dis quel service tu demandes");return}if(my<1)return;await db(sb.from("service_points").update({points:my-1}).eq("member",m));await db(sb.from("service_requests").insert({from_member:m,to_member:to,what:w}));toast(`Service demandé à ${to}`);load()}
     else if(d.sdone){await db(sb.from("service_requests").delete().eq("id",d.sdone));toast("Merci ! Service rendu");load()}
-    else if(d.out){const w=val("owhat"),hm=$("oat").value;if(!w){toast("Dis où tu vas");return}let at=new Date();if(hm){const p=hm.split(":"),t=new Date();t.setHours(+p[0],+p[1],0,0);if(t>at)at=t}await db(sb.from("outings").insert({member:m,what:w,back:$("oback").value||null,leave_at:at.toISOString()}));toast("Tout le monde est prévenu");load()}
+    else if(d.out){const w=val("owhat"),hm=$("oat").value;if(!w){toast("Dis où tu vas");return}let at=new Date();if(hm){const p=hm.split(":"),t=new Date();t.setHours(+p[0],+p[1],0,0);if(t>at)at=t}let pos=null;if($("ogps")&&$("ogps").checked){if(hm&&at>new Date(Date.now()+6e4))toast("Position envoyée seulement pour un départ immédiat");else{toast("📍 Localisation…");pos=await getPos();if(!pos)toast("Position indisponible (autorisation refusée ?)")}}
+      await db(sb.from("outings").insert({member:m,what:w,back:$("oback").value||null,leave_at:at.toISOString(),...(pos?{lat_out:pos.lat,lng_out:pos.lng}:{})}));toast(pos?"Tout le monde est prévenu, avec ta position 📍":"Tout le monde est prévenu");load()}
+    else if(d.arr){toast("📍 Localisation…");const pos=await getPos();await db(sb.from("outings").update({arrived_at:now(),lat_arr:pos?pos.lat:null,lng_arr:pos?pos.lng:null}).eq("id",d.arr));toast(pos?"Arrivée signalée avec ta position 📍":"Arrivée signalée (sans position)");load()}
     else if(d.home){await db(sb.from("outings").delete().eq("id",d.home));toast(`Bon retour ${m} !`);load()}
     // Courses
     else if(d.take){if(OFF||!navigator.onLine){await pw({t:"products",op:"update",id:d.take,data:{taken_by:m,taken_at:now()}});after()}else{const r=await db(sb.from("products").update({taken_by:m,taken_at:now()}).eq("id",d.take).is("taken_by",null).select());if(!r.data||!r.data.length)toast("Quelqu’un l’a pris juste avant toi");load()}}
@@ -620,6 +749,18 @@ document.addEventListener("click",async e=>{
     else if(d.edit){edit=!edit;render()}
     else if(d.shv){shopView=d.shv;edit=false;render()}
     else if(d.fv){famView=d.fv;render()}
+    else if(d.mic){listen(d.mic)}
+    else if(d.pmode){await db(sb.from("settings").update({points_mode:d.pmode==="1"}).eq("id",1));toast(d.pmode==="1"?"Mode avec points":"Mode sans points");load()}
+    else if(d.tval){const T=findTask(d.tval);if(T){await db(sb.from("tasks").update({validate:!T.validate}).eq("id",T.id));toast(T.validate?"Plus de validation pour cette tâche":"📷 Validation par un parent activée");load()}}
+    else if(d.pok){const p=D.pending.find(x=>String(x.id)===d.pok);if(p){await db(sb.from("log").insert({member:p.member,label:p.label,points:p.points,kind:p.kind}));await db(sb.from("pending").delete().eq("id",p.id));await rmPhoto(p.photo);toast(`Validé pour ${p.member} ✓`);load()}}
+    else if(d.pno){const p=D.pending.find(x=>String(x.id)===d.pno);if(p&&confirm(`Refuser « ${p.label} » de ${p.member} ?`)){await db(sb.from("pending").delete().eq("id",p.id));await rmPhoto(p.photo);load()}}
+    else if(d.redeem){const r=D.rewards.find(x=>String(x.id)===d.redeem);if(r&&bal(m)>=r.cost&&confirm(`Échanger ${r.cost} points contre « ${r.name} » ?`)){await db(sb.from("redemptions").insert({member:m,reward:`${r.icon} ${r.name}`,cost:r.cost,status:"demande"}));toast("Demande envoyée aux parents 🎁");load()}}
+    else if(d.rok){await db(sb.from("redemptions").update({status:"ok",decided_by:m}).eq("id",d.rok));toast("Récompense accordée 🎁");load()}
+    else if(d.rno){if(confirm("Refuser cette demande ? Les points sont rendus.")){await db(sb.from("redemptions").delete().eq("id",d.rno));load()}}
+    else if(d.rwdel){const r=D.rewards.find(x=>String(x.id)===d.rwdel);if(r&&confirm(`Supprimer « ${r.name} » ?`)){await db(sb.from("rewards").delete().eq("id",r.id));load()}}
+    else if(d.dlsug!==undefined){const x=DL_SUG[+d.dlsug];$("dlt").value=x[0];$("dlc").value=x[1];$("dlr").value=x[2]?String(x[2]):"";$("dld").focus()}
+    else if(d.dldone){const x=D.deadlines.find(y=>String(y.id)===d.dldone);if(x){if(x.repeat_months){const nd=new Date((dayDiff(x.due)<0?today():x.due)+"T12:00");nd.setMonth(nd.getMonth()+x.repeat_months);const s2=nd.toISOString().slice(0,10);await db(sb.from("deadlines").update({due:s2}).eq("id",x.id));toast(`Prochaine fois : ${fmtDate(s2)}`)}else if(confirm(`« ${x.title} » est fait : on le retire ?`)){await db(sb.from("deadlines").delete().eq("id",x.id));toast("Retiré ✓")}load()}}
+    else if(d.dldel){const x=D.deadlines.find(y=>String(y.id)===d.dldel);if(x&&confirm(`Supprimer « ${x.title} » ?`)){await db(sb.from("deadlines").delete().eq("id",x.id));load()}}
     else if(d.msgdel){await db(sb.from("messages").delete().eq("id",d.msgdel));load()}
     else if(d.gdel){await db(sb.from("gifts").delete().eq("id",d.gdel));load()}
     else if(d.bdel){const b=D.birthdays.find(x=>String(x.id)===d.bdel);if(b&&confirm(`Retirer l’anniversaire de ${b.name} ?`)){await db(sb.from("birthdays").delete().eq("id",b.id));load()}}
@@ -643,6 +784,7 @@ document.addEventListener("click",async e=>{
   }catch(_){}
 });
 document.addEventListener("change",async e=>{const el=e.target;const ds=el.dataset||{};
+  if(el.id==="pfile"){const f=el.files&&el.files[0];el.value="";try{await sendPending(f||null)}catch(_){}return}
   if(me&&ds.gift){el.blur();try{await db(sb.from("gifts").update({bought:el.checked}).eq("id",ds.gift));load()}catch(_){}return}
   if(me&&(ds.paisle||ds.pdate||ds.mrec!==undefined||ds.mcook!==undefined)){el.blur();try{
     if(ds.paisle){await db(sb.from("products").update({aisle:el.value}).eq("id",ds.paisle));load()}
@@ -667,6 +809,9 @@ document.addEventListener("submit",async e=>{
     else if(id==="fbday"&&me){const name=$("bname").value.trim(),day=parseInt($("bday").value,10),month=+$("bmonth").value,year=parseInt($("byear").value,10)||null;if(!name||!(day>=1&&day<=31)){toast("Indique un prénom et un jour valide");return}await db(sb.from("birthdays").insert({name,day,month,year}));openT.delete("addb");toast(`Anniversaire de ${name} ajouté 🎂`);document.activeElement.blur();load()}
     else if(e.target.dataset.gadd&&me){const inp=e.target.querySelector("input"),t=inp.value.trim();if(t){await db(sb.from("gifts").insert({owner:me.member,birthday_id:+e.target.dataset.gadd,idea:t}));openT.add("g"+e.target.dataset.gadd);inp.value="";inp.blur();load()}}
     else if(id==="finfo"&&me){await db(sb.from("infos").insert({label:$("ilab").value.trim(),value:$("ival").value.trim()}));toast("Info ajoutée");document.activeElement.blur();load()}
+    else if(id==="fteam"&&me){const g=parseInt($("tgoal").value,10)||null;await db(sb.from("settings").update({team_goal:g,team_reward:$("treward").value.trim()||null}).eq("id",1));toast(g?"Défi enregistré 🤝":"Défi retiré");document.activeElement.blur();load()}
+    else if(id==="frw"&&me){const c=parseInt($("rwcost").value,10);if(!(c>0)){toast("Prix en points supérieur à 0");return}await db(sb.from("rewards").insert({name:$("rwname").value.trim(),icon:$("rwic").value.trim()||"🎁",cost:c}));toast("Récompense ajoutée");document.activeElement.blur();load()}
+    else if(id==="fdl"&&me){await db(sb.from("deadlines").insert({title:$("dlt").value.trim(),category:$("dlc").value,due:$("dld").value,repeat_months:$("dlr").value?+$("dlr").value:null,note:$("dln").value.trim()||null}));toast("Échéance ajoutée ⏰");document.activeElement.blur();load()}
     else if(id==="floan"&&me){await db(sb.from("loans").insert({what:$("lwhat").value.trim(),who:$("lwho").value.trim(),direction:$("ldir").value,member:me.member}));toast("C’est noté 🔁");document.activeElement.blur();load()}
     else if(e.target.dataset.addstep&&me){const inp=e.target.querySelector("input"),txt=inp.value.trim(),t=findTodo(e.target.dataset.addstep);if(txt&&t){await db(sb.from("todos").update({steps:[...t.steps,{t:txt,d:false}]}).eq("id",t.id));openT.add(String(t.id));inp.value="";inp.blur();load()}}
     else if(e.target.dataset.iedit&&me)await ideaSave(e.target.dataset.iedit,e.target);
