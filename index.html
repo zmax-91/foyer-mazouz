@@ -115,7 +115,7 @@ const SB_KEY="sb_publishable_errspQsYrA0pxEOui4YOsw_k6qtrmAI";       // commence
 const APP="Foyer Mazouz";
 const READY=/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(SB_URL)&&SB_KEY.length>20;
 const sb=READY?supabase.createClient(SB_URL,SB_KEY):null;
-const PUSH=false; // notifications : à brancher dans une prochaine étape
+const PUSH=true; // notifications (lot 3b)
 const PENALTY="une corvée en plus";
 const DAYS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
 const TWO=[
@@ -139,7 +139,7 @@ const norm=s=>String(s).toLowerCase().replace(/œ/g,"oe").normalize("NFD").repla
 const same=(a,b)=>{const x=norm(a),y=norm(b);return x===y||x+"s"===y||x===y+"s"||x+"x"===y||x===y+"x"};
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
 let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false};
-const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)};
+const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 const busy=()=>{const a=document.activeElement;return!!a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="checkbox"};
@@ -561,6 +561,7 @@ function todoCard(t){
   ${n?`<div class="steps">${t.steps.map((s,i)=>`<label><input type="checkbox" data-step="${t.id}:${i}"${s.d?" checked":""}><span class="${s.d?"ok":""}">${esc(s.t)}</span></label>`).join("")}</div>`:""}
   <form class="line" data-addstep="${t.id}" style="margin-top:8px"><input class="inp" placeholder="Ajouter une étape" autocomplete="off" aria-label="Nouvelle étape"><button class="btn ghost sm">＋</button></form>
   <div class="line"><select class="inp" data-turg="${t.id}" aria-label="Urgence">${[1,2,3].map(u=>`<option value="${u}"${t.urgency===u?" selected":""}>${URG[u][0]} ${URG[u][1]}</option>`).join("")}</select><button class="btn ghost sm" data-tddel="${t.id}" aria-label="Supprimer la tâche" style="margin-bottom:8px">🗑️</button></div>
+  <button type="button" class="btn ghost" data-ia="${t.id}" style="width:100%">🤖 Aide de l’IA : découper en étapes</button>
   </details></div>`;
 }
 function todoTab(m){
@@ -698,14 +699,14 @@ function render(){
   const TABS=[["do","🏠","Maison",""],["shop","🛒","Courses",bd(free)],["todo","✅","To-do",bd(ta)],["idea","💡","Idées",""],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["rank","🏆","Score",""]];
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button></h1>
   ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
-  ${PUSH&&!pushOn?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
+  ${PUSH&&!pushOn&&tab==="do"?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
   ${(tab==="do"||tab==="rank")&&PM()?`<section class="goal" aria-live="polite"><div class="big">${f}<small> / ${G} points cette semaine</small></div><div class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></div><div class="mute">${f>=G?`Objectif atteint, ${esc(m)} !`:`Encore ${G-f} points avant dimanche soir.`} Sinon : ${PENALTY}.</div></section>`:""}
   <div class="tabs" role="tablist">${TABS.map(([k,i,l,b])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}"><span class="ti" aria-hidden="true">${i}</span>${l}${b}</button>`).join("")}</div>${v}`;
   if(!D.lot4Err)fillPhotos();
 }
 
 // ---------- Notifications (désactivées tant que PUSH=false)
-const VAPID="";
+const VAPID="BCdagVFFAj2J9cfbqThsrpf1qrUGYSinzhgWWl3goG_C6MA6U725ZIv05C4qa64ugQ0VTdR2oi0ugKgbbchQ-SA";
 let pushOn=false;
 const u8=b=>{const s=(b+"=".repeat((4-b.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 const saveSub=s=>{const j=s.toJSON();return sb.from("push_subscriptions").upsert({endpoint:j.endpoint,member:me.member,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:"endpoint"})};
@@ -750,6 +751,12 @@ document.addEventListener("click",async e=>{
     else if(d.shv){shopView=d.shv;edit=false;render()}
     else if(d.fv){famView=d.fv;render()}
     else if(d.mic){listen(d.mic)}
+    else if(d.ia){const t=findTodo(d.ia);if(t){b.disabled=true;toast("🤖 L’IA réfléchit…",8000);
+      const {data,error}=await sb.functions.invoke("ia",{body:{title:t.title,steps:t.steps.map(x=>x.t)}});
+      if(error||!data||data.error){toast(data&&data.error?data.error:"L’aide IA n’est pas encore installée (lot 3b)",4000);b.disabled=false;return}
+      const add=(data.steps||[]).filter(x=>!t.steps.some(y=>same(y.t,x))).map(x=>({t:x,d:false}));
+      await db(sb.from("todos").update({steps:[...t.steps,...add]}).eq("id",t.id));openT.add(String(t.id));
+      toast(`${add.length} étape${add.length>1?"s":""} ajoutée${add.length>1?"s":""}${data.conseil?" · 💡 "+data.conseil:""}`,9000);load()}}
     else if(d.pmode){await db(sb.from("settings").update({points_mode:d.pmode==="1"}).eq("id",1));toast(d.pmode==="1"?"Mode avec points":"Mode sans points");load()}
     else if(d.tval){const T=findTask(d.tval);if(T){await db(sb.from("tasks").update({validate:!T.validate}).eq("id",T.id));toast(T.validate?"Plus de validation pour cette tâche":"📷 Validation par un parent activée");load()}}
     else if(d.pok){const p=D.pending.find(x=>String(x.id)===d.pok);if(p){await db(sb.from("log").insert({member:p.member,label:p.label,points:p.points,kind:p.kind}));await db(sb.from("pending").delete().eq("id",p.id));await rmPhoto(p.photo);toast(`Validé pour ${p.member} ✓`);load()}}
