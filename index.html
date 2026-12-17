@@ -88,6 +88,11 @@ details.more[open] summary{margin-bottom:6px}
 .btn[style*="width:100%"]{white-space:normal}.dl{display:block}.dl .inp{margin-top:4px}
 .inst{border:2px solid var(--teal)}.inst ol{margin:8px 0;padding-left:20px}.inst li{margin:4px 0}
 .shr{display:inline-block;border:2px solid currentColor;border-radius:6px;padding:0 5px;font-weight:800;line-height:1.2}
+.cal{border-radius:16px;overflow:hidden;background:var(--card)}.cal iframe{display:block;width:100%;height:420px;border:0}
+.remind{border:2px solid var(--sun)}.remind ul{margin:8px 0 0;padding-left:18px}.remind li{margin:4px 0}
+.hd2{display:flex;align-items:center;gap:12px}.hd2 .t{flex:1;min-width:0}.hd2 b{display:block}
+.gift{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.gift input{width:20px;height:20px;accent-color:var(--teal)}.gift span{flex:1}.gift .ok{text-decoration:line-through;color:var(--mute)}
+.row a{color:var(--teal);font-weight:700}
 .off{background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -126,8 +131,8 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const now=()=>new Date().toISOString();
 const norm=s=>String(s).toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const same=(a,b)=>{const x=norm(a),y=norm(b);return x===y||x+"s"===y||x===y+"s"||x+"x"===y||x===y+"x"};
-let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false};
+let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false};
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -143,10 +148,11 @@ const byName=(a,b)=>a.name.localeCompare(b.name,"fr");
 async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today())])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans")])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu"].forEach((n,i)=>D[n]=r[i].data||[]);
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans"].forEach((n,i)=>D[n]=r[i].data||[]);
+  D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
   D.todos.forEach(t=>{if(!Array.isArray(t.steps))t.steps=[]});
   D.set=D.set[0]||{};
@@ -321,6 +327,67 @@ async function recipeAdd(){
   await db(sb.from("recipes").insert({name,ingredients}));toast(`Recette ajoutée : ${name}`);document.activeElement.blur();load();
 }
 
+// ---------- Onglet Famille : agenda, anniversaires, infos utiles, objets prêtés
+const MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function nextBday(b){
+  const t=today(),y=+t.slice(0,4),pad=n=>String(n).padStart(2,"0");
+  let s=`${y}-${pad(b.month)}-${pad(b.day)}`;if(dayDiff(s)<0)s=`${y+1}-${pad(b.month)}-${pad(b.day)}`;
+  return{date:s,days:dayDiff(s),age:b.year?+s.slice(0,4)-b.year:null};
+}
+const bdayTxt=n=>n.days===0?`<span class="late">🎉 aujourd’hui !</span>`:n.days===1?`<span class="warn">demain</span>`:n.days<=7?`<span class="warn">dans ${n.days} jours</span>`:`dans ${n.days} jours`;
+const calId=()=>(D.set&&D.set.calendar_id)||"";
+function agendaView(m){
+  let v=`<h2>📅 Agenda de la famille</h2>`;const id=calId();
+  if(id){
+    v+=`<div class="cal"><iframe title="Agenda Google de la famille" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(id)}&ctz=Europe%2FParis&mode=AGENDA&hl=fr&showTitle=0&showPrint=0&showCalendars=0&showTz=0" loading="lazy"></iframe></div>
+    <a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener">Ouvrir Google Agenda (ajouter un rendez-vous)</a>
+    <p class="mute">Agenda vide ou « accès refusé » ? Connecte-toi à ton compte Google dans ce navigateur, ou utilise le bouton.</p>`;
+  }else v+=`<div class="row wait"><div class="t">Pas encore d’agenda relié.${me.is_parent?" Colle ci-dessous l’ID de l’agenda Google « Famille Mazouz ».":" Un parent doit le configurer."}</div></div>`;
+  if(me.is_parent)v+=`<details class="more"><summary>${id?"Changer l’agenda relié":"Relier l’agenda Google"}</summary><form id="fcal"><input class="inp" id="calid" value="${esc(id)}" placeholder="ex. : abc123@group.calendar.google.com" autocomplete="off"><button class="btn" style="width:100%">Enregistrer</button></form><p class="mute">Google Agenda sur ordinateur → ⚙️ de l’agenda → « Intégrer l’agenda » → « ID de l’agenda ».</p></details>`;
+  const B=D.birthdays.map(b=>({...b,n:nextBday(b)})).sort((a,b)=>a.n.days-b.n.days);
+  v+=`<h2>🎂 Anniversaires</h2>`+(B.length?B.map(b=>{
+    const G=D.gifts.filter(g=>String(g.birthday_id)===String(b.id));
+    return`<div class="idea"><div class="hd2"><span class="ic">🎂</span><div class="t"><b>${esc(b.name)}${b.n.age!=null?` · ${b.n.age} ans`:""}</b><span class="mute">${b.day} ${MONTHS[b.month-1]} · ${bdayTxt(b.n)}</span></div></div>
+    <details class="more" data-todo="g${b.id}"${openT.has("g"+b.id)?" open":""}><summary>🎁 Mes idées cadeaux${G.length?` (${G.length})`:""} · 🔒 privées</summary>
+    ${G.map(g=>`<label class="gift"><input type="checkbox" data-gift="${g.id}"${g.bought?" checked":""}><span class="${g.bought?"ok":""}">${esc(g.idea)}</span><button type="button" class="btn ghost sm" data-gdel="${g.id}" aria-label="Supprimer l’idée">✕</button></label>`).join("")}
+    <form class="line" data-gadd="${b.id}" style="margin-top:8px"><input class="inp" placeholder="Une idée de cadeau…" autocomplete="off" aria-label="Idée de cadeau"><button class="btn ghost sm">＋</button></form>
+    <button type="button" class="btn ghost sm" data-bdel="${b.id}">🗑️ Retirer cet anniversaire</button></details></div>`;
+  }).join(""):`<p class="mute">Aucun anniversaire noté.</p>`);
+  v+=`<details class="more box" data-todo="addb"${openT.has("addb")?" open":""}><summary>＋ Ajouter un anniversaire</summary><form id="fbday"><input class="inp" id="bname" placeholder="Prénom (ex. : Tante Samia)" autocomplete="off" required><div class="line"><input class="inp" id="bday" type="number" inputmode="numeric" min="1" max="31" placeholder="Jour" required style="max-width:80px"><select class="inp" id="bmonth" aria-label="Mois">${MONTHS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("")}</select><input class="inp" id="byear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Année" style="max-width:96px" aria-label="Année (facultatif)"></div><button class="btn" style="width:100%">Ajouter</button></form></details>`;
+  return v;
+}
+function infosView(m){
+  let v=`<h2>📇 Infos utiles</h2><p class="mute" style="margin:-4px 0 10px">Numéros, horaires, adresses… 🚫 jamais de mot de passe ici.</p>`;
+  v+=D.infos.length?D.infos.slice().sort((a,b)=>a.label.localeCompare(b.label,"fr")).map(i=>{
+    const tel=i.value.replace(/[\s.\-]/g,"");const isTel=/^\+?\d{8,14}$/.test(tel);
+    return R(isTel?"📞":"📌",esc(i.label),isTel?`<a href="tel:${tel}">${esc(i.value)}</a>`:esc(i.value),`<button class="btn ghost sm" data-infdel="${i.id}" aria-label="Supprimer ${esc(i.label)}">🗑️</button>`);
+  }).join(""):`<p class="mute">Rien pour l’instant. Exemples : médecin, école, nounou, déchetterie.</p>`;
+  v+=`<form id="finfo" class="box"><input class="inp" id="ilab" placeholder="Quoi ? (ex. : Médecin, Dr Martin)" autocomplete="off" required><input class="inp" id="ival" placeholder="Numéro, horaires ou adresse" autocomplete="off" required><button class="btn" style="width:100%">Ajouter</button></form>`;
+  const open=D.loans.filter(l=>!l.back_at).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  v+=`<h2>🔁 Objets prêtés et empruntés</h2>`+(open.length?open.map(l=>{const old=Date.now()-new Date(l.created_at)>30*864e5;
+    return R(l.direction==="prete"?"📤":"📥",esc(l.what),`${l.direction==="prete"?"prêté à":"emprunté à"} ${esc(l.who)} · <span class="${old?"warn":""}">${ago(l.created_at)}</span> · noté par ${esc(l.member)}`,`<button class="btn ghost sm" data-loanback="${l.id}">Rendu ✓</button>`)}).join(""):`<p class="mute">Rien de prêté en ce moment.</p>`);
+  v+=`<form id="floan" class="box"><input class="inp" id="lwhat" placeholder="Quoi ? (ex. : la perceuse)" autocomplete="off" required><div class="line"><select class="inp" id="ldir" aria-label="Sens"><option value="prete">📤 Prêté à</option><option value="emprunte">📥 Emprunté à</option></select><input class="inp" id="lwho" placeholder="Qui ?" autocomplete="off" required></div><button class="btn" style="width:100%">Noter</button></form>`;
+  return v;
+}
+
+// ---------- Maison : « À ne pas oublier » + mur de messages
+function reminders(m){
+  const a=[],nw=Date.now();
+  D.waiting.forEach(w=>{const T=TWO.find(x=>x.id===w.task),h=(nw-new Date(w.created_at))/36e5;if(T&&h>=2)a.push(`${T.ic} ${T.n} lancée par ${esc(w.member)} ${ago(w.created_at)} : personne ne l’a terminée`)});
+  const tm=D.menu.filter(x=>x.day===today());tm.forEach(x=>{const r=D.recipes.find(y=>String(y.id)===String(x.recipe_id));const what=r?r.name:x.label;if(what||x.cook)a.push(`🍽️ ${x.meal==="midi"?"Ce midi":"Ce soir"} : ${esc(what||"repas à prévoir")}${x.cook?` · cuisine : <b>${esc(x.cook)}</b>`:""}`)});
+  const mt=D.todos.filter(t=>!t.done&&!t.is_template&&(t.scope==="perso"&&t.owner===m||t.assignee===m)&&t.due&&dayDiff(t.due)<=0).length;
+  if(mt)a.push(`✅ ${mt} tâche${mt>1?"s":""} de ta to-do pour aujourd’hui ou en retard`);
+  D.birthdays.forEach(b=>{const n=nextBday(b);if(n.days<=7)a.push(`🎂 Anniversaire de <b>${esc(b.name)}</b> ${n.days===0?"aujourd’hui !":n.days===1?"demain":`dans ${n.days} jours`}`)});
+  const exp=D.products.filter(p=>p.place==="pharmacie"&&p.expires&&dayDiff(p.expires)<0).length;if(exp)a.push(`💊 ${exp} produit${exp>1?"s":""} de pharmacie périmé${exp>1?"s":""}`);
+  const ol=D.loans.filter(l=>!l.back_at&&nw-new Date(l.created_at)>30*864e5);ol.forEach(l=>a.push(`🔁 ${esc(l.what)} ${l.direction==="prete"?"prêté à":"emprunté à"} ${esc(l.who)} depuis plus d’un mois`));
+  return a.length?`<div class="box remind"><b>📌 À ne pas oublier</b><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+}
+function wall(m){
+  const M=D.messages.filter(x=>Date.now()-new Date(x.created_at)<14*864e5).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8);
+  return`<h2>💬 Messages à la famille</h2><form id="fmsg" class="line"><input class="inp" id="mtext" placeholder="Ex. : je rentre tard ce soir" autocomplete="off" enterkeyhint="send" maxlength="300"><button class="btn">Envoyer</button></form>`+
+    M.map(x=>R("💬",esc(x.body),`${esc(x.member)} · ${ago(x.created_at)}`,x.member===m?`<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer mon message">✕</button>`:"")).join("");
+}
+
 // ---------- Installation sur l'écran d'accueil
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;render()});
@@ -468,6 +535,7 @@ function render(){
   let v="";
   if(tab==="do"){
     v+=installBox();
+    if(!D.famErr)v+=reminders(m)+wall(m);
     if(W.length)v+="<h2>À terminer, points à prendre</h2>"+W.map(w=>{const T=TWO.find(a=>a.id===w.task);if(!T)return"";return R(T.ic,T.n,`lancé par ${esc(w.member)} · ${ago(w.created_at)}`,`<button class="btn sun" data-end="${w.id}">${T.end} +${T.e}</button>`," wait")}).join("");
     const my=(D.svc.find(s=>s.member===m)||{}).points||0;
     v+="<h2>Services</h2>"+D.sreq.filter(r=>r.to_member===m).map(r=>R("🤝",`Service demandé par ${esc(r.from_member)}`,`${esc(r.what)} · ${ago(r.created_at)}`,`<button class="btn sun" data-sdone="${r.id}">Rendu</button>`," wait")).join("");
@@ -489,15 +557,19 @@ function render(){
     v+="<h2>Qui a fait quoi</h2>"+D.log.slice(0,40).map(x=>R(x.kind==="p"?"🙋":"✅",esc(x.label),`${esc(x.member)} · ${ago(x.created_at)}`,`<b style="font-weight:800">${x.points>0?"+":""}${x.points}</b>`)).join("");
     if(me.is_parent)v+=`<button class="btn ghost" data-backup="1" style="width:100%;margin-top:16px">💾 Télécharger une sauvegarde de tout</button><p class="mute">Une copie est aussi faite automatiquement chaque dimanche dans Supabase.</p>`;
   }else if(tab==="plan"){
+    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["cal","📅 Agenda"],["inf","📇 Infos"]].map(([k,l])=>`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
+    if(famView!=="out")v+=D.famErr?needSql("7_lot3.sql"):famView==="cal"?agendaView(m):infosView(m);
+    else{
     const td=(new Date().getDay()+6)%7,nw=Date.now(),mine=sch(m);
     v+="<h2>Qui est sorti ?</h2>"+(D.outs.length?D.outs.map(o=>{const pl=new Date(o.leave_at)>nw;return R(pl?"🕒":"🚪",pl?`${esc(o.member)} sort dans ${Math.ceil((new Date(o.leave_at)-nw)/6e4)} min`:`${esc(o.member)} est sorti`,`${esc(o.what)}${o.back?` · retour vers ${esc(o.back)}`:""} · ${pl?`prévu à ${hhmm(o.leave_at)}`:ago(o.leave_at)}`,o.member===m?`<button class="btn sun" data-home="${o.id}">${pl?"Annuler":"Je suis rentré"}</button>`:""," wait")}).join(""):`<p class="mute">Tout le monde est à la maison.</p>`);
     v+=`<h2>Je préviens que je sors</h2><input class="inp" id="owhat" placeholder="Où tu vas ? (ex. : chez Inès, foot, courses)"><label class="mute" for="oat">Heure de départ (vide = je sors maintenant)</label><input class="inp" id="oat" type="time"><label class="mute" for="oback">Retour vers (facultatif)</label><div style="display:flex;gap:8px"><input class="inp" id="oback" type="time"><button class="btn" data-out="1" style="margin-bottom:8px">Je sors</button></div>`;
     v+=`<h2>Mon emploi du temps</h2><p class="mute" style="margin:-4px 0 10px">Écris ce que tu fais chaque jour. Ça s’enregistre tout seul.</p>`+DAYS.map((d,i)=>`<label class="day"><span>${d}</span><input class="inp" data-day="${i}" value="${esc(mine[i]||"")}" placeholder="Ex. : école 8h–16h30"></label>`).join("");
     v+="<h2>Les emplois du temps de la famille</h2>"+MEMBERS.map(n=>{const sc=sch(n);return`<details class="row" style="display:block"><summary style="cursor:pointer"><b>${esc(n)}</b> <span class="mute">· aujourd’hui : ${esc(sc[td]||"pas rempli")}</span></summary>${DAYS.map((d,i)=>`<div class="mute" style="margin-top:6px"><b>${d}</b> : ${esc(sc[i]||"—")}</div>`).join("")}</details>`}).join("");
+    }
   }
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
   const ta=myTodoAlerts(m),bd=n=>n?`<span class="badge">${n}</span>`:"";
-  const TABS=[["do","🏠","Maison",""],["shop","🛒","Courses",bd(free)],["todo","✅","To-do",bd(ta)],["idea","💡","Idées",""],["plan","📅","Planning",""],["rank","🏆","Score",""]];
+  const TABS=[["do","🏠","Maison",""],["shop","🛒","Courses",bd(free)],["todo","✅","To-do",bd(ta)],["idea","💡","Idées",""],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["rank","🏆","Score",""]];
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button></h1>
   ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
   ${PUSH&&!pushOn?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
@@ -547,6 +619,12 @@ document.addEventListener("click",async e=>{
     else if(d.lvl){const [id,l]=d.lvl.split(":");await setLevel(D.products.find(p=>p.id==id),l)}
     else if(d.edit){edit=!edit;render()}
     else if(d.shv){shopView=d.shv;edit=false;render()}
+    else if(d.fv){famView=d.fv;render()}
+    else if(d.msgdel){await db(sb.from("messages").delete().eq("id",d.msgdel));load()}
+    else if(d.gdel){await db(sb.from("gifts").delete().eq("id",d.gdel));load()}
+    else if(d.bdel){const b=D.birthdays.find(x=>String(x.id)===d.bdel);if(b&&confirm(`Retirer l’anniversaire de ${b.name} ?`)){await db(sb.from("birthdays").delete().eq("id",b.id));load()}}
+    else if(d.infdel){const i=D.infos.find(x=>String(x.id)===d.infdel);if(i&&confirm(`Supprimer « ${i.label} » ?`)){await db(sb.from("infos").delete().eq("id",i.id));load()}}
+    else if(d.loanback){await db(sb.from("loans").update({back_at:now()}).eq("id",d.loanback));toast("Noté comme rendu ✓");load()}
     else if(d.mfill){await menuFill()}
     else if(d.rdel){const r=D.recipes.find(x=>String(x.id)===d.rdel);if(r&&confirm(`Supprimer la recette « ${r.name} » ?`)){await db(sb.from("recipes").delete().eq("id",r.id));load()}}
     // To-do
@@ -565,6 +643,7 @@ document.addEventListener("click",async e=>{
   }catch(_){}
 });
 document.addEventListener("change",async e=>{const el=e.target;const ds=el.dataset||{};
+  if(me&&ds.gift){el.blur();try{await db(sb.from("gifts").update({bought:el.checked}).eq("id",ds.gift));load()}catch(_){}return}
   if(me&&(ds.paisle||ds.pdate||ds.mrec!==undefined||ds.mcook!==undefined)){el.blur();try{
     if(ds.paisle){await db(sb.from("products").update({aisle:el.value}).eq("id",ds.paisle));load()}
     else if(ds.pdate){const [f,id]=ds.pdate.split(":");await db(sb.from("products").update({[f]:el.value||null}).eq("id",id));toast("Date enregistrée");load()}
@@ -583,6 +662,12 @@ document.addEventListener("submit",async e=>{
     else if(id==="ftodo"&&me)await todoAdd();
     else if(id==="fidea"&&me)await ideaAdd();
     else if(id==="frec"&&me)await recipeAdd();
+    else if(id==="fmsg"&&me){const t=$("mtext").value.trim();if(t){await db(sb.from("messages").insert({member:me.member,body:t}));$("mtext").value="";document.activeElement.blur();toast("Message envoyé à la famille");load()}}
+    else if(id==="fcal"&&me){await db(sb.from("settings").update({calendar_id:$("calid").value.trim()||null}).eq("id",1));toast("Agenda enregistré");document.activeElement.blur();load()}
+    else if(id==="fbday"&&me){const name=$("bname").value.trim(),day=parseInt($("bday").value,10),month=+$("bmonth").value,year=parseInt($("byear").value,10)||null;if(!name||!(day>=1&&day<=31)){toast("Indique un prénom et un jour valide");return}await db(sb.from("birthdays").insert({name,day,month,year}));openT.delete("addb");toast(`Anniversaire de ${name} ajouté 🎂`);document.activeElement.blur();load()}
+    else if(e.target.dataset.gadd&&me){const inp=e.target.querySelector("input"),t=inp.value.trim();if(t){await db(sb.from("gifts").insert({owner:me.member,birthday_id:+e.target.dataset.gadd,idea:t}));openT.add("g"+e.target.dataset.gadd);inp.value="";inp.blur();load()}}
+    else if(id==="finfo"&&me){await db(sb.from("infos").insert({label:$("ilab").value.trim(),value:$("ival").value.trim()}));toast("Info ajoutée");document.activeElement.blur();load()}
+    else if(id==="floan"&&me){await db(sb.from("loans").insert({what:$("lwhat").value.trim(),who:$("lwho").value.trim(),direction:$("ldir").value,member:me.member}));toast("C’est noté 🔁");document.activeElement.blur();load()}
     else if(e.target.dataset.addstep&&me){const inp=e.target.querySelector("input"),txt=inp.value.trim(),t=findTodo(e.target.dataset.addstep);if(txt&&t){await db(sb.from("todos").update({steps:[...t.steps,{t:txt,d:false}]}).eq("id",t.id));openT.add(String(t.id));inp.value="";inp.blur();load()}}
     else if(e.target.dataset.iedit&&me)await ideaSave(e.target.dataset.iedit,e.target);
     else if(id==="lg"){const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(error){$("err").textContent="E-mail ou mot de passe incorrect.";return}start()}
