@@ -81,6 +81,14 @@ details.more[open] summary{margin-bottom:6px}
 .idea{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px}
 .idea p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .box{background:var(--card);border-radius:16px;padding:14px;margin-top:14px}
+.aisle{font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 2px 6px}
+.warn{color:#A86400;font-weight:700}@media (prefers-color-scheme:dark){.warn{color:#F7C531}}
+.mline{display:grid;grid-template-columns:70px 1fr;gap:6px 8px;align-items:center;margin-top:8px}.mline .inp{margin:0}.mline select[data-mcook]{grid-column:2}
+.cap{display:inline-block}.cap::first-letter{text-transform:uppercase}
+.btn[style*="width:100%"]{white-space:normal}.dl{display:block}.dl .inp{margin-top:4px}
+.inst{border:2px solid var(--teal)}.inst ol{margin:8px 0;padding-left:20px}.inst li{margin:4px 0}
+.shr{display:inline-block;border:2px solid currentColor;border-radius:6px;padding:0 5px;font-weight:800;line-height:1.2}
+.off{background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -110,7 +118,7 @@ const DEF_TASKS=[["Passer l’aspirateur","🧹",2,"maison"],["Sortir les poubel
  .map(([name,icon,points,kind],i)=>({id:"d"+i,name,icon,points,kind,parent_only:false,sort:i}));
 const TASKS=k=>(D.tasks.length?D.tasks:DEF_TASKS).filter(t=>t.kind===k).sort((a,b)=>(a.sort-b.sort)||(a.id>b.id?1:-1));
 const findTask=id=>(D.tasks.length?D.tasks:DEF_TASKS).find(t=>String(t.id)===String(id));
-const PLACES=[["frigo","🧊","Frigo"],["placard","🥫","Placard"],["congelo","❄️","Congélateur"],["autre","🧴","Maison"]];
+const PLACES=[["frigo","🧊","Frigo"],["placard","🥫","Placard"],["congelo","❄️","Congélateur"],["pharmacie","💊","Pharmacie"],["autre","🧴","Maison"]];
 const LEVELS=[["plein","Plein"],["peu","Peu"],["plus","Plus"]];
 const SHOP_PTS=3; // points pour celui qui fait les courses (1 fois par sortie de 3 h)
 const $=i=>document.getElementById(i);
@@ -118,8 +126,8 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const now=()=>new Date().toISOString();
 const norm=s=>String(s).toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const same=(a,b)=>{const x=norm(a),y=norm(b);return x===y||x+"s"===y||x===y+"s"||x+"x"===y||x===y+"x"};
-let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false};
+let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list";
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false};
 const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -133,43 +141,200 @@ const sch=n=>Object.fromEntries(D.sched.filter(s=>s.member===n).map(s=>[s.day,s.
 const byName=(a,b)=>a.name.localeCompare(b.name,"fr");
 
 async function load(){
+  if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  const r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false})]);
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas"].forEach((n,i)=>D[n]=r[i].data||[]);
-  D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today())])}catch(_){useCache();return}
+  if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
+  OFF=false;delete D.cachedAt;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu"].forEach((n,i)=>D[n]=r[i].data||[]);
+  D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
   D.todos.forEach(t=>{if(!Array.isArray(t.steps))t.steps=[]});
   D.set=D.set[0]||{};
   MEMBERS=D.profiles.map(p=>p.member);
   if(first){D.outs.forEach(o=>{if(new Date(o.leave_at)<=Date.now())seen.add(o.id)});first=false}
+  saveCache();
   busy()?pend=true:render();
 }
 
+// ---------- Hors connexion : cache local + file d'attente (courses)
+let OFF=false,OUT=[];try{OUT=JSON.parse(localStorage.getItem("fm_out")||"[]")}catch(_){}
+const saveOut=()=>{try{localStorage.setItem("fm_out",JSON.stringify(OUT))}catch(_){}};
+const netErr=e=>/fetch|network|load failed|offline/i.test((e&&e.message)||"");
+function saveCache(){try{localStorage.setItem("fm_cache",JSON.stringify({at:now(),D}))}catch(_){}}
+function applyLocal(o){
+  const L=o.t==="products"?D.products:D.log;
+  if(o.op==="insert"){const row={id:o.tmp,created_at:now(),...o.data};o.t==="log"?L.unshift(row):L.push(row);return}
+  const x=L.find(y=>String(y.id)===String(o.id));if(!x)return;
+  if(o.op==="update")Object.assign(x,o.data);else L.splice(L.indexOf(x),1);
+}
+function useCache(){
+  OFF=true;
+  try{const c=JSON.parse(localStorage.getItem("fm_cache")||"null");if(c){Object.assign(D,c.D);D.cachedAt=c.at;MEMBERS=D.profiles.map(p=>p.member)}}catch(_){}
+  OUT.forEach(applyLocal);busy()?pend=true:render();
+}
+function queue(o){
+  o={...o,data:o.data?{...o.data}:undefined};
+  if(String(o.id||"").startsWith("tmp")){const ins=OUT.find(x=>x.tmp===o.id);if(ins){if(o.op==="update")Object.assign(ins.data,o.data);else OUT.splice(OUT.indexOf(ins),1)}}
+  else{if(o.op==="insert")o.tmp="tmp"+Date.now()+Math.random().toString(36).slice(2,6);OUT.push(o)}
+  saveOut();applyLocal(o);
+}
+const buildQ=o=>{let q=sb.from(o.t);return o.op==="insert"?q.insert(o.data):o.op==="update"?q.update(o.data).eq("id",o.id):q.delete().eq("id",o.id)};
+async function pw(o){
+  if(OFF||!navigator.onLine){OFF=true;queue(o);return null}
+  const r=await buildQ(o);
+  if(r.error){if(netErr(r.error)){OFF=true;queue(o);return null}toast("Erreur : "+r.error.message);throw r.error}
+  return r;
+}
+const after=()=>OFF?(busy()?pend=true:render()):load();
+async function flush(){
+  if(!OUT.length||!navigator.onLine)return;const n=OUT.length;
+  while(OUT.length){const o=OUT[0],r=await buildQ(o);if(r.error&&netErr(r.error))return;OUT.shift();saveOut()}
+  toast(`Réseau revenu : ${n} modification${n>1?"s":""} envoyée${n>1?"s":""} ✓`);
+}
+window.addEventListener("online",async()=>{if(!me)return;await flush();load()});
+window.addEventListener("offline",()=>{OFF=true;if(me)render()});
+
+// ---------- Rayons du magasin
+const AISLES=[["fruits","🥕","Fruits et légumes"],["boulangerie","🥖","Boulangerie"],["frais","🧀","Frais, crèmerie"],["viande","🥩","Boucherie, poisson"],["epicerie","🥫","Épicerie"],["boissons","🧃","Boissons"],["surgeles","❄️","Surgelés"],["hygiene","🧴","Hygiène, pharmacie"],["entretien","🧽","Entretien"],["autre","🛍️","Autre"]];
+const AISLE_WORDS=[["surgeles","surgel congel glace frites"],["entretien","lessive vaisselle essuie eponge javel poubelle nettoyant adoucissant sopalin serpillere"],["hygiene","savon shampo dentifrice douche toilette coton deodorant rasoir couche mouchoir pansement paracetamol serum desinfectant solaire"],["epicerie","conserve pates riz huile sucre farine cafe the cereale semoule sel poivre epice biscuit chocolat confiture miel sauce ketchup mayo moutarde pois chiche lentille haricot thon vinaigre levure"],["boulangerie","pain baguette brioche croissant viennoiserie"],["viande","poulet viande steak boeuf agneau dinde poisson saumon merguez hach cordon escalope"],["frais","lait beurre yaourt fromage creme oeuf jambon lardon margarine compote"],["boissons","eau jus soda coca sirop limonade"],["fruits","pomme banane orange citron salade tomate carotte oignon ail courgette patate poivron fruit legume avocat fraise raisin poire concombre persil coriandre menthe aubergine champignon kiwi melon"]];
+function guessAisle(name,place){
+  if(place==="congelo")return"surgeles";if(place==="pharmacie")return"hygiene";
+  const n=" "+norm(name);for(const [k,w] of AISLE_WORDS)if(w.split(" ").some(x=>n.includes(" "+x)))return k;return"autre";
+}
+const aisleOf=p=>p.aisle||guessAisle(p.name,p.place);
+const fmtDate=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+
 // ---------- Onglet Courses
+function stockSub(p){
+  const a=[];
+  if(p.need)a.push(p.taken_by?`${esc(p.taken_by)} le prend`:"à racheter");
+  if(p.place==="congelo"&&p.frozen_at){const d=Math.max(0,-dayDiff(p.frozen_at)),mo=Math.floor(d/30);a.push(`<span class="${mo>=6?"late":mo>=3?"warn":""}">❄️ congelé ${d<30?`il y a ${d} j`:`il y a ${mo} mois`}</span>`)}
+  if(p.place==="pharmacie"&&p.expires){const d=dayDiff(p.expires);a.push(`<span class="${d<0?"late":d<=30?"warn":""}">${d<0?"⚠️ périmé depuis le":"périme le"} ${fmtDate(p.expires)}</span>`)}
+  if(!a.length&&p.bought_by)a.push(`acheté par ${esc(p.bought_by)} ${ago(p.bought_at)}`);
+  return a.join(" · ");
+}
 function shop(m){
+  let v=`<div class="seg2" role="group" aria-label="Vue">${[["list","🛒 Liste"],["menu","🍽️ Menu"]].map(([k,l])=>`<button data-shv="${k}" aria-pressed="${shopView===k}">${l}</button>`).join("")}</div>`;
+  if(shopView==="menu")return v+menuView(m);
   const P=D.products,need=P.filter(p=>p.need).sort((a,b)=>(!!a.taken_by-!!b.taken_by)||byName(a,b)),free=need.filter(p=>!p.taken_by).length;
-  let v=`<h2>À racheter</h2><form id="fadd" class="line"><input class="inp" id="qadd" placeholder="Ajouter (ex. : 2 baguettes)" autocomplete="off" enterkeyhint="done"><button class="btn">Ajouter</button></form>`;
-  v+=need.length?need.map(p=>{
+  v+=`<h2>À racheter${need.length?` (${need.length})`:""}</h2><form id="fadd" class="line"><input class="inp" id="qadd" placeholder="Ajouter (ex. : 2 baguettes)" autocomplete="off" enterkeyhint="done"><button class="btn">Ajouter</button></form>`;
+  const rowNeed=p=>{
     const t=p.taken_by,mine=t===m;
     const sub=t?`${mine?"Tu le prends":esc(t)+" le prend"} · ${ago(p.taken_at)}`:p.asked_by?`demandé par ${esc(p.asked_by)} · ${ago(p.asked_at)}`:"";
     const btn=!t?`<button class="btn" data-take="${p.id}">Je le prends</button>`
       :mine?`<div class="acts"><button class="btn ghost sm" data-drop="${p.id}" aria-label="Je ne le prends plus">✕</button><button class="btn" data-buy="${p.id}">Acheté</button></div>`
       :`<button class="btn ghost sm" data-buy="${p.id}">Acheté</button>`;
     return R(t?"✋":"🛒",esc(p.name),sub,btn,mine?" wait":t?" taken":"");
-  }).join(""):`<p class="mute">Rien à racheter pour l’instant.</p>`;
-  if(free>1)v+=`<button class="btn sun" data-takeall="1" style="width:100%">Je pars faire les courses : je prends les ${free} articles</button>`;
-  v+=`<h2>À la maison</h2><p class="mute" style="margin:-4px 0 10px">Quand un produit est fini, appuie sur « Plus » : il passe dans « À racheter ».</p>`;
+  };
+  v+=need.length?AISLES.map(([k,ic,l])=>{const L=need.filter(p=>aisleOf(p)===k);return L.length?`<div class="aisle">${ic} ${l}</div>`+L.map(rowNeed).join(""):""}).join("")
+    :`<p class="mute">Rien à racheter pour l’instant.</p>`;
+  if(free>1)v+=`<button class="btn sun" data-takeall="1" style="width:100%;margin-top:6px">🛒 Je pars : je prends les ${free} articles</button>`;
+  v+=`<h2>À la maison</h2>`;
+  const exp=P.filter(p=>p.place==="pharmacie"&&p.expires&&dayDiff(p.expires)<0).length,old=P.filter(p=>p.place==="congelo"&&p.frozen_at&&-dayDiff(p.frozen_at)>=180).length;
+  if(exp||old)v+=`<div class="row wait"><div class="t">${[exp?`⚠️ ${exp} produit${exp>1?"s":""} de pharmacie périmé${exp>1?"s":""}`:"",old?`❄️ ${old} produit${old>1?"s":""} congelé${old>1?"s":""} depuis plus de 6 mois`:""].filter(Boolean).join("<br>")}</div></div>`;
+  v+=`<p class="mute" style="margin:-4px 0 10px">Quand un produit est fini, appuie sur « Plus » : il passe dans « À racheter ».</p>`;
   v+=PLACES.map(([k,ic,l])=>{
     const L=P.filter(p=>p.keep&&p.place===k).sort(byName);if(!L.length)return"";
     return`<details class="grp" data-place="${k}"${closed.has(k)?"":" open"}><summary><b>${ic} ${l}</b> <span class="mute">· ${L.length}</span></summary>${L.map(p=>{
-      const sub=p.need?(p.taken_by?`${esc(p.taken_by)} le prend`:"à racheter"):p.bought_by?`acheté par ${esc(p.bought_by)} ${ago(p.bought_at)}`:"";
-      const act=edit?`<button class="btn ghost sm" data-del="${p.id}" aria-label="Retirer ${esc(p.name)}">🗑️</button>`
-        :`<div class="seg" role="group" aria-label="Niveau de ${esc(p.name)}">${LEVELS.map(([lv,lb])=>`<button class="l-${lv}" data-lvl="${p.id}:${lv}" aria-pressed="${p.level===lv}">${lb}</button>`).join("")}</div>`;
-      return R("",esc(p.name),sub,act);
+      if(edit)return`<div class="row" style="display:block"><b>${esc(p.name)}</b><div class="line" style="margin-top:8px"><select class="inp" data-paisle="${p.id}" aria-label="Rayon de ${esc(p.name)}">${AISLES.map(([a,ai,al])=>`<option value="${a}"${aisleOf(p)===a?" selected":""}>${ai} ${al}</option>`).join("")}</select><button class="btn ghost sm" data-del="${p.id}" aria-label="Retirer ${esc(p.name)}" style="margin-bottom:8px">🗑️</button></div>${p.place==="congelo"?`<label class="mute dl">Congelé le <input class="inp" type="date" data-pdate="frozen_at:${p.id}" value="${p.frozen_at||""}"></label>`:""}${p.place==="pharmacie"?`<label class="mute dl">Périme le <input class="inp" type="date" data-pdate="expires:${p.id}" value="${p.expires||""}"></label>`:""}</div>`;
+      return R("",esc(p.name),stockSub(p),`<div class="seg" role="group" aria-label="Niveau de ${esc(p.name)}">${LEVELS.map(([lv,lb])=>`<button class="l-${lv}" data-lvl="${p.id}:${lv}" aria-pressed="${p.level===lv}">${lb}</button>`).join("")}</div>`);
     }).join("")}</details>`;
   }).join("");
-  v+=edit?`<h2>Ajouter un produit</h2><form id="fcat"><input class="inp" id="cname" placeholder="Nom du produit (ex. : Moutarde)" autocomplete="off" required><select class="inp" id="cplace">${PLACES.map(([k,ic,l])=>`<option value="${k}">${ic} ${l}</option>`).join("")}</select><button class="btn" style="width:100%">Ajouter à la maison</button></form><button class="btn ghost" data-edit="1" style="width:100%;margin-top:12px">Terminé</button>`
-    :`<button class="btn ghost" data-edit="1" style="width:100%;margin-top:8px">✏️ Ajouter ou retirer des produits</button>`;
+  v+=edit?`<h2>Ajouter un produit</h2><form id="fcat"><input class="inp" id="cname" placeholder="Nom du produit (ex. : Moutarde)" autocomplete="off" required><select class="inp" id="cplace" aria-label="Où le ranger">${PLACES.map(([k,ic,l])=>`<option value="${k}">${ic} ${l}</option>`).join("")}</select><button class="btn" style="width:100%">Ajouter à la maison</button></form><button class="btn ghost" data-edit="1" style="width:100%;margin-top:12px">Terminé</button>`
+    :`<button class="btn ghost" data-edit="1" style="width:100%;margin-top:8px">✏️ Modifier : produits, rayons, dates</button>`;
   return v;
+}
+async function setLevel(p,l){
+  if(!p||p.level===l)return;const o={level:l};
+  if(l==="plus"&&!p.need)Object.assign(o,{need:true,asked_by:me.member,asked_at:now(),taken_by:null,taken_at:null});
+  if(l==="plein"&&p.need)Object.assign(o,{need:false,taken_by:null,taken_at:null});
+  await pw({t:"products",op:"update",id:p.id,data:o});
+  if(o.need)toast(`${p.name} : ajouté à « À racheter »`);after();
+}
+async function buy(p){
+  if(!p)return;const m=me.member;
+  if(p.keep){const o={need:false,level:"plein",taken_by:null,taken_at:null,asked_by:null,asked_at:null,bought_by:m,bought_at:now()};if(p.place==="congelo")o.frozen_at=today();await pw({t:"products",op:"update",id:p.id,data:o})}
+  else await pw({t:"products",op:"delete",id:p.id});
+  const recent=D.log.some(x=>x.member===m&&x.label==="Courses faites"&&Date.now()-new Date(x.created_at)<3*36e5);
+  if(!recent){await pw({t:"log",op:"insert",data:{member:m,label:"Courses faites",points:SHOP_PTS,kind:"f"}});toast(`${p.name} : acheté · +${SHOP_PTS} pts pour ${m}`)}
+  else toast(`${p.name} : acheté`);
+  after();
+}
+async function quickAdd(){
+  const t=$("qadd").value.trim();if(!t)return;const m=me.member,ex=D.products.find(p=>same(p.name,t));
+  if(ex&&ex.need){toast(`${ex.name} est déjà dans la liste`)}
+  else if(ex){await pw({t:"products",op:"update",id:ex.id,data:{need:true,level:"plus",asked_by:m,asked_at:now(),taken_by:null,taken_at:null}});toast(`${ex.name} : ajouté`)}
+  else{await pw({t:"products",op:"insert",data:{name:t,place:"autre",level:"plus",need:true,keep:false,asked_by:m,asked_at:now(),aisle:guessAisle(t)}});toast(`${t} : ajouté`)}
+  $("qadd").value="";document.activeElement.blur();after();
+}
+async function catAdd(){
+  const n=$("cname").value.trim(),pl=$("cplace").value;if(!n)return;const ex=D.products.find(p=>same(p.name,n));
+  if(ex&&ex.keep){toast(`${ex.name} existe déjà`);return}
+  if(ex)await db(sb.from("products").update({keep:true,place:pl}).eq("id",ex.id));
+  else await db(sb.from("products").insert({name:n,place:pl,keep:true}));
+  toast(`${n} : ajouté à la maison`);$("cname").value="";document.activeElement.blur();load();
+}
+
+// ---------- Menu de la semaine
+function menuView(m){
+  if(D.menuErr)return needSql("6_lot2.sql");
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(today()+"T12:00");d.setDate(d.getDate()+i);return d.toISOString().slice(0,10)});
+  let v=`<p class="mute" style="margin:12px 0 0">Choisis les repas, puis ajoute d’un coup les ingrédients qui manquent.</p>`;
+  v+=days.map(day=>{
+    const dt=new Date(day+"T12:00"),we=[0,6].includes(dt.getDay()),dd=dayDiff(day);
+    const lab=dd===0?"Aujourd’hui":dd===1?"Demain":dt.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"short"});
+    return`<div class="box"><b class="cap">${lab}</b>${(we?["midi","soir"]:["soir"]).map(meal=>{
+      const e=D.menu.find(x=>x.day===day&&x.meal===meal)||{},key=`${day}|${meal}`;
+      return`<div class="mline"><span class="mute">${meal==="midi"?"☀️ Midi":"🌙 Soir"}</span><select class="inp" data-mrec="${key}" aria-label="Repas ${meal}">${`<option value="">— rien de prévu —</option>`}${D.recipes.map(r=>`<option value="${r.id}"${String(e.recipe_id)===String(r.id)?" selected":""}>${esc(r.name)}</option>`).join("")}${e.label?`<option value="__lbl" selected>✏️ ${esc(e.label)}</option>`:""}<option value="__txt">✏️ Autre chose…</option></select><select class="inp" data-mcook="${key}" aria-label="Qui cuisine"><option value="">👩‍🍳 Qui cuisine ?</option>${MEMBERS.map(x=>`<option${e.cook===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div>`;
+    }).join("")}</div>`;
+  }).join("");
+  v+=`<button class="btn sun" data-mfill="1" style="width:100%;margin-top:14px">🛒 Ajouter les ingrédients de la semaine à la liste</button>`;
+  v+=`<details class="more box" data-place="recettes"${closed.has("recettes")?"":" open"}><summary>📖 Recettes (${D.recipes.length})</summary>${D.recipes.map(r=>R("",esc(r.name),esc((r.ingredients||[]).join(", ")),`<button class="btn ghost sm" data-rdel="${r.id}" aria-label="Supprimer ${esc(r.name)}">🗑️</button>`)).join("")}
+    <form id="frec" style="margin-top:10px"><input class="inp" id="rname" placeholder="Nom de la recette (ex. : Tajine)" autocomplete="off" required><textarea class="inp" id="ring" rows="4" placeholder="Ingrédients, un par ligne"></textarea><button class="btn" style="width:100%">Ajouter la recette</button></form></details>`;
+  return v;
+}
+async function saveMenu(key,patch){
+  const [day,meal]=key.split("|"),e=D.menu.find(x=>x.day===day&&x.meal===meal)||{};
+  const row={day,meal,recipe_id:e.recipe_id??null,label:e.label??null,cook:e.cook??null,...patch};
+  if(!row.recipe_id&&!row.label&&!row.cook)await db(sb.from("menu").delete().eq("day",day).eq("meal",meal));
+  else await db(sb.from("menu").upsert(row,{onConflict:"day,meal"}));
+  load();
+}
+async function menuFill(){
+  const m=me.member,ids=D.menu.filter(x=>x.recipe_id&&dayDiff(x.day)>=0&&dayDiff(x.day)<7).map(x=>String(x.recipe_id));
+  if(!ids.length){toast("Aucun repas avec recette cette semaine");return}
+  const ings=[];ids.forEach(id=>((D.recipes.find(r=>String(r.id)===id)||{}).ingredients||[]).forEach(i=>{if(!ings.some(x=>same(x,i)))ings.push(i)}));
+  let added=0,have=0,already=0;
+  for(const name of ings){
+    const p=D.products.find(x=>same(x.name,name));
+    if(p&&p.need){already++;continue}
+    if(p&&p.keep&&p.level==="plein"){have++;continue}
+    if(p)await db(sb.from("products").update({need:true,asked_by:m,asked_at:now(),taken_by:null,taken_at:null}).eq("id",p.id));
+    else await db(sb.from("products").insert({name,place:"autre",level:"plus",need:true,keep:false,asked_by:m,asked_at:now(),aisle:guessAisle(name)}));
+    added++;
+  }
+  toast(`${added} ajouté${added>1?"s":""} · ${have} déjà à la maison · ${already} déjà dans la liste`);load();
+}
+async function recipeAdd(){
+  const name=$("rname").value.trim();if(!name)return;
+  const ingredients=$("ring").value.split(/\n|,/).map(x=>x.replace(/^\s*[-•*]\s*/,"").trim()).filter(Boolean);
+  await db(sb.from("recipes").insert({name,ingredients}));toast(`Recette ajoutée : ${name}`);document.activeElement.blur();load();
+}
+
+// ---------- Installation sur l'écran d'accueil
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;render()});
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;toast("Appli installée ✓");render()});
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function installBox(){
+  if(standalone())return"";
+  let snooze=0;try{snooze=+localStorage.getItem("fm_inst")||0}catch(_){}
+  if(Date.now()<snooze)return"";
+  if(deferredPrompt)return`<div class="box inst"><b>📲 Installer Foyer Mazouz</b><p class="mute">Une icône sur l’écran d’accueil, comme une vraie appli.</p><div class="line"><button class="btn ghost" data-instno="1">Plus tard</button><button class="btn" data-inst="1" style="flex:1">Installer</button></div></div>`;
+  if(isIOS())return`<div class="box inst"><b>📲 Installer sur l’iPhone</b><ol class="mute"><li>Touche le bouton <b>Partager</b> <span class="shr" aria-hidden="true">⬆</span></li><li>Choisis <b>Sur l’écran d’accueil</b></li><li>Touche <b>Ajouter</b></li></ol><p class="mute">Introuvable ? Ouvre cette page dans <b>Safari</b>.</p><button class="btn ghost sm" data-instno="1">Plus tard</button></div>`;
+  if(/Android/i.test(navigator.userAgent))return`<div class="box inst"><b>📲 Installer sur Android</b><ol class="mute"><li>Menu <b>⋮</b> de Chrome (en haut à droite)</li><li><b>Ajouter à l’écran d’accueil</b> ou <b>Installer l’application</b></li></ol><button class="btn ghost sm" data-instno="1">Plus tard</button></div>`;
+  return"";
 }
 // ---------- Panneau des parents : tâches et points
 function parentPanel(m){
@@ -297,40 +462,12 @@ async function backupExport(){
   for(const t of T){const r=await sb.from(t).select("*");out[t]=r.error?null:r.data}
   download(`foyer-mazouz-sauvegarde-${today()}.json`,JSON.stringify(out,null,1),"application/json");
 }
-async function setLevel(p,l){
-  if(!p||p.level===l)return;const o={level:l};
-  if(l==="plus"&&!p.need)Object.assign(o,{need:true,asked_by:me.member,asked_at:now(),taken_by:null,taken_at:null});
-  if(l==="plein"&&p.need)Object.assign(o,{need:false,taken_by:null,taken_at:null});
-  await db(sb.from("products").update(o).eq("id",p.id));
-  if(o.need)toast(`${p.name} : ajouté à « À racheter »`);load();
-}
-async function buy(p){
-  if(!p)return;const m=me.member;
-  if(p.keep)await db(sb.from("products").update({need:false,level:"plein",taken_by:null,taken_at:null,asked_by:null,asked_at:null,bought_by:m,bought_at:now()}).eq("id",p.id));
-  else await db(sb.from("products").delete().eq("id",p.id));
-  const recent=D.log.some(x=>x.member===m&&x.label==="Courses faites"&&Date.now()-new Date(x.created_at)<3*36e5);
-  if(recent){toast(`${p.name} : acheté`);load()}else await add("Courses faites",SHOP_PTS,"f");
-}
-async function quickAdd(){
-  const t=$("qadd").value.trim();if(!t)return;const m=me.member,ex=D.products.find(p=>same(p.name,t));
-  if(ex&&ex.need){toast(`${ex.name} est déjà dans la liste`)}
-  else if(ex){await db(sb.from("products").update({need:true,level:"plus",asked_by:m,asked_at:now(),taken_by:null,taken_at:null}).eq("id",ex.id));toast(`${ex.name} : ajouté`)}
-  else{await db(sb.from("products").insert({name:t,place:"autre",level:"plus",need:true,keep:false,asked_by:m,asked_at:now()}));toast(`${t} : ajouté`)}
-  $("qadd").value="";document.activeElement.blur();load();
-}
-async function catAdd(){
-  const n=$("cname").value.trim(),pl=$("cplace").value;if(!n)return;const ex=D.products.find(p=>same(p.name,n));
-  if(ex&&ex.keep){toast(`${ex.name} existe déjà`);return}
-  if(ex)await db(sb.from("products").update({keep:true,place:pl}).eq("id",ex.id));
-  else await db(sb.from("products").insert({name:n,place:pl,keep:true}));
-  toast(`${n} : ajouté à la maison`);$("cname").value="";document.activeElement.blur();load();
-}
-
 function render(){
-  if(!me){$("app").innerHTML=`<h1>${APP}</h1><form class="goal" id="lg"><h2 style="margin-top:0">Connexion</h2><input class="inp" id="em" type="email" placeholder="Adresse e-mail" autocomplete="username" required><input class="inp" id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn">Se connecter</button><p class="mute" id="err"></p></form>`;return}
+  if(!me){$("app").innerHTML=`<h1>${APP}</h1>${installBox()}<form class="goal" id="lg"><h2 style="margin-top:0">Connexion</h2><input class="inp" id="em" type="email" placeholder="Adresse e-mail" autocomplete="username" required><input class="inp" id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn">Se connecter</button><p class="mute" id="err"></p></form>`;return}
   const m=me.member,f=pts(m),G=goal(m),W=D.waiting;
   let v="";
   if(tab==="do"){
+    v+=installBox();
     if(W.length)v+="<h2>À terminer, points à prendre</h2>"+W.map(w=>{const T=TWO.find(a=>a.id===w.task);if(!T)return"";return R(T.ic,T.n,`lancé par ${esc(w.member)} · ${ago(w.created_at)}`,`<button class="btn sun" data-end="${w.id}">${T.end} +${T.e}</button>`," wait")}).join("");
     const my=(D.svc.find(s=>s.member===m)||{}).points||0;
     v+="<h2>Services</h2>"+D.sreq.filter(r=>r.to_member===m).map(r=>R("🤝",`Service demandé par ${esc(r.from_member)}`,`${esc(r.what)} · ${ago(r.created_at)}`,`<button class="btn sun" data-sdone="${r.id}">Rendu</button>`," wait")).join("");
@@ -362,6 +499,7 @@ function render(){
   const ta=myTodoAlerts(m),bd=n=>n?`<span class="badge">${n}</span>`:"";
   const TABS=[["do","🏠","Maison",""],["shop","🛒","Courses",bd(free)],["todo","✅","To-do",bd(ta)],["idea","💡","Idées",""],["plan","📅","Planning",""],["rank","🏆","Score",""]];
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button></h1>
+  ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
   ${PUSH&&!pushOn?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
   ${tab==="do"||tab==="rank"?`<section class="goal" aria-live="polite"><div class="big">${f}<small> / ${G} points cette semaine</small></div><div class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></div><div class="mute">${f>=G?`Objectif atteint, ${esc(m)} !`:`Encore ${G-f} points avant dimanche soir.`} Sinon : ${PENALTY}.</div></section>`:""}
   <div class="tabs" role="tablist">${TABS.map(([k,i,l,b])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}"><span class="ti" aria-hidden="true">${i}</span>${l}${b}</button>`).join("")}</div>${v}`;
@@ -383,11 +521,14 @@ async function pushClick(){
 async function add(label,points,kind){await db(sb.from("log").insert({member:me.member,label,points,kind}));toast(`+${points} pt${points>1?"s":""} pour ${me.member} · ${label}`);load()}
 
 document.addEventListener("click",async e=>{
-  const b=e.target.closest("button");if(!b||!me||(b.closest("form")&&b.type!=="button"))return;const d=b.dataset,m=me.member,val=i=>$(i).value.trim();
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.inst){if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}deferredPrompt=null;render()}return}
+  if(b.dataset.instno){try{localStorage.setItem("fm_inst",String(Date.now()+7*864e5))}catch(_){}render();return}
+  if(!me||(b.closest("form")&&b.type!=="button"))return;const d=b.dataset,m=me.member,val=i=>$(i).value.trim();
   try{
     if(d.tab){tab=d.tab;edit=false;tedit=false;tdForm=false;render();window.scrollTo(0,0)}
     else if(d.push){await pushClick()}
-    else if(d.logout){await sb.auth.signOut();sb.removeAllChannels();me=null;render()}
+    else if(d.logout){await sb.auth.signOut();sb.removeAllChannels();me=null;["fm_me","fm_cache","fm_out"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});OUT=[];render()}
     else if(d.start){const T=TWO.find(a=>a.id===d.start);await db(sb.from("waiting").insert({task:T.id,member:m}));await add(`${T.n} · lancé`,T.s,"f")}
     else if(d.end){const w=D.waiting.find(x=>x.id==d.end),T=TWO.find(a=>a.id===w.task);await db(sb.from("waiting").delete().eq("id",w.id));await add(`${T.n} · terminé`,T.e,"f")}
     else if(d.one){const T=findTask(d.one);if(T)await add(T.name,T.points,"f")}
@@ -399,12 +540,15 @@ document.addEventListener("click",async e=>{
     else if(d.out){const w=val("owhat"),hm=$("oat").value;if(!w){toast("Dis où tu vas");return}let at=new Date();if(hm){const p=hm.split(":"),t=new Date();t.setHours(+p[0],+p[1],0,0);if(t>at)at=t}await db(sb.from("outings").insert({member:m,what:w,back:$("oback").value||null,leave_at:at.toISOString()}));toast("Tout le monde est prévenu");load()}
     else if(d.home){await db(sb.from("outings").delete().eq("id",d.home));toast(`Bon retour ${m} !`);load()}
     // Courses
-    else if(d.take){const r=await db(sb.from("products").update({taken_by:m,taken_at:now()}).eq("id",d.take).is("taken_by",null).select());if(!r.data||!r.data.length)toast("Quelqu’un l’a pris juste avant toi");load()}
-    else if(d.takeall){const r=await db(sb.from("products").update({taken_by:m,taken_at:now()}).eq("need",true).is("taken_by",null).select());const n=(r.data||[]).length;toast(`Tu prends ${n} article${n>1?"s":""}. Bonnes courses !`);load()}
-    else if(d.drop){await db(sb.from("products").update({taken_by:null,taken_at:null}).eq("id",d.drop));load()}
+    else if(d.take){if(OFF||!navigator.onLine){await pw({t:"products",op:"update",id:d.take,data:{taken_by:m,taken_at:now()}});after()}else{const r=await db(sb.from("products").update({taken_by:m,taken_at:now()}).eq("id",d.take).is("taken_by",null).select());if(!r.data||!r.data.length)toast("Quelqu’un l’a pris juste avant toi");load()}}
+    else if(d.takeall){if(OFF||!navigator.onLine){const F=D.products.filter(p=>p.need&&!p.taken_by);for(const p of F)await pw({t:"products",op:"update",id:p.id,data:{taken_by:m,taken_at:now()}});toast(`Tu prends ${F.length} articles. Bonnes courses !`);after()}else{const r=await db(sb.from("products").update({taken_by:m,taken_at:now()}).eq("need",true).is("taken_by",null).select());const n=(r.data||[]).length;toast(`Tu prends ${n} article${n>1?"s":""}. Bonnes courses !`);load()}}
+    else if(d.drop){await pw({t:"products",op:"update",id:d.drop,data:{taken_by:null,taken_at:null}});after()}
     else if(d.buy){await buy(D.products.find(p=>p.id==d.buy))}
     else if(d.lvl){const [id,l]=d.lvl.split(":");await setLevel(D.products.find(p=>p.id==id),l)}
     else if(d.edit){edit=!edit;render()}
+    else if(d.shv){shopView=d.shv;edit=false;render()}
+    else if(d.mfill){await menuFill()}
+    else if(d.rdel){const r=D.recipes.find(x=>String(x.id)===d.rdel);if(r&&confirm(`Supprimer la recette « ${r.name} » ?`)){await db(sb.from("recipes").delete().eq("id",r.id));load()}}
     // To-do
     else if(d.tds){tdScope=d.tds;tdForm=false;render()}
     else if(d.tdnew){tdForm=!tdForm;render();if(tdForm)setTimeout(()=>$("tdt")&&$("tdt").focus(),50)}
@@ -420,7 +564,13 @@ document.addEventListener("click",async e=>{
     else if(d.del){const p=D.products.find(x=>x.id==d.del);if(p&&confirm(`Retirer « ${p.name} » de la liste de la maison ?`)){await db(sb.from("products").delete().eq("id",p.id));load()}}
   }catch(_){}
 });
-document.addEventListener("change",async e=>{const el=e.target;if(me&&el.dataset&&el.dataset.step){const [id,i]=el.dataset.step.split(":");el.blur();try{await stepToggle(id,+i,el.checked)}catch(_){}return}if(me&&el.dataset&&el.dataset.turg){el.blur();try{await db(sb.from("todos").update({urgency:+el.value}).eq("id",el.dataset.turg));load()}catch(_){}return}if(me&&el.dataset&&el.dataset.tpts){const n=parseInt(el.value,10);if(!(n>=1&&n<=50)){toast("Points : entre 1 et 50");return}try{await db(sb.from("tasks").update({points:n}).eq("id",el.dataset.tpts));toast("Points modifiés")}catch(_){}return}if(me&&el.dataset&&el.dataset.day!==undefined){try{await db(sb.from("schedule").upsert({member:me.member,day:+el.dataset.day,entry:el.value.trim()},{onConflict:"member,day"}));toast("Enregistré")}catch(_){}}});
+document.addEventListener("change",async e=>{const el=e.target;const ds=el.dataset||{};
+  if(me&&(ds.paisle||ds.pdate||ds.mrec!==undefined||ds.mcook!==undefined)){el.blur();try{
+    if(ds.paisle){await db(sb.from("products").update({aisle:el.value}).eq("id",ds.paisle));load()}
+    else if(ds.pdate){const [f,id]=ds.pdate.split(":");await db(sb.from("products").update({[f]:el.value||null}).eq("id",id));toast("Date enregistrée");load()}
+    else if(ds.mrec!==undefined){if(el.value==="__lbl")return;if(el.value==="__txt"){const t=(prompt("Quel repas ?")||"").trim();if(!t){render();return}await saveMenu(ds.mrec,{recipe_id:null,label:t})}else await saveMenu(ds.mrec,{recipe_id:el.value?+el.value:null,label:null})}
+    else await saveMenu(ds.mcook,{cook:el.value||null});
+  }catch(_){}return}if(me&&el.dataset&&el.dataset.step){const [id,i]=el.dataset.step.split(":");el.blur();try{await stepToggle(id,+i,el.checked)}catch(_){}return}if(me&&el.dataset&&el.dataset.turg){el.blur();try{await db(sb.from("todos").update({urgency:+el.value}).eq("id",el.dataset.turg));load()}catch(_){}return}if(me&&el.dataset&&el.dataset.tpts){const n=parseInt(el.value,10);if(!(n>=1&&n<=50)){toast("Points : entre 1 et 50");return}try{await db(sb.from("tasks").update({points:n}).eq("id",el.dataset.tpts));toast("Points modifiés")}catch(_){}return}if(me&&el.dataset&&el.dataset.day!==undefined){try{await db(sb.from("schedule").upsert({member:me.member,day:+el.dataset.day,entry:el.value.trim()},{onConflict:"member,day"}));toast("Enregistré")}catch(_){}}});
 document.addEventListener("toggle",e=>{const ds=e.target.dataset||{};if(ds.place)e.target.open?closed.delete(ds.place):closed.add(ds.place);if(ds.todo)e.target.open?openT.add(ds.todo):openT.delete(ds.todo);if(ds.idea)e.target.open?openI.add(ds.idea):openI.delete(ds.idea)},true);
 document.addEventListener("input",e=>{if(e.target.id==="iq"){ideaQ=e.target.value;const q=norm(ideaQ);document.querySelectorAll(".idea").forEach(c=>c.style.display=!q||c.dataset.q.includes(q)?"":"none")}});
 document.addEventListener("submit",async e=>{
@@ -432,6 +582,7 @@ document.addEventListener("submit",async e=>{
     else if(id==="fbonus"&&me)await bonus();
     else if(id==="ftodo"&&me)await todoAdd();
     else if(id==="fidea"&&me)await ideaAdd();
+    else if(id==="frec"&&me)await recipeAdd();
     else if(e.target.dataset.addstep&&me){const inp=e.target.querySelector("input"),txt=inp.value.trim(),t=findTodo(e.target.dataset.addstep);if(txt&&t){await db(sb.from("todos").update({steps:[...t.steps,{t:txt,d:false}]}).eq("id",t.id));openT.add(String(t.id));inp.value="";inp.blur();load()}}
     else if(e.target.dataset.iedit&&me)await ideaSave(e.target.dataset.iedit,e.target);
     else if(id==="lg"){const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(error){$("err").textContent="E-mail ou mot de passe incorrect.";return}start()}
@@ -442,9 +593,11 @@ document.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(!busy()){pe
 async function start(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){render();return}
-  const {data}=await sb.from("profiles").select("*").eq("email",session.user.email.toLowerCase()).maybeSingle();
+  const {data,error}=await sb.from("profiles").select("*").eq("email",session.user.email.toLowerCase()).maybeSingle();
+  if(error){let c=null;try{c=JSON.parse(localStorage.getItem("fm_me")||"null")}catch(_){}if(c){me=c;useCache();return}render();$("err").textContent="Pas de connexion internet.";return}
   if(!data){await sb.auth.signOut();me=null;render();$("err").textContent="Compte non reconnu : ajoute-le dans la liste des membres (fichier 2_membres.sql).";return}
-  me={member:data.member,is_parent:data.is_parent};
+  me={member:data.member,is_parent:data.is_parent};try{localStorage.setItem("fm_me",JSON.stringify(me))}catch(_){}
+  await flush();
   sb.removeAllChannels();
   sb.channel("foyer").on("postgres_changes",{event:"*",schema:"public"},()=>load()).subscribe();
   await load();
