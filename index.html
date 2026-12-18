@@ -125,6 +125,7 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .bcat .bar{margin:0;height:12px;position:relative}.bcat .bar.over i{background:var(--coral)}.bcat .bar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
 .big2{font-size:20px;font-weight:800}.pmv{margin-top:2px}.seg2.sm{margin:0 0 8px}
 .row .t .mute b{display:inline}.dayh{font-size:13px;font-weight:800;color:var(--mute);margin:12px 2px 6px}
+.acklist{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:13px}.ackst{white-space:nowrap}.alert.info{border-left-color:var(--teal)}.alert.info.me{background:color-mix(in srgb,var(--teal) 10%,var(--card))}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -184,7 +185,7 @@ const opt=(x,sel)=>`<option value="${esc(x)}"${sel?" selected":""}>${nm(x)}</opt
 async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").order("created_at",{ascending:false}).limit(40),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket")])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket")])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
   ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket"].forEach((n,i)=>D[n]=r[i].data||[]);D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
@@ -554,38 +555,50 @@ const mapUrl=(a,b)=>`https://www.google.com/maps/search/?api=1&query=${a},${b}`;
 const getPos=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)}),()=>res(null),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})});
 
 // ---------- Signalements avec photo
-let alForm=false,alTags=new Set(),alText="",alFile=null,alPrev="";
+let alForm=false,alTags=new Set(),alText="",alFile=null,alPrev="",alKind="faire";const alSeen=new Set();
+const alAtt=a=>a.targets&&a.targets.length?a.targets:MEMBERS.filter(x=>x!==a.author);
+const alAck=(a,x)=>((a.acks||{})[x])||{};
+const alWait=(a,m)=>forMe(a,m)&&!a.done_at&&!(a.kind==="info"&&alAck(a,m).ok);
+const alStat=a=>alAtt(a).map(x=>{const k=alAck(a,x);return`<span class="ackst">${k.ok?"👍":k.seen?"👁️":"⏳"} ${nm(x)}${k.ok?` ${hhmm(k.ok)}`:k.seen?` vu ${hhmm(k.seen)}`:""}${k.note?` « ${esc(k.note)} »`:""}</span>`}).join("");
+function alMarkSeen(m){D.alerts.forEach(a=>{if(!a.done_at&&forMe(a,m)&&!alAck(a,m).seen&&!alSeen.has(a.id)){alSeen.add(a.id);try{sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{})}catch(_){}}})}
 const forMe=(a,m)=>a.author!==m&&(!a.targets||!a.targets.length||a.targets.includes(m));
 function alertsBox(m){
   if(D.alertErr)return me.is_parent?needSql("10_signalements.sql"):"";
   const open=D.alerts.filter(a=>!a.done_at),done=D.alerts.filter(a=>a.done_at&&Date.now()-new Date(a.done_at)<864e5);
   let v=open.length||done.length||alForm?`<h2>⚠️ Signalements</h2>`:"";
-  v+=open.map(a=>`<div class="alert${forMe(a,m)?" me":""}">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo du signalement de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}</span><div class="acts" style="margin-top:8px">${a.author!==m?`<button class="btn sm" data-aldone="${a.id}">C’est fait ✓</button>`:""}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le signalement">🗑️</button>`:""}</div></div></div>`).join("");
-  v+=done.map(a=>R("✅",esc(a.body),`réglé par ${nm(a.done_by||"?")} · ${quand(a.done_at)}`,"")).join("");
+  v+=open.map(a=>`<div class="alert${alWait(a,m)?" me":""}${a.kind==="info"?" info":""}">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo du signalement de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info · ":"🛠️ à faire · "}${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}</span><div class="acklist">${alStat(a)}</div><div class="acts" style="margin-top:8px">${a.author===m?"":a.kind==="info"?(forMe(a,m)&&!alAck(a,m).ok?`<button class="btn sm" data-alok="${a.id}">👍 Bien compris</button>`:forMe(a,m)?`<span class="mute">👍 Tu as compris</span>`:""):`<button class="btn sm" data-aldone="${a.id}">C’est fait ✓</button>`}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le signalement">🗑️</button>`:""}</div></div></div>`).join("");
+  v+=done.map(a=>R("✅",esc(a.body),a.kind==="info"?`${alAtt(a).length>1?"tout le monde a compris":`${nm(alAtt(a)[0])} a compris`} · ${quand(a.done_at)}`:`réglé par ${nm(a.done_by||"?")} · ${quand(a.done_at)}`,"")).join("");
   if(alForm){
     const others=MEMBERS.filter(x=>x!==m);
     v+=`<div class="box alert-form"><b>📸 Signaler quelque chose</b>
+    <div class="seg2 sm" role="group" aria-label="Type de signalement" style="margin-top:8px">${[["faire","🛠️ À faire"],["info","👀 Pour info"]].map(([k,l])=>`<button type="button" data-alkind="${k}" aria-pressed="${alKind===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:0 0 4px">${alKind==="info"?"La personne répond « 👍 Bien compris ».":"La personne répond « C’est fait ✓ »."}</p>
     <label class="btn ghost photo-btn">${alPrev?`<img src="${alPrev}" alt="Aperçu de la photo"> Changer la photo`:"📷 Prendre une photo (facultatif)"}<input type="file" id="alfile" accept="image/*" capture="environment" hidden></label>
     <textarea class="inp" id="altext" rows="3" placeholder="Ex. : Attention, n’oubliez pas de ranger les couverts dans le lave-vaisselle !">${esc(alText)}</textarea>
     <div class="mute" style="margin-bottom:6px">Pour qui ?</div>
     <div class="chips wrap">${[["","👨‍👩‍👧 Tout le monde"],...others.map(x=>[x,"@"+dn(x)])].map(([k,l])=>`<button type="button" data-altag="${esc(k)}" aria-pressed="${k===""?!alTags.size:alTags.has(k)}">${esc(l)}</button>`).join("")}</div>
     <div class="line" style="margin-top:10px"><button type="button" class="btn ghost" data-alnew="1">Annuler</button><button type="button" class="btn" data-alsend="1" style="flex:1">Envoyer</button></div></div>`;
   }else v+=`<button class="btn sun" data-alnew="1" style="width:100%;margin-top:${open.length||done.length?"4":"18"}px">📸 Signaler quelque chose</button>`;
+  setTimeout(()=>alMarkSeen(m),300);
   return v;
+}
+function alertsHistory(){
+  if(D.alertErr)return"";
+  const L=D.alerts.filter(a=>Date.now()-new Date(a.created_at)<31*864e5);if(!L.length)return"";
+  return sec("alh","⚠️ Signalements du mois",L.map(a=>`<div class="alert${a.done_at?"":" me"}${a.kind==="info"?" info":""}"><div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info":"🛠️ à faire"} · ${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}${a.done_at?` · ✅ ${a.kind==="info"?"compris":"réglé"} ${quand(a.done_at)}`:""}</span><div class="acklist">${alStat(a)}</div></div></div>`).join(""),L.filter(a=>!a.done_at).length);
 }
 async function alertSend(){
   const body=alText.trim()||(alFile?"Regarde la photo 👀":"");
   if(!body){toast("Écris un message ou prends une photo");return}
   let photo=null;
   if(alFile){toast("Envoi de la photo…",6000);try{const blob=await shrink(alFile);photo=`alerte-${Date.now()}.jpg`;const up=await sb.storage.from("preuves").upload(photo,blob,{contentType:"image/jpeg"});if(up.error){toast("Photo non envoyée : "+up.error.message);photo=null}}catch(_){photo=null}}
-  await db(sb.from("alerts").insert({author:me.member,targets:[...alTags],body,photo}));info(`⚠️ Signalement : ${body.slice(0,60)}`);
+  await db(sb.from("alerts").insert({author:me.member,targets:[...alTags],body,photo,...(D.alerts.length&&!("kind" in D.alerts[0])?{}:{kind:alKind})}));info(`⚠️ Signalement : ${body.slice(0,60)}`);
   const who=alTags.size?[...alTags].join(", "):"toute la famille";
   if(alPrev)URL.revokeObjectURL(alPrev);
-  alForm=false;alTags=new Set();alText="";alFile=null;alPrev="";
+  alForm=false;alTags=new Set();alText="";alFile=null;alPrev="";alKind="faire";
   toast(`Signalement envoyé à ${who} ⚠️`);load();
 }
 function alertCleanup(m){ // efface ses propres signalements réglés depuis plus de 3 jours
-  D.alerts.filter(a=>a.author===m&&a.done_at&&Date.now()-new Date(a.done_at)>3*864e5).forEach(async a=>{try{await sb.from("alerts").delete().eq("id",a.id);await rmPhoto(a.photo)}catch(_){}});
+  D.alerts.filter(a=>a.author===m&&a.done_at&&Date.now()-new Date(a.done_at)>35*864e5).forEach(async a=>{try{await sb.from("alerts").delete().eq("id",a.id);await rmPhoto(a.photo)}catch(_){}});
 }
 
 // ---------- Lot 5 : sections repliables, horodatage, annulations, tâches assignées, rappels, fiches horaires
@@ -1002,6 +1015,7 @@ function render(){
     v+=shopBox(m);
     }
     v+=`<h2>🏅 Badges</h2>`+MEMBERS.map(n=>{const b=badges(n);return R("",nm(n),b.length?b.map(x=>`<span class="chip">${x}</span>`).join(" "):"pas encore de badge","")}).join("");
+    if(me.is_parent)v+=alertsHistory();
     v+=historyView();
     if(me.is_parent)v+=`<button class="btn ghost" data-backup="1" style="width:100%;margin-top:16px">💾 Télécharger une sauvegarde de tout</button><p class="mute">Une copie est aussi faite automatiquement chaque dimanche dans Supabase.</p>`;
   }else if(tab==="plan"){
@@ -1023,7 +1037,7 @@ function render(){
   }
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
   const ta=myTodoAlerts(m),bd=n=>n?`<span class="badge">${n}</span>`:"";
-  const TABS=[["do","🏠","Maison",bd(D.alerts.filter(a=>!a.done_at&&forMe(a,m)).length)],["shop","🛒","Courses",bd(free)],["todo","✅","To-do",bd(ta)],["idea","💡","Idées",""],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["bud","💶","Budget",""],["rank","🏆","Score",""]];
+  const TABS=[["do","🏠","Maison",bd(D.alerts.filter(a=>alWait(a,m)).length)],["shop","🛒","Courses",bd(free)],["todo","✅","To-do",bd(ta)],["idea","💡","Idées",""],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["bud","💶","Budget",""],["rank","🏆","Score",""]];
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}${me.is_parent?"":""}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button></h1>
   ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
   ${PUSH&&!pushOn&&tab==="do"?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
@@ -1084,6 +1098,8 @@ document.addEventListener("click",async e=>{
     else if(d.alnew){alForm=!alForm;if(!alForm){if(alPrev)URL.revokeObjectURL(alPrev);alTags=new Set();alText="";alFile=null;alPrev=""}render()}
     else if(d.altag!==undefined){if(d.altag==="")alTags.clear();else alTags.has(d.altag)?alTags.delete(d.altag):alTags.add(d.altag);render()}
     else if(d.alsend){b.disabled=true;try{await alertSend()}finally{b.disabled=false}}
+    else if(d.alkind){alKind=d.alkind;render()}
+    else if(d.alok){const a=D.alerts.find(x=>String(x.id)===d.alok);if(a){const mot=prompt(`👍 Bien compris !\n\n« ${a.body.slice(0,80)} »\n\nUn petit mot pour ${dn(a.author)} ? (facultatif)`,"");if(mot===null)return;const r=await sb.rpc("alert_ack",{aid:a.id,quoi:"ok",mot:mot.trim()||null});if(r.error){toast("Erreur : "+r.error.message);return}info(`👍 Compris : ${a.body.slice(0,60)}`);toast(`${dn(a.author)} est prévenu(e) 👍`);load()}}
     else if(d.aldone){const a=D.alerts.find(x=>String(x.id)===d.aldone);await db(sb.from("alerts").update({done_at:now(),done_by:m}).eq("id",d.aldone));if(a)info(`✅ Réglé : ${a.body.slice(0,60)}`);toast("Merci ! L’auteur est prévenu ✓");load()}
     else if(d.aldel){const a=D.alerts.find(x=>String(x.id)===d.aldel);if(a&&confirm("Supprimer ce signalement ?")){await db(sb.from("alerts").delete().eq("id",a.id));await rmPhoto(a.photo);load()}}
     else if(d.ia){const t=findTodo(d.ia);if(t){b.disabled=true;toast("🤖 L’IA réfléchit…",8000);
