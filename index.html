@@ -206,6 +206,10 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .sm-badge{position:absolute;top:10px;right:14px;background:#e5484d;color:#fff;border-radius:999px;min-width:44px;height:44px;line-height:44px;font-size:24px;font-style:normal;font-weight:900}
 .sm-card2{display:flex;align-items:center;gap:14px;width:100%;border:3px solid var(--line);background:var(--card);border-radius:24px;padding:14px 16px;margin-bottom:12px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
 .sm-card2.new{border-color:#f5a623;background:#fff3c4}.sm-card2 .av{font-size:54px}.sm-card2 .tx{flex:1;display:flex;flex-direction:column;gap:3px}.sm-card2 b{font-size:26px}.sm-card2 i{font-style:normal;font-size:21px;line-height:1.3}.sm-card2 small{font-size:15px;color:var(--mute)}.sm-card2 .pl{font-size:40px;display:flex;flex-direction:column;align-items:center}
+.msgbox>summary{list-style:none;cursor:pointer;user-select:none}.msgbox>summary::-webkit-details-marker{display:none}.msghead .chev{font-size:16px;transition:transform .2s}.msgbox:not([open]) .chev{transform:rotate(-90deg)}
+.msgcnt{background:rgba(255,255,255,.25);border-radius:999px;padding:1px 9px;font-size:13px}.msgbox:not([open]){margin-bottom:10px}
+.bub.nu .bx{font-weight:800;color:var(--ink)}.bub.nu .bn b{font-weight:900}.bub.lu{background:color-mix(in srgb,var(--line) 35%,var(--card))}.bub.lu .bx{font-weight:400;color:var(--mute)}.bub.lu .bn b{font-weight:600;color:var(--mute)}.bub.lu .av{filter:grayscale(.7);opacity:.7}
+.sigsec .sec>summary h2{color:#d32f2f}.sigsec .alert{border-left:8px solid #e5484d;background:#fdecec}.sigsec .alert.me{background:#fbd5d5}.sigsec .alert b{font-size:18px;color:#b71c1c}.sigsec .alert .mute{font-size:14px}.sigsec .feedopen{border-color:#e5484d!important;color:#c62828}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -676,7 +680,7 @@ function alertsBox(m){
   v+=shown.map(it=>it.k==="a"?alCard(it.a,m):it.k==="done"?R("✅",esc(it.a.body),it.a.kind==="info"?`${alAtt(it.a).length>1?"tout le monde a compris":`${nm(alAtt(it.a)[0])} a compris`} · ${quand(it.a.done_at)}`:`réglé par ${nm(it.a.done_by||"?")} · ${quand(it.a.done_at)}`,""):R("💬",esc(it.x.body),`${nm(it.x.member)} · ${quand(it.x.created_at)}`,it.x.member===m||me.is_parent?`<div class="acts">${it.x.member===m&&Date.now()-new Date(it.x.created_at)<36e5?edBtn("messages",it.x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${it.x.id}" aria-label="Supprimer le message">🗑️</button></div>`:"")).join("");
   if(items.length>6)v+=`<button class="btn ghost sm" data-feedall="1" style="width:100%">${feedAll?"Voir moins":`Voir tout (${items.length})`}</button>`;
   setTimeout(()=>alMarkSeen(m),300);
-  return sec("feed","🛠️ Signalements",v,items.filter(it=>w(it)).length);
+  return`<div class="sigsec">${sec("feed","🛠️ Signalements",v,items.filter(it=>w(it)).length)}</div>`;
 }
 function alertsHistory(){
   if(D.alertErr)return"";
@@ -1368,21 +1372,21 @@ function msgBox(m){
   if(!D.famErr)D.messages.forEach(x=>{if(nw-new Date(x.created_at)<MS14)items.push({k:"m",x,t:x.created_at,nu:x.member!==m&&x.created_at>wallSeen})});
   items.sort((p,q)=>new Date(q.t)-new Date(p.t));
   const nNew=items.filter(i=>i.nu).length;
-  let v=`<div class="msgbox"><div class="msghead"><b>💬 Messages</b>${nNew?`<span class="msgnew">${nNew} nouveau${nNew>1?"x":""}</span>`:""}</div>`;
+  let v=`<details class="msgbox" data-sec="msgs"${secClosed.has("msgs")?"":" open"}><summary class="msghead"><b>💬 Messages</b>${nNew?`<span class="msgnew">${nNew} nouveau${nNew>1?"x":""}</span>`:items.length?`<span class="msgcnt">${items.length}</span>`:""}<span class="chev" aria-hidden="true">▾</span></summary>`;
   const shown=msgAll?items:items.slice(0,3);
   v+=shown.map(it=>{
-    if(it.k==="m"){const x=it.x;return`<div class="bub${it.nu?" nu":""}${x.member===m?" mine":""}"><span class="av">${avatarOf(x.member)}</span><div class="bt"><div class="bn"><b>${nm(x.member)}</b>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(x.created_at)}</span></div><div class="bx">${esc(x.body)}</div>${x.member===m||me.is_parent?`<div class="bacts">${x.member===m&&nw-new Date(x.created_at)<36e5?edBtn("messages",x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`}
+    if(it.k==="m"){const x=it.x;return`<div class="bub${it.nu?" nu":" lu"}${x.member===m?" mine":""}"><span class="av">${avatarOf(x.member)}</span><div class="bt"><div class="bn"><b>${nm(x.member)}</b>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(x.created_at)}</span></div><div class="bx">${esc(x.body)}</div>${x.member===m||me.is_parent?`<div class="bacts">${x.member===m&&nw-new Date(x.created_at)<36e5?edBtn("messages",x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`}
     const a=it.a,to=a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde",H=heardBy(a).filter(x=>x!==a.author);
     const body=a.kind==="voice"?`<button class="vplay" data-vplay="${a.id}" aria-label="Écouter le message de ${nm(a.author)}">▶️</button> <b>Message vocal · ${a.dur||"?"} s</b>`:`${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo" class="bph">`:""}${esc(a.body)}`;
-    return`<div class="bub${it.nu?" nu":""}${a.author===m?" mine":""}"><span class="av">${avatarOf(a.author)}</span><div class="bt"><div class="bn"><b>${nm(a.author)}</b><span class="to">→ ${to}</span>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(a.created_at)}</span></div><div class="bx">${body}</div>${a.author===m&&H.length?`<div class="mute bh">👂 ${a.kind==="voice"?"écouté":"lu"} par ${H.map(nm).join(", ")}</div>`:""}${a.author===m||me.is_parent?`<div class="bacts">${a.kind!=="voice"&&a.author===m&&nw-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`;
+    return`<div class="bub${it.nu?" nu":" lu"}${a.author===m?" mine":""}"><span class="av">${avatarOf(a.author)}</span><div class="bt"><div class="bn"><b>${nm(a.author)}</b><span class="to">→ ${to}</span>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(a.created_at)}</span></div><div class="bx">${body}</div>${a.author===m&&H.length?`<div class="mute bh">👂 ${a.kind==="voice"?"écouté":"lu"} par ${H.map(nm).join(", ")}</div>`:""}${a.author===m||me.is_parent?`<div class="bacts">${a.kind!=="voice"&&a.author===m&&nw-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`;
   }).join("")||`<p class="mute" style="margin:6px 4px">Aucun message ces 14 derniers jours.</p>`;
   if(items.length>3)v+=`<button class="btn ghost sm" data-msgall="1" style="width:100%">${msgAll?"Voir moins":`Voir tout (${items.length})`}</button>`;
   if(alForm&&(alKind==="msg"||alKind==="voice"))v+=alFormHTML(m,[["msg","💬 Écrit"],["voice","🎤 Vocal"]]);
   else v+=`<div class="line msgbtns"><button class="btn" data-msgnew="msg">✍️ Écrire</button><button class="btn" data-msgnew="voice">🎤 Vocal</button></div>`;
-  v+=`</div>`;
+  v+=`</details>`;
   // marquer comme lus (les écrits) après quelques secondes
   const toSee=items.filter(i=>i.nu&&i.k==="a"&&i.a.kind!=="voice").map(i=>i.a),newestWall=items.filter(i=>i.k==="m").map(i=>i.t).sort().pop();
-  if(toSee.length||(newestWall&&newestWall>wallSeen))setTimeout(()=>{if(tab!=="do")return;
+  if(toSee.length||(newestWall&&newestWall>wallSeen))setTimeout(()=>{if(tab!=="do"||secClosed.has("msgs"))return;
     toSee.forEach(a=>{const c=alAck(a,m);if(!c.seen){a.acks=a.acks||{};a.acks[m]={...c,seen:now()};sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{})}});
     if(newestWall&&newestWall>wallSeen){wallSeen=newestWall;try{localStorage.setItem("fm_wallseen",wallSeen)}catch(_){}}
     if(!busy())render()},5000);
