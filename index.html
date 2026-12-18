@@ -153,6 +153,15 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .frise-h{position:relative;height:16px;margin:0 0 2px 78px}.frise-h i{position:absolute;font-style:normal;font-size:11px;color:var(--mute);transform:translateX(-50%)}
 .frise{display:grid;grid-template-columns:72px 1fr;gap:2px 6px;align-items:center;background:var(--card);border-radius:12px;padding:6px 8px;margin-bottom:6px}.frise b{font-size:14px}
 .fbar{position:relative;height:20px;background:var(--line);border-radius:6px;overflow:hidden}.fbar span{position:absolute;top:0;bottom:0;color:#fff;font-size:10px;font-weight:700;padding:0 3px;overflow:hidden;white-space:nowrap;line-height:20px}.fdet{grid-column:2;font-size:12px}
+.seg2 button{font-size:13px}
+.nowl{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--coral);z-index:2}
+.editbox{border:2px dashed var(--teal)}
+.wk{display:grid;grid-template-columns:26px repeat(7,1fr);gap:3px;background:var(--card);border-radius:12px;padding:6px 4px;margin-top:8px}
+.wkh{position:relative;margin-top:18px}.wkh i{position:absolute;right:2px;font-style:normal;font-size:10px;color:var(--mute);transform:translateY(-50%)}
+.wkc{display:flex;flex-direction:column;min-width:0}.wkc b{font-size:11px;text-align:center;height:18px;color:var(--mute)}.wkc.today b{color:var(--teal)}
+.wkb{position:relative;height:340px;background:var(--line);border-radius:6px;overflow:hidden}.wkc.today .wkb{outline:2px solid var(--teal)}
+.wkb span{position:absolute;left:1px;right:1px;border-radius:4px;color:#fff;font-size:9.5px;font-weight:700;line-height:1.15;padding:1px 2px;overflow:hidden}.wkb small{display:block;font-weight:400;font-size:9px;opacity:.9}
+.chip.lg{display:inline-flex;align-items:center;gap:4px;background:var(--card)}.chip.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -961,16 +970,21 @@ const agoS=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<2?"à l
 // Emploi du temps : grille au doigt
 let schDay=(new Date().getDay()+6)%7,schTap=null,sg=null;
 const SCH_WHAT=["🏫 École","💼 Travail","⚽ Sport","💃 Danse","🚗 Trajet","🍽️ Repas","🎮 Loisirs","🏠 Maison"];
-const G0=6*60,G1=23*60,STEP=30,ROWS=(G1-G0)/STEP;
+const G0=6*60,GMAX=23*60,STEP=30;let G1=21*60,ROWS=(G1-G0)/STEP,schEdit=false,schLate=false,schView="jour",schWho=null;
+// Une activité garde toujours la même couleur
+const SCH_COL={"🏫 École":0,"💼 Travail":1,"⚽ Sport":3,"💃 Danse":2,"🚗 Trajet":5,"🍽️ Repas":4,"🎮 Loisirs":2,"🏠 Maison":4};
+const colOf=w=>{if(w in SCH_COL)return SCH_COL[w];let h=0;for(const c of String(w))h=(h*31+c.codePointAt(0))%997;return h%6};
+const schEnd=(list)=>schLate||list.some(s=>atMin(s.e)>21*60)?GMAX:21*60;
 const tmin=n=>`${pad2(Math.floor(n/60))}:${pad2(n%60)}`;
 const schSlots=(n,d)=>{const r=D.sched.find(s=>s.member===n&&+s.day===d);return(r&&Array.isArray(r.slots))?r.slots:[]};
 function schGrid(m){
   const S=schSlots(m,schDay),old=(D.sched.find(s=>s.member===m&&+s.day===schDay)||{}).entry||"";
+  G1=schEnd(S);ROWS=(G1-G0)/STEP;
   let v=`<div class="chips wrap">${DAYS.map((d,i)=>`<button data-schd="${i}" aria-pressed="${schDay===i}">${d.slice(0,3)}${schSlots(m,i).length?" •":""}</button>`).join("")}</div>`;
   if(!S.length&&old)v+=`<p class="mute">Ancien texte : ${esc(old)}</p>`;
-  v+=`<p class="mute" style="margin:4px 0 6px">👆 Glisse le doigt sur les heures (ou touche le début, puis la fin). Pour faire défiler, glisse sur la colonne des heures.</p>`;
+  v+=`<p class="mute" style="margin:4px 0 6px">👆 Glisse le doigt sur les heures (ou touche le début, puis la fin). Pour faire défiler, glisse sur la colonne des heures.</p><div class="chips wrap"><button data-schlate="1" aria-pressed="${G1===GMAX}"${S.some(s=>atMin(s.e)>21*60)?" disabled":""}>🌙 jusqu’à 23h</button></div>`;
   v+=`<div class="sgrid" id="sgrid" style="--rows:${ROWS}">`+[...Array(ROWS).keys()].map(i=>{const t=G0+i*STEP;return`<div class="shh" style="grid-row:${i+1}">${t%60?"":(t/60)+"h"}</div><div class="sc" data-c="${i}" style="grid-row:${i+1}"></div>`}).join("")
-    +S.map((s,k)=>{const a=Math.max(0,(atMin(s.s)-G0)/STEP),b=Math.min(ROWS,(atMin(s.e)-G0)/STEP);return`<button type="button" class="sblk c${k%6}" data-sblk="${k}" style="grid-row:${Math.floor(a)+1} / ${Math.max(Math.floor(a)+2,Math.ceil(b)+1)}">${esc(s.w)}<small>${hm(s.s)}–${hm(s.e)}</small></button>`}).join("")+`</div>`;
+    +S.map((s,k)=>{const a=Math.max(0,(atMin(s.s)-G0)/STEP),b=Math.min(ROWS,(atMin(s.e)-G0)/STEP);return`<button type="button" class="sblk c${colOf(s.w)}" data-sblk="${k}" style="grid-row:${Math.floor(a)+1} / ${Math.max(Math.floor(a)+2,Math.ceil(b)+1)}">${esc(s.w)}<small>${hm(s.s)}–${hm(s.e)}</small></button>`}).join("")+`</div>`;
   v+=`<div class="line" style="margin-top:8px"><button class="btn ghost sm" data-schcopy="1"${S.length?"":" disabled"}>📋 Copier ce jour sur…</button>${S.length?`<button class="btn ghost sm" data-schclear="1">🗑️ Vider ce jour</button>`:""}</div>`;
   return v;
 }
@@ -980,7 +994,7 @@ async function schSave(day,S){
   await db(sb.from("schedule").upsert({member:me.member,day,entry,slots:S},{onConflict:"member,day"}));toast("Enregistré ✓");load();
 }
 function schSheet(s,k){
-  const opts=v=>{let o="";for(let t=G0;t<=G1;t+=15)o+=`<option value="${tmin(t)}"${tmin(t)===v?" selected":""}>${hm(tmin(t))}</option>`;return o};
+  const opts=v=>{let o="";for(let t=G0;t<=GMAX;t+=15)o+=`<option value="${tmin(t)}"${tmin(t)===v?" selected":""}>${hm(tmin(t))}</option>`;return o};
   const custom=[...new Set(D.sched.flatMap(r=>Array.isArray(r.slots)?r.slots.map(x=>x.w):[]))].filter(w=>!SCH_WHAT.includes(w));
   let w=s.w;
   return openSheet(`<b>${DAYS[schDay]} · ${k<0?"nouvelle plage":"modifier la plage"}</b>
@@ -1011,11 +1025,30 @@ function schCopy(){
     await db(sb.from("schedule").upsert(days.map(day=>({member:me.member,day,entry,slots:S})),{onConflict:"member,day"}));toast(`Copié sur ${days.length} jour${days.length>1?"s":""} ✓`);load()});
 }
 function schFamily(){
-  const d=schDay,pc=t=>(Math.min(G1,Math.max(G0,t))-G0)/(G1-G0)*100;
-  return`<h2>👨‍👩‍👧 Qui fait quoi · ${DAYS[d]}</h2><div class="frise-h">${[6,9,12,15,18,21].map(h=>`<i style="left:${pc(h*60)}%">${h}h</i>`).join("")}</div>`+MEMBERS.map(n=>{const S=schSlots(n,d),old=(D.sched.find(s=>s.member===n&&+s.day===d)||{}).entry;
-    return`<div class="frise"><b>${nm(n)}</b><div class="fbar">${S.map((s,k)=>`<span class="c${k%6}" style="left:${pc(atMin(s.s))}%;width:${pc(atMin(s.e))-pc(atMin(s.s))}%">${esc(s.w.replace(/^\P{L}+/u,"").slice(0,10))}</span>`).join("")}</div><div class="mute fdet">${S.length?S.map(s=>`${esc(s.w)} ${hm(s.s)}–${hm(s.e)}`).join(" · "):old?esc(old):"pas rempli"}</div></div>`}).join("");
+  const who=schWho||me.member;
+  let v=`<div class="seg2 sm" role="group" aria-label="Vue">${[["jour","📅 Jour"],["semaine","🗓️ Semaine"]].map(([k,l])=>`<button data-schv="${k}" aria-pressed="${schView===k}">${l}</button>`).join("")}</div>`;
+  if(schView==="jour"){
+    const d=schDay,all=MEMBERS.flatMap(n=>schSlots(n,d)),end=schEnd(all),pc=t=>(Math.min(end,Math.max(G0,t))-G0)/(end-G0)*100,isToday=d===dowToday(),nw=nowMin();
+    v+=`<div class="mnav"><button class="btn ghost sm" data-schnav="-1" aria-label="Jour précédent">◀</button><b>${DAYS[d]}${isToday?" · aujourd’hui":""}</b><button class="btn ghost sm" data-schnav="1" aria-label="Jour suivant">▶</button></div>`;
+    v+=`<div class="frise-h">${[6,9,12,15,18,21,23].filter(h=>h*60<=end&&(h<23||end===GMAX)).map(h=>`<i style="left:${pc(h*60)}%">${h}h</i>`).join("")}</div>`+MEMBERS.map(n=>{const S=schSlots(n,d),old=(D.sched.find(x=>x.member===n&&+x.day===d)||{}).entry;
+      return`<div class="frise"><b>${nm(n)}</b><div class="fbar">${S.map(x=>`<span class="c${colOf(x.w)}" style="left:${pc(atMin(x.s))}%;width:${pc(atMin(x.e))-pc(atMin(x.s))}%">${esc(x.w.replace(/^\P{L}+/u,"").slice(0,10))}</span>`).join("")}${isToday&&nw>=G0&&nw<=end?`<em class="nowl" style="left:${pc(nw)}%"></em>`:""}</div><div class="mute fdet">${S.length?S.map(x=>`${esc(x.w)} ${hm(x.s)}–${hm(x.e)}`).join(" · "):old?esc(old):"rien de noté"}</div></div>`}).join("");
+    v+=`<div class="chips wrap"><button data-schlate="1" aria-pressed="${end===GMAX}"${all.some(x=>atMin(x.e)>21*60)?" disabled":""}>🌙 jusqu’à 23h</button></div>`;
+  }else{
+    const W=[0,1,2,3,4,5,6].map(d=>schSlots(who,d)),end=schEnd(W.flat()),pc=t=>(Math.min(end,Math.max(G0,t))-G0)/(end-G0)*100;
+    v+=`<div class="chips wrap" style="margin-top:8px">${MEMBERS.map(n=>`<button data-schwho="${esc(n)}" aria-pressed="${who===n}">${n===me.member?"Moi":nm(n)}</button>`).join("")}</div>`;
+    v+=`<div class="wk"><div class="wkh">${[6,9,12,15,18,21,23].filter(h=>h*60<=end&&(h<23||end===GMAX)).map(h=>`<i style="top:${pc(h*60)}%">${h}h</i>`).join("")}</div>${W.map((S,d)=>`<div class="wkc${d===dowToday()?" today":""}"><b>${DAYS[d].slice(0,3)}</b><div class="wkb">${S.map(x=>`<span class="c${colOf(x.w)}" style="top:${pc(atMin(x.s))}%;height:${pc(atMin(x.e))-pc(atMin(x.s))}%" title="${esc(x.w)} ${hm(x.s)}–${hm(x.e)}">${esc(x.w.replace(/^\P{L}+/u,"").slice(0,7))}<small>${hm(x.s)}</small></span>`).join("")}</div></div>`).join("")}</div>`;
+    const leg=[...new Set(W.flat().map(x=>x.w))];if(leg.length)v+=`<div class="chips wrap">${leg.map(w=>`<span class="chip lg"><i class="c${colOf(w)}"></i>${esc(w)}</span>`).join("")}</div>`;
+    if(!W.flat().length)v+=`<p class="mute">Rien de noté pour ${who===me.member?"toi":nm(who)} cette semaine.</p>`;
+  }
+  return v;
 }
-document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest("#sgrid .sc");if(!c)return;e.preventDefault();hold(true);sg={a:+c.dataset.c,b:+c.dataset.c,moved:false};schMark(sg.a,sg.b)});
+function planView(m){
+  let v=`<h2>🗓️ L’emploi du temps de la famille</h2>`+schFamily();
+  if(schEdit)v+=`<div class="box editbox"><div class="hd2"><b style="flex:1">✏️ Modification en cours</b><button class="btn sm" data-schedit="0">✅ Terminé</button></div>${schGrid(m)}</div>`;
+  else v+=`<button class="btn ghost" data-schedit="1" style="width:100%;margin-top:14px">✏️ Modifier mon emploi du temps</button>`;
+  return v;
+}
+document.addEventListener("pointerdown",e=>{if(!schEdit)return;const c=e.target.closest&&e.target.closest("#sgrid .sc");if(!c)return;e.preventDefault();hold(true);sg={a:+c.dataset.c,b:+c.dataset.c,moved:false};schMark(sg.a,sg.b)});
 document.addEventListener("pointermove",e=>{if(!sg)return;const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest("#sgrid .sc");if(c&&+c.dataset.c!==sg.b){sg.b=+c.dataset.c;sg.moved=true;schMark(schTap!=null&&!sg.moved?schTap:sg.a,sg.b)}});
 document.addEventListener("pointercancel",()=>{if(sg){sg=null;schTap=null;schMark(null);hold(false)}});
 document.addEventListener("pointerup",async()=>{if(!sg)return;const g=sg;sg=null;
@@ -1210,8 +1243,9 @@ function render(){
     v+=historyView();
     if(me.is_parent)v+=`<button class="btn ghost" data-backup="1" style="width:100%;margin-top:16px">💾 Télécharger une sauvegarde de tout</button><p class="mute">Une copie est aussi faite automatiquement chaque dimanche dans Supabase.</p>`;
   }else if(tab==="plan"){
-    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["cal","📅 Agenda"],["inf","📇 Infos"],["dl","⏰ Dates"]].map(([k,l])=>`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
+    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["pl","🗓️ Planning"],["cal","📅 Agenda"],["inf","📇 Infos"],["dl","⏰ Dates"]].map(([k,l])=>`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
     if(famView==="cal"&&!D.famErr){const a=agendaView(m);v+=a.top;app2=a.rest}
+    else if(famView==="pl")v+=planView(m);
     else if(famView!=="out")v+=D.famErr?needSql("7_lot3.sql"):famView==="dl"?deadlinesView():infosView(m);
     else{
     const td=(new Date().getDay()+6)%7,nw=Date.now(),mine=sch(m);
@@ -1222,8 +1256,7 @@ function render(){
     v+=`<details class="more"><summary>🗺️ Suivre en direct avec Google Maps</summary><ol class="mute"><li>Google Maps → ta photo de profil → <b>Partage de position</b></li><li>Choisir les membres de la famille et la durée</li><li>Leur position s’affiche ensuite sur la carte de Google Maps</li></ol><a class="btn ghost" href="https://www.google.com/maps" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Ouvrir Google Maps</a></details>`;
     v+=`<h2>Je préviens que je sors</h2><button class="btn sun" data-outnow="1" style="width:100%;font-size:17px;padding:12px">🚪 Je sors maintenant · ${hhmm(now())}</button>
     <details class="more"${openT.has("outd")?" open":""} data-todo="outd"><summary>Ajouter des détails (facultatif)</summary><input class="inp" id="owhat" placeholder="Où tu vas ? (facultatif)"><div class="line"><div style="flex:1"><div class="mute">Départ</div>${tpField("oat","","maintenant",1)}</div><div style="flex:1"><div class="mute">Retour vers</div>${tpField("oback","","facultatif",1)}</div></div><label class="mute" style="display:block;margin-bottom:8px"><input type="checkbox" id="ogps"> 📍 Joindre ma position au départ (effacée après 24 h)</label><button class="btn" data-out="1" style="width:100%">Je sors</button></details>`;
-    v+=`<h2>🗓️ Mon emploi du temps</h2>`+schGrid(m);
-    v+=schFamily();
+    v+=`<button class="btn ghost" data-fv="pl" style="width:100%;margin-top:14px">🗓️ Voir l’emploi du temps de la famille</button>`;
     }
   }
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
@@ -1262,7 +1295,7 @@ document.addEventListener("click",async e=>{
     if(await fieldClick(b))return;
     if(d.ed){await editRow(d.ed);return}
     if(d.tog){if(d.radio)b.parentElement.querySelectorAll(`[data-radio="${d.radio}"]`).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",d.radio?"true":String(b.getAttribute("aria-pressed")!=="true"));return}
-    if(d.tab){tab=d.tab;edit=false;tedit=false;tdForm=false;asgOpen=null;hEdit=null;budForm=null;render();window.scrollTo(0,0)}
+    if(d.tab){schEdit=false;tab=d.tab;edit=false;tedit=false;tdForm=false;asgOpen=null;hEdit=null;budForm=null;render();window.scrollTo(0,0)}
     else if(d.push){await pushClick()}
     else if(d.logout){await sb.auth.signOut();sb.removeAllChannels();me=null;["fm_me","fm_cache","fm_out"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});OUT=[];render()}
     else if(d.start){const T=TWO.find(a=>a.id===d.start);await db(sb.from("waiting").insert({task:T.id,member:m}));await add(`${mname(T)} · lancé`,T.s,"f")}
@@ -1288,7 +1321,7 @@ document.addEventListener("click",async e=>{
     else if(d.shv){shopView=d.shv;edit=false;render()}
     else if(d.lv){listView=d.lv;edit=false;tdForm=false;try{localStorage.setItem("fm_lv",listView)}catch(_){}render();window.scrollTo(0,0)}
     else if(d.rapwho){const [id,who]=d.rapwho.split("|"),r=D.rappels.find(x=>String(x.id)===id);if(r){if(r.handled_on===today()&&r.answered_by){toast("Déjà répondu par "+dn(r.answered_by));return}await db(sb.from("rappels").update({handled_on:today(),handled_by:who,answered_by:m,handled_at:now()}).eq("id",r.id));sb.from("log").insert(who==="Personne"?{member:m,label:`⚠️ Personne : ${r.title}`,points:0,kind:"i"}:{member:who,label:`✅ ${r.title}`,points:0,kind:"i"}).then(()=>{},()=>{});toast("Merci, c’est noté ✓");load()}}
-    else if(d.fv){famView=d.fv;render()}
+    else if(d.fv){famView=d.fv;schEdit=false;render();window.scrollTo(0,0)}
     else if(d.mic){listen(d.mic)}
     else if(d.alnew){alForm=!alForm;if(!alForm){if(alPrev)URL.revokeObjectURL(alPrev);alTags=new Set();alText="";alFile=null;alPrev=""}render()}
     else if(d.altag!==undefined){if(d.altag==="")alTags.clear();else alTags.has(d.altag)?alTags.delete(d.altag):alTags.add(d.altag);render()}
@@ -1328,6 +1361,11 @@ document.addEventListener("click",async e=>{
     else if(d.mren){const T=TWO.find(x=>x.id===d.mren),v=prompt("✏️ Nom de la machine",mname(T));if(v&&v.trim()){await db(sb.from("settings").update({machines:{...(D.set.machines||{}),[T.id]:v.trim()}}).eq("id",1));toast("Modifié ✓");load()}}
     else if(d.rapedit){rapEdit=rapEdit===d.rapedit?null:d.rapedit;render()}
     else if(d.schd!==undefined){schDay=+d.schd;schTap=null;render()}
+    else if(d.schedit!==undefined){schEdit=d.schedit==="1";schTap=null;render();if(schEdit)setTimeout(()=>{const g=document.querySelector(".editbox");g&&g.scrollIntoView({behavior:"smooth",block:"start"})},50)}
+    else if(d.schv){schView=d.schv;render()}
+    else if(d.schnav){schDay=(schDay+ +d.schnav+7)%7;render()}
+    else if(d.schwho){schWho=d.schwho;render()}
+    else if(d.schlate){schLate=!schLate;render()}
     else if(d.sblk!==undefined){const S=schSlots(m,schDay),k=+d.sblk;await schSheet(S[k],k)}
     else if(d.schcopy){await schCopy()}
     else if(d.schclear){if(confirm(`Vider ${DAYS[schDay].toLowerCase()} ?`))await schSave(schDay,[])}
