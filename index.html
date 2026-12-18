@@ -196,6 +196,16 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .demobar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#2b2140;color:#fff;border-radius:12px;padding:6px 8px;margin-bottom:8px;font-size:13px;font-weight:700}.demobar span{opacity:.75;font-weight:500}
 .demobar button{border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:12.5px;padding:3px 9px;cursor:pointer}.demobar button.on{background:#f5a623;color:#2b2140}
 .demopick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.demopick .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px}.demopick span{font-size:34px}.demopick i{font-style:normal;font-size:12px;color:var(--mute)}
+.msgbox{background:var(--card);border-radius:16px;margin:10px 0 12px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.msghead{display:flex;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:9px 14px;font-size:18px}.msghead b{flex:1}.msgnew{background:#f5a623;color:#2b2140;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+.bub{display:flex;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}.bub.nu{background:#fff8e6}.bub .av{font-size:26px;line-height:1.2}.bub .bt{flex:1;min-width:0}
+.bn{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:13px}.bn b{font-size:15px}.bn .to{color:var(--mute)}.bn i{color:#d9480f;font-style:normal;font-weight:800}.bn span:last-child{margin-left:auto;color:var(--mute)}
+.bx{font-size:16.5px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}.bx .vplay{width:38px;height:38px;font-size:15px;vertical-align:middle}.bph{max-width:120px;border-radius:10px;display:block;margin-bottom:4px}.bh{font-size:12.5px}.bacts{display:flex;gap:6px;margin-top:4px}
+.bub.mine .bt{opacity:.9}.msgbtns{padding:10px 12px}.msgbtns .btn{flex:1;font-size:15px;padding:8px}.msgbox .alert-form{margin:8px 12px 12px}
+.sm-tile.inbox{grid-column:1/-1;min-height:150px;border-color:#7c5cff;position:relative}.sm-tile.inbox.hasnew{background:#fff3c4;animation:pul2 1.6s infinite}
+.sm-badge{position:absolute;top:10px;right:14px;background:#e5484d;color:#fff;border-radius:999px;min-width:44px;height:44px;line-height:44px;font-size:24px;font-style:normal;font-weight:900}
+.sm-card2{display:flex;align-items:center;gap:14px;width:100%;border:3px solid var(--line);background:var(--card);border-radius:24px;padding:14px 16px;margin-bottom:12px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.sm-card2.new{border-color:#f5a623;background:#fff3c4}.sm-card2 .av{font-size:54px}.sm-card2 .tx{flex:1;display:flex;flex-direction:column;gap:3px}.sm-card2 b{font-size:26px}.sm-card2 i{font-style:normal;font-size:21px;line-height:1.3}.sm-card2 small{font-size:15px;color:var(--mute)}.sm-card2 .pl{font-size:40px;display:flex;flex-direction:column;align-items:center}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -653,28 +663,20 @@ function alertsBox(m){
   if(D.alertErr)return me.is_parent?needSql("10_signalements.sql"):"";
   const nw=Date.now(),D14=14*864e5,items=[];
   D.alerts.forEach(a=>{
-    if(isMsg(a)){if(nw-new Date(a.created_at)<D14&&(a.author===m||forMe(a,m)||me.is_parent))items.push({k:"a",a,t:a.created_at})}
-    else if(!a.done_at)items.push({k:"a",a,t:a.created_at});
+    if(isMsg(a))return;
+    if(!a.done_at)items.push({k:"a",a,t:a.created_at});
     else if(nw-new Date(a.done_at)<864e5)items.push({k:"done",a,t:a.done_at});
   });
-  if(!D.famErr)D.messages.forEach(x=>{if(nw-new Date(x.created_at)<D14)items.push({k:"m",x,t:x.created_at})});
   const w=it=>it.k==="a"&&alWait(it.a,m)?1:0;
   items.sort((p,q)=>(w(q)-w(p))||(new Date(q.t)-new Date(p.t)));
   let v="";
-  if(alForm){
-    const others=[...MEMBERS,...SIMPLE()].filter(x=>x!==m);
-    v+=`<div class="box alert-form"><div class="seg2 sm" role="group" aria-label="Type" style="margin:0 0 4px">${[["msg","💬 Message"],["voice","🎤 Vocal"],["faire","🛠️ À faire"],["info","👀 Pour info"]].map(([k,l])=>`<button type="button" data-alkind="${k}" aria-pressed="${alKind===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:0 0 4px">${alKind==="info"?"La personne répond « 👍 Bien compris ».":alKind==="faire"?"La personne répond « C’est fait ✓ ».":alKind==="voice"?"Jusqu’à 60 secondes. Effacé automatiquement après 14 jours.":"Simple message, pas de réponse attendue."}</p>
-    ${alKind==="voice"?recUI(false):`<textarea class="inp" id="altext" rows="2" placeholder="${alKind==="msg"?"Ex. : je rentre tard ce soir":"Ex. : n’oubliez pas de ranger les couverts !"}">${esc(alText)}</textarea>
-    <label class="btn ghost sm photo-btn">${alPrev?`<img src="${alPrev}" alt="Aperçu de la photo"> Changer la photo`:"📷 Photo (facultatif)"}<input type="file" id="alfile" accept="image/*" capture="environment" hidden></label>`}
-    <div class="mute" style="margin-bottom:4px">Pour qui ?</div>
-    <div class="chips wrap">${[["","👨‍👩‍👧 Tout le monde"],...others.map(x=>[x,"@"+dn(x)])].map(([k,l])=>`<button type="button" data-altag="${esc(k)}" aria-pressed="${k===""?!alTags.size:alTags.has(k)}">${esc(l)}</button>`).join("")}</div>
-    <div class="line" style="margin-top:8px"><button type="button" class="btn ghost" data-alnew="1">Annuler</button><button type="button" class="btn" data-alsend="1" style="flex:1">Envoyer</button></div></div>`;
-  }else v+=`<button class="btn ghost feedopen" data-alnew="1">✍️ Écrire à la famille…</button>`;
+  if(alForm&&(alKind==="faire"||alKind==="info"))v+=alFormHTML(m,[["faire","🛠️ À faire"],["info","👀 Pour info"]]);
+  else v+=`<button class="btn ghost feedopen" data-msgnew="faire">➕ Signaler quelque chose…</button>`;
   const shown=feedAll?items:items.slice(0,6);
   v+=shown.map(it=>it.k==="a"?alCard(it.a,m):it.k==="done"?R("✅",esc(it.a.body),it.a.kind==="info"?`${alAtt(it.a).length>1?"tout le monde a compris":`${nm(alAtt(it.a)[0])} a compris`} · ${quand(it.a.done_at)}`:`réglé par ${nm(it.a.done_by||"?")} · ${quand(it.a.done_at)}`,""):R("💬",esc(it.x.body),`${nm(it.x.member)} · ${quand(it.x.created_at)}`,it.x.member===m||me.is_parent?`<div class="acts">${it.x.member===m&&Date.now()-new Date(it.x.created_at)<36e5?edBtn("messages",it.x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${it.x.id}" aria-label="Supprimer le message">🗑️</button></div>`:"")).join("");
   if(items.length>6)v+=`<button class="btn ghost sm" data-feedall="1" style="width:100%">${feedAll?"Voir moins":`Voir tout (${items.length})`}</button>`;
   setTimeout(()=>alMarkSeen(m),300);
-  return sec("feed","💬 Messages et signalements",v,items.filter(it=>w(it)).length);
+  return sec("feed","🛠️ Signalements",v,items.filter(it=>w(it)).length);
 }
 function alertsHistory(){
   if(D.alertErr)return"";
@@ -1327,19 +1329,21 @@ function voiceCard(a,m){
 // --- Mode simple (tablette de Mellina)
 let smView="home",smTo=null;
 function simpleView(){
-  const m=me.member,mo=momNow(m),inbox=D.alerts.filter(a=>a.kind==="voice"&&forMe(a,m)&&Date.now()-new Date(a.created_at)<14*864e5);
+  const m=me.member,mo=momNow(m),inbox=smInbox(m);
   const nw=inbox.filter(a=>!alAck(a,m).seen);
   const head=`<div class="sm-top"><span></span>${PUSH&&!pushOn?`<button class="btn ghost sm" data-push="1" aria-label="Activer les notifications">🔔</button>`:""}</div>`;
   let v="";
   if(smView==="home"){
     v=`<h1 class="sm-h">Coucou ${esc(m)} 👋</h1><p class="sm-clock">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} · ${hhmm(now())}</p>${vacOf(today())&&vacOf(today()).kind!=="ferie"?`<div class="sm-vac">🏖️ C’est les vacances !</div>`:vacEve()&&new Date().getHours()>=12?`<div class="sm-vac">🏖️ Les vacances commencent ! Pas d’école jusqu’au ${new Date(dPlus(vacEve().end_day,1)+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</div>`:""}`;
-    if(nw.length)v+=`<button class="sm-new" data-vplay="${nw[0].id}"><span>📩</span>${esc(dn(nw[0].author))} t’a laissé un message !<b>▶️</b></button>`;
-    v+=`<div class="sm-grid">${["lever","retour","coucher"].map(k=>{const [a,b]=rProg(m,k);return`<button class="sm-tile${k===mo?" now":""}${b&&a===b?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${k==="retour"?"École finie":MOM[k][1]}<i>${b?(a===b?"⭐ Tout est fait":`${a} / ${b}`):rList(m,k).length?(k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances !":"😴 Pas aujourd’hui"):""}</i></button>`}).join("")}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>${nw.length?`📩 ${nw.length} nouveau${nw.length>1?"x":""}`:inbox.length?"📩 mes messages":""}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
+    if(nw.length)v+=`<button class="sm-new" data-smv="inbox"><span>📩</span>${nw.length>1?`${nw.length} nouveaux messages !`:`${esc(dn(nw[0].author))} t’a laissé un message !`}<b>▶️</b></button>`;
+    v+=`<div class="sm-grid">${["lever","retour","coucher"].map(k=>{const [a,b]=rProg(m,k);return`<button class="sm-tile${k===mo?" now":""}${b&&a===b?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${k==="retour"?"École finie":MOM[k][1]}<i>${b?(a===b?"⭐ Tout est fait":`${a} / ${b}`):rList(m,k).length?(k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances !":"😴 Pas aujourd’hui"):""}</i></button>`}).join("")}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
   }else if(MOM[smView]){
     const L=rDueL(m,smView),[a,b]=rProg(m,smView);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
     v+=celebOn===smView?`<div class="sm-bravo">🎉<br>Bravo ${esc(m)} !<br><small>Tout est fait</small></div>`:"";
     v+=`<div class="sm-cards">${L.map(r=>{const d=rDoneT(r);return`<button class="sm-card${d?" ok":""}" data-rtick="${r.id}" aria-pressed="${!!d}">${r.photo?`<img data-photo="${esc(r.photo)}" alt="">`:`<span>${esc(r.icon)}</span>`}<b>${esc(r.label)}</b>${d?`<i>✅</i>`:""}</button>`}).join("")||`<p class="sm-h">Rien à faire 😊</p>`}</div>`;
+  }else if(smView==="inbox"){
+    v=smInboxView(m);
   }else if(smView==="talk"){
     const P=D.profiles.filter(p=>p.member!==m);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">🎤 Parler à…</h1></div>`;
@@ -1347,10 +1351,64 @@ function simpleView(){
     else v+=`<div class="sm-rec"><p class="sm-h">Pour ${smTo==="*"?"tout le monde":esc(dn(smTo))}</p>${recUI(true)}${REC&&REC.blob?`<button class="sm-send" data-smsend="1">✅ Envoyer</button>`:""}<button class="btn ghost" data-smto="" style="margin-top:14px">⬅️ Choisir quelqu’un d’autre</button></div>`;
     const sent=D.alerts.filter(a=>a.kind==="voice"&&a.author===m&&Date.now()-new Date(a.created_at)<14*864e5);
     if(sent.length)v+=`<h2 class="sm-h2">📤 Mes messages envoyés</h2>`+sent.slice(0,8).map(a=>{const H=heardBy(a);return`<button class="sm-msg sent" data-vplay="${a.id}"><span>▶️</span><b>Pour ${a.targets&&a.targets.length?a.targets.map(x=>esc(dn(x))).join(", "):"tout le monde"}</b><i>${quand(a.created_at)}${H.length?` · 👂 ${H.map(x=>esc(dn(x))).join(", ")} a écouté`:" · pas encore écouté"}</i></button>`}).join("");
-    if(inbox.length)v+=`<h2 class="sm-h2">📩 Mes messages</h2>`+inbox.slice(0,8).map(a=>`<button class="sm-msg${alAck(a,m).seen?"":" new"}" data-vplay="${a.id}"><span>▶️</span><b>${esc(dn(a.author))}</b><i>${quand(a.created_at)}</i></button>`).join("");
   }
   document.body.classList.add("smode");
   $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple">${head}${v}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
+}
+// ---------- Lot 11 : rubrique Messages (adultes) et Mes messages (Mellina)
+const MS14=14*864e5;
+const msgUnread=(a,m)=>isMsg(a)&&a.author!==m&&forMe(a,m)&&!alAck(a,m).seen&&Date.now()-new Date(a.created_at)<MS14;
+const avatarOf=n=>{const p=D.profiles.find(x=>x.member===n);return!p?"🙂":p.is_parent?(p.kid_name==="Maman"?"👩":"👨"):p.mode==="simple"?"👧":"🧑"};
+let wallSeen=(()=>{try{return localStorage.getItem("fm_wallseen")||""}catch(_){return""}})();
+let msgAll=false;
+function msgBox(m){
+  if(D.alertErr&&D.famErr)return"";
+  const nw=Date.now(),items=[];
+  if(!D.alertErr)D.alerts.forEach(a=>{if(isMsg(a)&&nw-new Date(a.created_at)<MS14&&(a.author===m||forMe(a,m)||me.is_parent))items.push({k:"a",a,t:a.created_at,nu:msgUnread(a,m)})});
+  if(!D.famErr)D.messages.forEach(x=>{if(nw-new Date(x.created_at)<MS14)items.push({k:"m",x,t:x.created_at,nu:x.member!==m&&x.created_at>wallSeen})});
+  items.sort((p,q)=>new Date(q.t)-new Date(p.t));
+  const nNew=items.filter(i=>i.nu).length;
+  let v=`<div class="msgbox"><div class="msghead"><b>💬 Messages</b>${nNew?`<span class="msgnew">${nNew} nouveau${nNew>1?"x":""}</span>`:""}</div>`;
+  const shown=msgAll?items:items.slice(0,3);
+  v+=shown.map(it=>{
+    if(it.k==="m"){const x=it.x;return`<div class="bub${it.nu?" nu":""}${x.member===m?" mine":""}"><span class="av">${avatarOf(x.member)}</span><div class="bt"><div class="bn"><b>${nm(x.member)}</b>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(x.created_at)}</span></div><div class="bx">${esc(x.body)}</div>${x.member===m||me.is_parent?`<div class="bacts">${x.member===m&&nw-new Date(x.created_at)<36e5?edBtn("messages",x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`}
+    const a=it.a,to=a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde",H=heardBy(a).filter(x=>x!==a.author);
+    const body=a.kind==="voice"?`<button class="vplay" data-vplay="${a.id}" aria-label="Écouter le message de ${nm(a.author)}">▶️</button> <b>Message vocal · ${a.dur||"?"} s</b>`:`${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo" class="bph">`:""}${esc(a.body)}`;
+    return`<div class="bub${it.nu?" nu":""}${a.author===m?" mine":""}"><span class="av">${avatarOf(a.author)}</span><div class="bt"><div class="bn"><b>${nm(a.author)}</b><span class="to">→ ${to}</span>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(a.created_at)}</span></div><div class="bx">${body}</div>${a.author===m&&H.length?`<div class="mute bh">👂 ${a.kind==="voice"?"écouté":"lu"} par ${H.map(nm).join(", ")}</div>`:""}${a.author===m||me.is_parent?`<div class="bacts">${a.kind!=="voice"&&a.author===m&&nw-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`;
+  }).join("")||`<p class="mute" style="margin:6px 4px">Aucun message ces 14 derniers jours.</p>`;
+  if(items.length>3)v+=`<button class="btn ghost sm" data-msgall="1" style="width:100%">${msgAll?"Voir moins":`Voir tout (${items.length})`}</button>`;
+  if(alForm&&(alKind==="msg"||alKind==="voice"))v+=alFormHTML(m,[["msg","💬 Écrit"],["voice","🎤 Vocal"]]);
+  else v+=`<div class="line msgbtns"><button class="btn" data-msgnew="msg">✍️ Écrire</button><button class="btn" data-msgnew="voice">🎤 Vocal</button></div>`;
+  v+=`</div>`;
+  // marquer comme lus (les écrits) après quelques secondes
+  const toSee=items.filter(i=>i.nu&&i.k==="a"&&i.a.kind!=="voice").map(i=>i.a),newestWall=items.filter(i=>i.k==="m").map(i=>i.t).sort().pop();
+  if(toSee.length||(newestWall&&newestWall>wallSeen))setTimeout(()=>{if(tab!=="do")return;
+    toSee.forEach(a=>{const c=alAck(a,m);if(!c.seen){a.acks=a.acks||{};a.acks[m]={...c,seen:now()};sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{})}});
+    if(newestWall&&newestWall>wallSeen){wallSeen=newestWall;try{localStorage.setItem("fm_wallseen",wallSeen)}catch(_){}}
+    if(!busy())render()},5000);
+  return v;
+}
+function alFormHTML(m,kinds){
+  const others=[...MEMBERS,...SIMPLE()].filter(x=>x!==m);
+  return`<div class="box alert-form"><div class="seg2 sm" role="group" aria-label="Type" style="margin:0 0 4px">${kinds.map(([k,l])=>`<button type="button" data-alkind="${k}" aria-pressed="${alKind===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:0 0 4px">${alKind==="info"?"La personne répond « 👍 Bien compris ».":alKind==="faire"?"La personne répond « C’est fait ✓ ».":alKind==="voice"?"Jusqu’à 60 secondes. Effacé automatiquement après 14 jours.":"Simple message, pas de réponse attendue."}</p>
+    ${alKind==="voice"?recUI(false):`<textarea class="inp" id="altext" rows="2" placeholder="${alKind==="msg"?"Ex. : je rentre tard ce soir":"Ex. : n’oubliez pas de ranger les couverts !"}">${esc(alText)}</textarea>
+    <label class="btn ghost sm photo-btn">${alPrev?`<img src="${alPrev}" alt="Aperçu de la photo"> Changer la photo`:"📷 Photo (facultatif)"}<input type="file" id="alfile" accept="image/*" capture="environment" hidden></label>`}
+    <div class="mute" style="margin-bottom:4px">Pour qui ?</div>
+    <div class="chips wrap">${[["","👨‍👩‍👧 Tout le monde"],...others.map(x=>[x,"@"+dn(x)])].map(([k,l])=>`<button type="button" data-altag="${esc(k)}" aria-pressed="${k===""?!alTags.size:alTags.has(k)}">${esc(l)}</button>`).join("")}</div>
+    <div class="line" style="margin-top:8px"><button type="button" class="btn ghost" data-alnew="1">Annuler</button><button type="button" class="btn" data-alsend="1" style="flex:1">Envoyer</button></div></div>`;
+}
+// Mellina : boîte de réception
+const smInbox=m=>D.alerts.filter(a=>isMsg(a)&&a.author!==m&&forMe(a,m)&&Date.now()-new Date(a.created_at)<MS14).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+async function smRead(id){
+  const a=D.alerts.find(x=>String(x.id)===String(id));if(!a)return;
+  if(a.kind==="voice"){await voicePlay(id);return}
+  speak(`${dn(a.author)} dit : ${a.body}`);
+  const m=me.member;if(!alAck(a,m).seen){a.acks=a.acks||{};a.acks[m]={seen:now()};sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{});setTimeout(render,400)}
+}
+function smInboxView(m){
+  const L=smInbox(m);
+  return`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">📩 Mes messages</h1></div>`+
+  (L.map(a=>{const nu=!alAck(a,m).seen;return`<button class="sm-card2${nu?" new":""}" data-smread="${a.id}"><span class="av">${avatarOf(a.author)}</span><span class="tx"><b>${esc(dn(a.author))}</b>${a.kind==="voice"?`<i>🎤 Message vocal · ${a.dur||"?"} s</i>`:`<i>${esc(a.body)}</i>`}<small>${quand(a.created_at)}</small></span><span class="pl">${nu?"🆕":""}${a.kind==="voice"?"▶️":"🔊"}${nu?"":"✅"}</span></button>`}).join("")||`<p class="sm-h" style="font-size:24px;margin-top:40px">Pas de message pour l’instant 😊</p>`);
 }
 // ---------- Lot 10 : vacances scolaires, jours fériés, pauses
 const dPlus=(k,n)=>{const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return dayKey(d)};
@@ -1546,6 +1604,7 @@ function render(){
     v+=installBox();
     v+=approvals(m);
     v+=vacBanner();
+    v+=msgBox(m);
     v+=favBar();
     v+=routinesBox(m);
     v+=alertsBox(m);
@@ -1606,7 +1665,7 @@ function render(){
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
   const ta=myTodoAlerts(m),bd=n=>n?`<span class="badge">${n}</span>`:"";
   const myAsg=D.lot5Err?0:D.assigns.filter(a=>a.to_member===m).length+D.waiting.length;
-  const TABS=[["do","🏠","Maison",bd(D.alerts.filter(a=>alWait(a,m)).length+(D.lot5Err?0:D.rappels.filter(r=>rapState(r)==="ask").length))],["taches","🧹","Tâches",bd(myAsg)],["lists","📝","Listes",bd(free+ta)],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["bud","💶","Budget",""],["rank","🏆","Score",""]];
+  const TABS=[["do","🏠","Maison",bd(D.alerts.filter(a=>alWait(a,m)||msgUnread(a,m)).length+(D.famErr?0:D.messages.filter(x=>x.member!==m&&x.created_at>wallSeen&&Date.now()-new Date(x.created_at)<MS14).length)+(D.lot5Err?0:D.rappels.filter(r=>rapState(r)==="ask").length))],["taches","🧹","Tâches",bd(myAsg)],["lists","📝","Listes",bd(free+ta)],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["bud","💶","Budget",""],["rank","🏆","Score",""]];
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}${me.is_parent?"":""}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button></h1>
   ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
   ${PUSH&&!pushOn&&tab==="do"?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
@@ -1698,6 +1757,10 @@ document.addEventListener("click",async e=>{
     else if(d.infdel){const i=D.infos.find(x=>String(x.id)===d.infdel);if(i&&confirm(`Supprimer « ${i.label} » ?`)){await db(sb.from("infos").delete().eq("id",i.id));load()}}
     else if(d.loanback){await db(sb.from("loans").update({back_at:now()}).eq("id",d.loanback));toast("Noté comme rendu ✓");load()}
     else if(d.mfill){await menuFill()}
+    // Lot 11
+    else if(d.msgnew){recReset();alForm=true;alKind=d.msgnew;alTags=new Set();alText="";render();setTimeout(()=>{const t=$("altext");if(t)t.focus()},80)}
+    else if(d.msgall){msgAll=!msgAll;render()}
+    else if(d.smread){await smRead(d.smread)}
     // Lot 10
     else if(d.vacdel){if(confirm("Supprimer cette période ?")){await db(sb.from("vacances").delete().eq("start_day",d.vacdel).eq("kind","manuel"));load()}}
     else if(d.recole){const r=D.routines.find(x=>String(x.id)===d.recole);if(r){await db(sb.from("routines").update({ecole:!r.ecole}).eq("id",r.id));toast(r.ecole?"Plus liée à l’école":"🏫 En pause les jours sans école");load()}}
