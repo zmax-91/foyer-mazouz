@@ -193,6 +193,9 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .sm-vac{font-size:24px;font-weight:800;background:#e8f4ff;border-radius:18px;padding:10px;margin-bottom:12px}
 .smode{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
 .sm-quit.hold{background:#fde8e8;color:#c62828;transition:background 3s}.sm-msg.sent{border-style:dashed}
+.demobar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#2b2140;color:#fff;border-radius:12px;padding:6px 8px;margin-bottom:8px;font-size:13px;font-weight:700}.demobar span{opacity:.75;font-weight:500}
+.demobar button{border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:12.5px;padding:3px 9px;cursor:pointer}.demobar button.on{background:#f5a623;color:#2b2140}
+.demopick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.demopick .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px}.demopick span{font-size:34px}.demopick i{font-style:normal;font-size:12px;color:var(--mute)}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -202,14 +205,15 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="pfile" accept="image/*" capture="environment" hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>try{if(/[?&]demo\b/.test(location.search))localStorage.setItem("fm_demo","1");if(localStorage.getItem("fm_demo")==="1")document.write('<script src="demo.js?v=1"><\/script>')}catch(_){}</script>
 <script>
 // ================== À REMPLIR (voir le GUIDE, étape 4) ==================
 const SB_URL="https://aexbbisaygmqnlxaaiic.supabase.co";   // ex. : https://abcdefgh.supabase.co
 const SB_KEY="sb_publishable_errspQsYrA0pxEOui4YOsw_k6qtrmAI";       // commence par sb_publishable_
 // =========================================================================
-const APP="Foyer Mazouz";
+const APP=window.DEMO?"Foyer Démo":"Foyer Mazouz";
 const READY=/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(SB_URL)&&SB_KEY.length>20;
-const sb=READY?supabase.createClient(SB_URL,SB_KEY):null;
+const sb=window.DEMO?demoClient():READY?supabase.createClient(SB_URL,SB_KEY):null;
 const PUSH=true; // notifications (lot 3b)
 const PENALTY="une corvée en plus";
 const DAYS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
@@ -1346,7 +1350,7 @@ function simpleView(){
     if(inbox.length)v+=`<h2 class="sm-h2">📩 Mes messages</h2>`+inbox.slice(0,8).map(a=>`<button class="sm-msg${alAck(a,m).seen?"":" new"}" data-vplay="${a.id}"><span>▶️</span><b>${esc(dn(a.author))}</b><i>${quand(a.created_at)}</i></button>`).join("");
   }
   document.body.classList.add("smode");
-  $("app").innerHTML=`<div class="simple">${head}${v}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
+  $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple">${head}${v}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
 }
 // ---------- Lot 10 : vacances scolaires, jours fériés, pauses
 const dPlus=(k,n)=>{const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return dayKey(d)};
@@ -1532,6 +1536,7 @@ async function backupExport(){
   download(`foyer-mazouz-sauvegarde-${today()}.json`,JSON.stringify(out,null,1),"application/json");
 }
 function render(){
+  if(!me&&window.DEMO){document.body.classList.remove("smode");$("app").innerHTML=demoScreen();$("app2").innerHTML="";$("calwrap").hidden=true;return}
   if(!me){$("app2").innerHTML="";$("calwrap").hidden=true;$("app").innerHTML=`<h1>${APP}</h1>${installBox()}<form class="goal" id="lg"><h2 style="margin-top:0">Connexion</h2><input class="inp" id="em" type="email" placeholder="Adresse e-mail" autocomplete="username" required><input class="inp" id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn">Se connecter</button><p class="mute" id="err"></p></form>`;return}
   if(me.mode==="simple"){simpleView();return}
   document.body.classList.remove("smode");
@@ -1606,6 +1611,7 @@ function render(){
   ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
   ${PUSH&&!pushOn&&tab==="do"?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔔 Activer les notifications</button>`:""}
   <div class="tabs" role="tablist">${TABS.map(([k,i,l,b])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}"><span class="ti" aria-hidden="true">${i}</span>${l}${b}</button>`).join("")}</div>${v}`;
+  if(window.DEMO)$("app").insertAdjacentHTML("afterbegin",demoBarHTML());
   $("app2").innerHTML=app2;calBox();
   if(!D.lot4Err)fillPhotos();
 }
@@ -1615,7 +1621,7 @@ const VAPID="BCdagVFFAj2J9cfbqThsrpf1qrUGYSinzhgWWl3goG_C6MA6U725ZIv05C4qa64ugQ0
 let pushOn=false;
 const u8=b=>{const s=(b+"=".repeat((4-b.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 const saveSub=s=>{const j=s.toJSON();return sb.from("push_subscriptions").upsert({endpoint:j.endpoint,member:me.member,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:"endpoint"})};
-async function pushCheck(){if(!PUSH)return;try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();pushOn=!!s&&Notification.permission==="granted";if(pushOn)await saveSub(s)}catch(_){pushOn=false}}
+async function pushCheck(){if(window.DEMO){pushOn=true;return}if(!PUSH)return;try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();pushOn=!!s&&Notification.permission==="granted";if(pushOn)await saveSub(s)}catch(_){pushOn=false}}
 async function pushClick(){
   if(!("PushManager" in window)){toast("Installe d’abord l’appli : Partager, puis « Sur l’écran d’accueil »");return}
   const p=await Notification.requestPermission();if(p!=="granted"){toast("Notifications refusées : autorise-les dans les réglages du téléphone");return}
@@ -1861,7 +1867,7 @@ async function start(){
 }
 setInterval(()=>{if(!me)return;D.outs.forEach(o=>{if(!seen.has(o.id)&&new Date(o.leave_at)<=Date.now()){seen.add(o.id);toast(`${dn(o.member)} sort maintenant : ${o.what}`)}});if((tab==="plan"||tab==="lists"||tab==="do")&&!busy())render()},20000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-if(READY)start();else $("app").innerHTML=`<h1>${APP}</h1><div class="goal"><b>Encore une étape</b><p class="mute">Colle l’adresse et la clé publique de ton projet Supabase en haut du fichier index.html (guide, étape 4), puis remets le fichier en ligne.</p></div>`;
+if(READY||window.DEMO)start();else $("app").innerHTML=`<h1>${APP}</h1><div class="goal"><b>Encore une étape</b><p class="mute">Colle l’adresse et la clé publique de ton projet Supabase en haut du fichier index.html (guide, étape 4), puis remets le fichier en ligne.</p></div>`;
 </script>
 </body>
 </html>
