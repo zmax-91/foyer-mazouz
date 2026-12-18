@@ -191,7 +191,7 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .sm-msg{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:10px 14px;font:inherit;font-size:20px;color:var(--ink);margin-bottom:8px;cursor:pointer}.sm-msg span{font-size:30px}.sm-msg i{margin-left:auto;font-size:15px;color:var(--mute);font-style:normal}.sm-msg.new{border-color:#f5a623;background:#fff8e6}
 .vacban{background:#e8f4ff;border-radius:12px;padding:8px 12px;margin:8px 0}.vacban.soon{background:#fff8e6}.vacsel{margin:4px 0 0;padding:3px 6px;font-size:12.5px;max-width:220px}
 .sm-vac{font-size:24px;font-weight:800;background:#e8f4ff;border-radius:18px;padding:10px;margin-bottom:12px}
-.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
+.smode{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
 .sm-quit.hold{background:#fde8e8;color:#c62828;transition:background 3s}.sm-msg.sent{border-style:dashed}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -1328,9 +1328,9 @@ function simpleView(){
   const head=`<div class="sm-top"><span></span>${PUSH&&!pushOn?`<button class="btn ghost sm" data-push="1" aria-label="Activer les notifications">🔔</button>`:""}</div>`;
   let v="";
   if(smView==="home"){
-    v=`<h1 class="sm-h">Coucou ${esc(m)} 👋</h1><p class="sm-clock">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} · ${hhmm(now())}</p>${vacOf(today())&&vacOf(today()).kind!=="ferie"?`<div class="sm-vac">🏖️ C’est les vacances !</div>`:""}`;
+    v=`<h1 class="sm-h">Coucou ${esc(m)} 👋</h1><p class="sm-clock">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} · ${hhmm(now())}</p>${vacOf(today())&&vacOf(today()).kind!=="ferie"?`<div class="sm-vac">🏖️ C’est les vacances !</div>`:vacEve()&&new Date().getHours()>=12?`<div class="sm-vac">🏖️ Les vacances commencent ! Pas d’école jusqu’au ${new Date(dPlus(vacEve().end_day,1)+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</div>`:""}`;
     if(nw.length)v+=`<button class="sm-new" data-vplay="${nw[0].id}"><span>📩</span>${esc(dn(nw[0].author))} t’a laissé un message !<b>▶️</b></button>`;
-    v+=`<div class="sm-grid">${["lever","retour","coucher"].map(k=>{const [a,b]=rProg(m,k);return`<button class="sm-tile${k===mo?" now":""}${b&&a===b?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${k==="retour"?"École finie":MOM[k][1]}<i>${b?(a===b?"⭐ Tout est fait":`${a} / ${b}`):rList(m,k).length?"😴 Pas aujourd’hui":""}</i></button>`}).join("")}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>${nw.length?`📩 ${nw.length} nouveau${nw.length>1?"x":""}`:inbox.length?"📩 mes messages":""}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
+    v+=`<div class="sm-grid">${["lever","retour","coucher"].map(k=>{const [a,b]=rProg(m,k);return`<button class="sm-tile${k===mo?" now":""}${b&&a===b?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${k==="retour"?"École finie":MOM[k][1]}<i>${b?(a===b?"⭐ Tout est fait":`${a} / ${b}`):rList(m,k).length?(k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances !":"😴 Pas aujourd’hui"):""}</i></button>`}).join("")}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>${nw.length?`📩 ${nw.length} nouveau${nw.length>1?"x":""}`:inbox.length?"📩 mes messages":""}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
   }else if(MOM[smView]){
     const L=rDueL(m,smView),[a,b]=rProg(m,smView);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
@@ -1359,7 +1359,8 @@ function rapPaused(r,k){
   if(mode==="pause1"){const S=(D.vac||[]).filter(x=>x.kind!=="ferie"&&k>=x.start_day&&k<=x.end_day);if(wdOf(k)===5&&S.some(x=>dayDiff(k)-dayDiff(x.start_day)<7))return false}
   return true;
 }
-const routineOff=r=>r.ecole&&!schoolDay(r.moment==="coucher"?dPlus(today(),1):today());
+const vacEve=()=>{const v=vacOf(dPlus(today(),1));return v&&v.kind!=="ferie"&&!vacOf(today())?v:null};
+const routineOff=r=>r.ecole&&(!schoolDay(r.moment==="coucher"?dPlus(today(),1):today())||(r.moment==="retour"&&!!vacEve()));
 const VACM=[["continue","▶️ Continue en vacances"],["pause","⏸️ En pause en vacances"],["pause1","⏸️ Pause sauf le 1er samedi"]];
 function vacBanner(){
   const v=vacOf(today());
@@ -1383,6 +1384,8 @@ async function vacAdd(){
 }
 // Mellina : bouton Quitter protégé (appui 3 s)
 let quitT=null;
+document.addEventListener("contextmenu",e=>{if(document.body.classList.contains("smode")||(e.target.closest&&e.target.closest("[data-smquit]")))e.preventDefault()},true);
+document.addEventListener("selectstart",e=>{if(document.body.classList.contains("smode"))e.preventDefault()},true);
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-smquit]");if(!b)return;b.classList.add("hold");quitT=setTimeout(async()=>{quitT=null;b.classList.remove("hold");if(confirm("Quitter l’appli ? Demande d’abord à Papa ou Maman.")){await sb.auth.signOut();sb.removeAllChannels();me=null;["fm_me","fm_cache","fm_out"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});document.body.classList.remove("smode");render()}},3000)});
 ["pointerup","pointercancel","pointerleave"].forEach(t=>document.addEventListener(t,e=>{if(quitT){clearTimeout(quitT);quitT=null;document.querySelectorAll("[data-smquit].hold").forEach(b=>b.classList.remove("hold"))}},true));
 // ---------- Installation sur l'écran d'accueil
