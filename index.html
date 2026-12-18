@@ -131,6 +131,28 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .seg4 button{font-size:13px;padding:7px 2px}.badge.in{position:static;font-size:10px;min-width:16px;line-height:16px;padding:0 4px;vertical-align:1px}
 .row.ask{border:2px solid var(--coral);background:color-mix(in srgb,var(--coral) 8%,var(--card))}.row.ask .chips button{font-weight:700}.late-row{border:2px solid var(--coral)}
 .tabs button{font-size:12px}
+#sheet{position:fixed;inset:0;z-index:50}.sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sh{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--bg);border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.sh-big{font-size:30px;font-weight:800;text-align:center;margin:4px 0 8px}
+.hgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:4px 0 8px}.hgrid.m4{grid-template-columns:repeat(4,1fr)}.hgrid.d7{grid-template-columns:repeat(7,1fr)}
+.hgrid button,.chips button small{font:inherit}.hgrid button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 0;font-weight:700;cursor:pointer}
+.hgrid button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.chips button small{font-size:11px;opacity:.75;font-weight:400}
+.tpick{text-align:left;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.tgrid>.asgbox{grid-column:1/-1;margin:0}
+.tile{background:var(--card);border-radius:14px;padding:8px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tile .tt{display:flex;gap:6px;align-items:flex-start}.tile .ic{font-size:18px;width:auto;flex:none;line-height:1.2}.tile b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.tile>.mute{font-size:12px;line-height:1.3}.tile .tb{margin-top:auto;padding-top:4px;display:flex;gap:4px}.tile .tb>*{flex:1}.tile .tb .acts{display:flex;gap:4px;width:100%}.tile .tb .acts>.btn{flex:1}.tile .tb .btn{padding:6px 4px;font-size:13px;white-space:normal}
+.tile .seg{width:100%}.tile .seg button{flex:1;padding:4px 2px;font-size:12px}.tile.wait{border:2px solid var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--card))}.tile.taken{opacity:.75}.tile.late-row{border:2px solid var(--coral)}
+.tile .chip.asg{font-size:11px;padding:1px 6px}
+.pname{display:flex;align-items:center;gap:4px}.pname b{flex:1;margin:0}.btn.ed{padding:2px 6px;font-size:13px}
+.steps .x{border:0;background:none;cursor:pointer;font-size:13px;opacity:.6}
+.sgrid{display:grid;grid-template-columns:38px 1fr;grid-template-rows:repeat(var(--rows),24px);background:var(--card);border-radius:12px;padding:4px 6px 4px 0;user-select:none;-webkit-user-select:none}
+.shh{grid-column:1;font-size:11px;color:var(--mute);text-align:right;padding-right:6px;transform:translateY(-6px)}.sc{grid-column:2;border-top:1px solid var(--line);touch-action:none;cursor:pointer}.sc.sel{background:color-mix(in srgb,var(--teal) 35%,transparent)}
+.sblk{grid-column:2;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;margin:1px 2px;border:0;border-radius:8px;color:#fff;font:inherit;font-weight:700;font-size:13px;text-align:left;padding:2px 8px;overflow:hidden;cursor:pointer;line-height:1.2}.sblk small{display:block;font-weight:400;font-size:11px;opacity:.9}
+.c0{background:#0E7C86}.c1{background:#E4572E}.c2{background:#7A5CC7}.c3{background:#2E9E5B}.c4{background:#C98A00}.c5{background:#3A6EA5}
+.frise-h{position:relative;height:16px;margin:0 0 2px 78px}.frise-h i{position:absolute;font-style:normal;font-size:11px;color:var(--mute);transform:translateX(-50%)}
+.frise{display:grid;grid-template-columns:72px 1fr;gap:2px 6px;align-items:center;background:var(--card);border-radius:12px;padding:6px 8px;margin-bottom:6px}.frise b{font-size:14px}
+.fbar{position:relative;height:20px;background:var(--line);border-radius:6px;overflow:hidden}.fbar span{position:absolute;top:0;bottom:0;color:#fff;font-size:10px;font-weight:700;padding:0 3px;overflow:hidden;white-space:nowrap;line-height:20px}.fdet{grid-column:2;font-size:12px}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -180,7 +202,7 @@ let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},product
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-const busy=()=>{const a=document.activeElement;return!!a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="checkbox"};
+const busy=()=>{if(typeof HOLD!=="undefined"&&HOLD)return true;const a=document.activeElement;return!!a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="checkbox"};
 const wkStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
 const pts=m=>D.log.filter(x=>x.member===m&&new Date(x.created_at)>=wkStart()).reduce((a,x)=>a+x.points,0);
 const goal=m=>(D.goals.find(g=>g.member===m)||{}).goal||20;
@@ -279,13 +301,13 @@ function shop(m){
   let na=`<form id="fadd"><div class="line"><input class="inp" id="qadd" placeholder="Ajouter (ex. : 2 baguettes)" autocomplete="off" enterkeyhint="done">${micBtn("qadd")}<button class="btn">Ajouter</button></div><select class="inp" id="qplace" aria-label="Où le ranger à la maison" style="font-size:13px;padding:5px 8px"><option value="">📦 Rangement : automatique</option>${PLACES.map(([k,ic,l])=>`<option value="${k}">${ic} ${l} (et le garder dans « À la maison »)</option>`).join("")}</select></form>`;
   const rowNeed=p=>{
     const t=p.taken_by,mine=t===m;
-    const sub=t?`${mine?"Tu le prends":nm(t)+" le prend"} · ${ago(p.taken_at)}`:p.asked_by?`demandé par ${nm(p.asked_by)} · ${ago(p.asked_at)}`:"";
+    const sub=t?`✋ ${mine?"toi":nm(t)} · ${agoS(p.taken_at)}`:p.asked_by?`${nm(p.asked_by)} · ${agoS(p.asked_at)}`:"";
     const btn=!t?`<button class="btn" data-take="${p.id}">Je le prends</button>`
       :mine?`<div class="acts"><button class="btn ghost sm" data-drop="${p.id}" aria-label="Je ne le prends plus">✕</button><button class="btn" data-buy="${p.id}">Acheté</button></div>`
       :`<button class="btn ghost sm" data-buy="${p.id}">Acheté</button>`;
-    return R(t?"✋":"🛒",esc(p.name),sub,btn,mine?" wait":t?" taken":"");
+    return T2("",esc(p.name),sub,btn,mine?" wait":t?" taken":"");
   };
-  na+=need.length?AISLES.map(([k,ic,l])=>{const L=need.filter(p=>aisleOf(p)===k);return L.length?`<div class="aisle">${ic} ${l}</div>`+L.map(rowNeed).join(""):""}).join("")
+  na+=need.length?AISLES.map(([k,ic,l])=>{const L=need.filter(p=>aisleOf(p)===k);return L.length?`<div class="aisle">${ic} ${l}</div><div class="tgrid">`+L.map(rowNeed).join("")+`</div>`:""}).join("")
     :`<p class="mute">Rien à racheter pour l’instant.</p>`;
   if(free>1)na+=`<button class="btn sun" data-takeall="1" style="width:100%;margin-top:6px">🛒 Je pars : je prends les ${free} articles</button>`;
   v+=sec("need","🛒 À racheter",na,need.length);let hv="";
@@ -294,10 +316,10 @@ function shop(m){
   hv+=`<p class="mute" style="margin:-2px 0 8px">Quand un produit est fini, appuie sur « Plus » : il passe dans « À racheter ».</p>`;
   hv+=PLACES.map(([k,ic,l])=>{
     const L=P.filter(p=>p.keep&&p.place===k).sort(byName);if(!L.length)return"";
-    return`<details class="grp" data-place="${k}"${closed.has(k)?"":" open"}><summary><b>${ic} ${l}</b> <span class="mute">· ${L.length}</span></summary>${edit?`<div class="pgrid">`:""}${L.map(p=>{
-      if(edit)return`<div class="pcard"><b>${esc(p.name)}</b><select class="inp" data-pplace="${p.id}" aria-label="Rangement de ${esc(p.name)}">${PLACES.map(([a,ai,al])=>`<option value="${a}"${p.place===a?" selected":""}>${ai} ${al}</option>`).join("")}</select><div class="line"><select class="inp" data-paisle="${p.id}" aria-label="Rayon de ${esc(p.name)}">${AISLES.map(([a,ai,al])=>`<option value="${a}"${aisleOf(p)===a?" selected":""}>${ai} ${al}</option>`).join("")}</select><button class="btn ghost sm" data-del="${p.id}" aria-label="Retirer ${esc(p.name)}">🗑️</button></div>${p.place==="congelo"?`<label class="mute dl">Congelé le <input class="inp" type="date" data-pdate="frozen_at:${p.id}" value="${p.frozen_at||""}"></label>`:""}${p.place==="pharmacie"?`<label class="mute dl">Périme le <input class="inp" type="date" data-pdate="expires:${p.id}" value="${p.expires||""}"></label>`:""}</div>`;
-      return R("",esc(p.name),stockSub(p),`<div class="seg" role="group" aria-label="Niveau de ${esc(p.name)}">${LEVELS.map(([lv,lb])=>`<button class="l-${lv}" data-lvl="${p.id}:${lv}" aria-pressed="${p.level===lv}">${lb}</button>`).join("")}</div>`);
-    }).join("")}${edit?"</div>":""}</details>`;
+    return`<details class="grp" data-place="${k}"${closed.has(k)?"":" open"}><summary><b>${ic} ${l}</b> <span class="mute">· ${L.length}</span></summary><div class="${edit?"pgrid":"tgrid"}">${L.map(p=>{
+      if(edit)return`<div class="pcard"><div class="pname"><b>${esc(p.name)}</b>${edBtn("products",p.id,"name","Renommer "+p.name)}</div><select class="inp" data-pplace="${p.id}" aria-label="Rangement de ${esc(p.name)}">${PLACES.map(([a,ai,al])=>`<option value="${a}"${p.place===a?" selected":""}>${ai} ${al}</option>`).join("")}</select><div class="line"><select class="inp" data-paisle="${p.id}" aria-label="Rayon de ${esc(p.name)}">${AISLES.map(([a,ai,al])=>`<option value="${a}"${aisleOf(p)===a?" selected":""}>${ai} ${al}</option>`).join("")}</select><button class="btn ghost sm" data-del="${p.id}" aria-label="Retirer ${esc(p.name)}">🗑️</button></div>${p.place==="congelo"?`<label class="mute dl">Congelé le <input class="inp" type="date" data-pdate="frozen_at:${p.id}" value="${p.frozen_at||""}"></label>`:""}${p.place==="pharmacie"?`<label class="mute dl">Périme le <input class="inp" type="date" data-pdate="expires:${p.id}" value="${p.expires||""}"></label>`:""}</div>`;
+      return T2("",esc(p.name),stockSub(p),`<div class="seg" role="group" aria-label="Niveau de ${esc(p.name)}">${LEVELS.map(([lv,lb])=>`<button class="l-${lv}" data-lvl="${p.id}:${lv}" aria-pressed="${p.level===lv}">${lb}</button>`).join("")}</div>`);
+    }).join("")}</div></details>`;
   }).join("");
   v+=sec("home","🏠 À la maison",hv||`<p class="mute">Aucun produit.</p>`);
   v+=edit?`<h2>Ajouter un produit</h2><form id="fcat"><input class="inp" id="cname" placeholder="Nom du produit (ex. : Moutarde)" autocomplete="off" required><select class="inp" id="cplace" aria-label="Où le ranger">${PLACES.map(([k,ic,l])=>`<option value="${k}">${ic} ${l}</option>`).join("")}</select><button class="btn" style="width:100%">Ajouter à la maison</button></form><button class="btn ghost" data-edit="1" style="width:100%;margin-top:12px">Terminé</button>`
@@ -350,7 +372,7 @@ function menuView(m){
     }).join("")}</div>`;
   }).join("");
   v+=`<button class="btn sun" data-mfill="1" style="width:100%;margin-top:14px">🛒 Ajouter les ingrédients de la semaine à la liste</button>`;
-  v+=`<details class="more box" data-place="recettes"${closed.has("recettes")?"":" open"}><summary>📖 Recettes (${D.recipes.length})</summary>${D.recipes.map(r=>R("",esc(r.name),esc((r.ingredients||[]).join(", ")),`<button class="btn ghost sm" data-rdel="${r.id}" aria-label="Supprimer ${esc(r.name)}">🗑️</button>`)).join("")}
+  v+=`<details class="more box" data-place="recettes"${closed.has("recettes")?"":" open"}><summary>📖 Recettes (${D.recipes.length})</summary>${D.recipes.map(r=>R("",esc(r.name),esc((r.ingredients||[]).join(", ")),`<div class="acts">${edBtn("recipes",r.id,"name,ingredients","Modifier la recette")}<button class="btn ghost sm" data-rdel="${r.id}" aria-label="Supprimer ${esc(r.name)}">🗑️</button></div>`)).join("")}
     <form id="frec" style="margin-top:10px"><input class="inp" id="rname" placeholder="Nom de la recette (ex. : Tajine)" autocomplete="off" required><textarea class="inp" id="ring" rows="4" placeholder="Ingrédients, un par ligne"></textarea><button class="btn" style="width:100%">Ajouter la recette</button></form></details>`;
   return v;
 }
@@ -416,7 +438,7 @@ function agendaView(m){
     <details class="more" data-todo="g${b.id}"${openT.has("g"+b.id)?" open":""}><summary>🎁 Mes idées cadeaux${G.length?` (${G.length})`:""} · 🔒 privées</summary>
     ${G.map(g=>`<label class="gift"><input type="checkbox" data-gift="${g.id}"${g.bought?" checked":""}><span class="${g.bought?"ok":""}">${esc(g.idea)}</span><button type="button" class="btn ghost sm" data-gdel="${g.id}" aria-label="Supprimer l’idée">✕</button></label>`).join("")}
     <form class="line" data-gadd="${b.id}" style="margin-top:8px"><input class="inp" placeholder="Une idée de cadeau…" autocomplete="off" aria-label="Idée de cadeau"><button class="btn ghost sm">＋</button></form>
-    <button type="button" class="btn ghost sm" data-bdel="${b.id}">🗑️ Retirer cet anniversaire</button></details></div>`;
+    <div class="acts" style="flex-wrap:wrap">${edBtn("birthdays",b.id,"name","Modifier le prénom")}<button type="button" class="btn ghost sm" data-bdate="${b.id}">📅 Date</button><button type="button" class="btn ghost sm" data-bdel="${b.id}">🗑️ Retirer</button></div></details></div>`;
   }).join(""):`<p class="mute">Aucun anniversaire noté.</p>`);
   v+=`<details class="more box" data-todo="addb"${openT.has("addb")?" open":""}><summary>＋ Ajouter un anniversaire</summary><form id="fbday"><input class="inp" id="bname" placeholder="Prénom (ex. : Tante Samia)" autocomplete="off" required><div class="line"><input class="inp" id="bday" type="number" inputmode="numeric" min="1" max="31" placeholder="Jour" required style="max-width:80px"><select class="inp" id="bmonth" aria-label="Mois">${MONTHS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("")}</select><input class="inp" id="byear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Année" style="max-width:96px" aria-label="Année (facultatif)"></div><button class="btn" style="width:100%">Ajouter</button></form></details>`;
   return{top,rest:v};
@@ -428,12 +450,12 @@ function infosView(m){
   v+=hEdit==="new"?horForm():hEdit?"":`<button class="btn ghost" data-hnew="1" style="width:100%;margin:6px 0 10px">＋ Fiche horaires (école, activités…)</button>`;
   v+=NOTES.length?NOTES.slice().sort((a,b)=>a.label.localeCompare(b.label,"fr")).map(i=>{
     const tel=i.value.replace(/[\s.\-]/g,"");const isTel=/^\+?\d{8,14}$/.test(tel);
-    return R(isTel?"📞":"📌",esc(i.label),isTel?`<a href="tel:${tel}">${esc(i.value)}</a>`:esc(i.value),`<button class="btn ghost sm" data-infdel="${i.id}" aria-label="Supprimer ${esc(i.label)}">🗑️</button>`);
+    return R(isTel?"📞":"📌",esc(i.label),isTel?`<a href="tel:${tel}">${esc(i.value)}</a>`:esc(i.value),`<div class="acts">${edBtn("infos",i.id,"label,value")}<button class="btn ghost sm" data-infdel="${i.id}" aria-label="Supprimer ${esc(i.label)}">🗑️</button></div>`);
   }).join(""):(HOR.length?"":`<p class="mute">Rien pour l’instant. Exemples : médecin, école, nounou, déchetterie.</p>`);
   v+=`<form id="finfo" class="box"><input class="inp" id="ilab" placeholder="Quoi ? (ex. : Médecin, Dr Martin)" autocomplete="off" required><input class="inp" id="ival" placeholder="Numéro, horaires ou adresse" autocomplete="off" required><button class="btn" style="width:100%">Ajouter</button></form>`;
   const open=D.loans.filter(l=>!l.back_at).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
   v+=`<h2>🔁 Objets prêtés et empruntés</h2>`+(open.length?open.map(l=>{const old=Date.now()-new Date(l.created_at)>30*864e5;
-    return R(l.direction==="prete"?"📤":"📥",esc(l.what),`${l.direction==="prete"?"prêté à":"emprunté à"} ${esc(l.who)} · <span class="${old?"warn":""}">${ago(l.created_at)}</span> · noté par ${nm(l.member)}`,`<button class="btn ghost sm" data-loanback="${l.id}">Rendu ✓</button>`)}).join(""):`<p class="mute">Rien de prêté en ce moment.</p>`);
+    return R(l.direction==="prete"?"📤":"📥",esc(l.what),`${l.direction==="prete"?"prêté à":"emprunté à"} ${esc(l.who)} · <span class="${old?"warn":""}">${ago(l.created_at)}</span> · noté par ${nm(l.member)}`,`<div class="acts">${edBtn("loans",l.id,"what,who")}<button class="btn ghost sm" data-loanback="${l.id}">Rendu ✓</button></div>`)}).join(""):`<p class="mute">Rien de prêté en ce moment.</p>`);
   v+=`<form id="floan" class="box"><input class="inp" id="lwhat" placeholder="Quoi ? (ex. : la perceuse)" autocomplete="off" required><div class="line"><select class="inp" id="ldir" aria-label="Sens"><option value="prete">📤 Prêté à</option><option value="emprunte">📥 Emprunté à</option></select><input class="inp" id="lwho" placeholder="Qui ?" autocomplete="off" required></div><button class="btn" style="width:100%">Noter</button></form>`;
   return v;
 }
@@ -441,7 +463,7 @@ function infosView(m){
 // ---------- Maison : « À ne pas oublier » + mur de messages
 function reminders(m){
   const a=[],nw=Date.now();
-  D.waiting.forEach(w=>{const T=TWO.find(x=>x.id===w.task),h=(nw-new Date(w.created_at))/36e5;if(T&&h>=2)a.push(`${T.ic} ${T.n} lancée par ${nm(w.member)} ${ago(w.created_at)} : personne ne l’a terminée`)});
+  D.waiting.forEach(w=>{const T=TWO.find(x=>x.id===w.task),h=(nw-new Date(w.created_at))/36e5;if(T&&h>=2)a.push(`${T.ic} ${esc(mname(T))} lancée par ${nm(w.member)} ${ago(w.created_at)} : personne ne l’a terminée`)});
   const tm=D.menu.filter(x=>x.day===today());tm.forEach(x=>{const r=D.recipes.find(y=>String(y.id)===String(x.recipe_id));const what=r?r.name:x.label;if(what||x.cook)a.push(`🍽️ ${x.meal==="midi"?"Ce midi":"Ce soir"} : ${esc(what||"repas à prévoir")}${x.cook?` · cuisine : <b>${nm(x.cook)}</b>`:""}`)});
   const mt=D.todos.filter(t=>!t.done&&!t.is_template&&(t.scope==="perso"&&t.owner===m||t.assignee===m)&&t.due&&dayDiff(t.due)<=0).length;
   if(mt)a.push(`✅ ${mt} tâche${mt>1?"s":""} de ta to-do pour aujourd’hui ou en retard`);
@@ -454,7 +476,7 @@ function reminders(m){
 function wall(m){
   const M0=1,M=D.messages.filter(x=>Date.now()-new Date(x.created_at)<14*864e5).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8);
   return sec("msg","💬 Messages à la famille",`<form id="fmsg" class="line"><input class="inp" id="mtext" placeholder="Ex. : je rentre tard ce soir" autocomplete="off" enterkeyhint="send" maxlength="300"><button class="btn">Envoyer</button></form>`+
-    M.map(x=>R("💬",esc(x.body),`${nm(x.member)} · ${quand(x.created_at)}`,x.member===m?`<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer mon message">✕</button>`:"")).join(""),M.length);
+    M.map(x=>R("💬",esc(x.body),`${nm(x.member)} · ${quand(x.created_at)}`,x.member===m?`<div class="acts">${Date.now()-new Date(x.created_at)<36e5?edBtn("messages",x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer mon message">✕</button></div>`:"")).join(""),M.length);
 }
 
 // ---------- Lot 4 : mode points, défi, boutique, badges, validation photo, échéances, position, dictée
@@ -541,7 +563,7 @@ function parentExtras(){
   if(D.lot4Err)return needSql("8_lot4.sql");
   let v=`<h2>⚙️ Mode de la famille</h2><div class="seg2" role="group" aria-label="Mode">${[["1","🏆 Avec points"],["0","🙂 Sans points"]].map(([k,l])=>`<button data-pmode="${k}" aria-pressed="${(PM()?"1":"0")===k}">${l}</button>`).join("")}</div><p class="mute">${PM()?"Points, classement, tirelire et boutique visibles.":"Plus de points ni de classement : on coche, on remercie. Les points restent mémorisés si vous revenez en arrière."}</p>`;
   v+=`<h2>🤝 Défi de la famille</h2><form id="fteam"><div class="line"><input class="inp" id="tgoal" type="number" inputmode="numeric" min="1" max="500" value="${D.set.team_goal||""}" placeholder="Nb de tâches" aria-label="Nombre de tâches par semaine" style="max-width:120px"><input class="inp" id="treward" value="${esc(D.set.team_reward||"")}" placeholder="Récompense (ex. : pizza samedi)" autocomplete="off"></div><button class="btn" style="width:100%">Enregistrer le défi</button></form><p class="mute">Vide = pas de défi. Compte toutes les tâches de la maison de la semaine.</p>`;
-  if(PM())v+=`<h2>🎁 Récompenses de la boutique</h2>`+D.rewards.slice().sort((a,b)=>a.cost-b.cost).map(r=>R(esc(r.icon),esc(r.name),`${r.cost} pts`,`<button class="btn ghost sm" data-rwdel="${r.id}" aria-label="Supprimer ${esc(r.name)}">🗑️</button>`)).join("")
+  if(PM())v+=`<h2>🎁 Récompenses de la boutique</h2>`+D.rewards.slice().sort((a,b)=>a.cost-b.cost).map(r=>R(esc(r.icon),esc(r.name),`${r.cost} pts`,`<div class="acts">${edBtn("rewards",r.id,"name,icon,cost")}<button class="btn ghost sm" data-rwdel="${r.id}" aria-label="Supprimer ${esc(r.name)}">🗑️</button></div>`)).join("")
     +`<form id="frw" class="box"><div class="line"><input class="inp" id="rwic" placeholder="🎁" maxlength="4" style="max-width:64px;text-align:center" aria-label="Icône"><input class="inp" id="rwname" placeholder="Récompense (ex. : soirée jeux)" autocomplete="off" required></div><div class="line"><input class="inp" id="rwcost" type="number" inputmode="numeric" min="1" placeholder="Prix en points" required><button class="btn">Ajouter</button></div></form>`;
   return v;
 }
@@ -552,10 +574,10 @@ function deadlinesView(){
   if(D.dlErr)return needSql("8_lot4.sql");
   const L=D.deadlines.slice().sort((a,b)=>a.due<b.due?-1:1);
   let v=rappelsView(me.member)+`<h2>⏰ Échéances</h2><p class="mute" style="margin:-4px 0 10px">Rappel dans « À ne pas oublier » 30 jours avant. 🚫 Jamais de numéro de papiers ici, seulement les dates.</p>`;
-  v+=L.length?L.map(d=>{const n=dayDiff(d.due);return R(DLC[d.category][0],esc(d.title),`<span class="${n<0?"late":n<=30?"warn":""}">${n<0?"dépassée depuis le":"le"} ${fmtDate(d.due)}</span>${d.repeat_months?` · 🔁 tous les ${d.repeat_months} mois`:""}${d.note?` · ${esc(d.note)}`:""}`,`<div class="acts"><button class="btn ghost sm" data-dldel="${d.id}" aria-label="Supprimer">🗑️</button><button class="btn sm" data-dldone="${d.id}">Fait</button></div>`)}).join(""):`<p class="mute">Aucune échéance notée.</p>`;
+  v+=L.length?L.map(d=>{const n=dayDiff(d.due);return R(DLC[d.category][0],esc(d.title),`<span class="${n<0?"late":n<=30?"warn":""}">${n<0?"dépassée depuis le":"le"} ${fmtDate(d.due)}</span>${d.repeat_months?` · 🔁 tous les ${d.repeat_months} mois`:""}${d.note?` · ${esc(d.note)}`:""}`,`<div class="acts">${edBtn("deadlines",d.id,"title,note")}<button class="btn ghost sm" data-dldate="${d.id}" aria-label="Changer la date">📅</button><button class="btn ghost sm" data-dldel="${d.id}" aria-label="Supprimer">🗑️</button><button class="btn sm" data-dldone="${d.id}">Fait</button></div>`)}).join(""):`<p class="mute">Aucune échéance notée.</p>`;
   v+=`<form id="fdl" class="box"><b>Ajouter une échéance</b><div class="chips" style="margin-top:8px">${DL_SUG.map((x,i)=>`<button type="button" data-dlsug="${i}">${DLC[x[1]][0]} ${esc(x[0])}</button>`).join("")}</div>
   <input class="inp" id="dlt" placeholder="Quoi ? (ex. : Contrôle technique)" autocomplete="off" required>
-  <div class="line"><select class="inp" id="dlc" aria-label="Catégorie">${Object.entries(DLC).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join("")}</select><input class="inp" id="dld" type="date" required aria-label="Date"></div>
+  <div class="line"><select class="inp" id="dlc" aria-label="Catégorie">${Object.entries(DLC).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join("")}</select></div>${dpField("dld","","Quelle date ?","w1,m1,m6,y1")}
   <div class="line"><select class="inp" id="dlr" aria-label="Répétition"><option value="">Une seule fois</option>${[6,12,24,36,60,120].map(x=>`<option value="${x}">🔁 Tous les ${x>=12&&x%12===0?(x/12)+" an"+(x>12?"s":""):x+" mois"}</option>`).join("")}</select><input class="inp" id="dln" placeholder="Note (facultatif)" autocomplete="off"></div>
   <button class="btn" style="width:100%">Ajouter</button></form>`;
   return v;
@@ -576,7 +598,7 @@ function alertsBox(m){
   if(D.alertErr)return me.is_parent?needSql("10_signalements.sql"):"";
   const open=D.alerts.filter(a=>!a.done_at),done=D.alerts.filter(a=>a.done_at&&Date.now()-new Date(a.done_at)<864e5);
   let v=open.length||done.length||alForm?`<h2>⚠️ Signalements</h2>`:"";
-  v+=open.map(a=>`<div class="alert${alWait(a,m)?" me":""}${a.kind==="info"?" info":""}">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo du signalement de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info · ":"🛠️ à faire · "}${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}</span><div class="acklist">${alStat(a)}</div><div class="acts" style="margin-top:8px">${a.author===m?"":a.kind==="info"?(forMe(a,m)&&!alAck(a,m).ok?`<button class="btn sm" data-alok="${a.id}">👍 Bien compris</button>`:forMe(a,m)?`<span class="mute">👍 Tu as compris</span>`:""):`<button class="btn sm" data-aldone="${a.id}">C’est fait ✓</button>`}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le signalement">🗑️</button>`:""}</div></div></div>`).join("");
+  v+=open.map(a=>`<div class="alert${alWait(a,m)?" me":""}${a.kind==="info"?" info":""}">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo du signalement de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info · ":"🛠️ à faire · "}${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}</span><div class="acklist">${alStat(a)}</div><div class="acts" style="margin-top:8px">${a.author===m?"":a.kind==="info"?(forMe(a,m)&&!alAck(a,m).ok?`<button class="btn sm" data-alok="${a.id}">👍 Bien compris</button>`:forMe(a,m)?`<span class="mute">👍 Tu as compris</span>`:""):`<button class="btn sm" data-aldone="${a.id}">C’est fait ✓</button>`}${a.author===m&&Date.now()-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le signalement">🗑️</button>`:""}</div></div></div>`).join("");
   v+=done.map(a=>R("✅",esc(a.body),a.kind==="info"?`${alAtt(a).length>1?"tout le monde a compris":`${nm(alAtt(a)[0])} a compris`} · ${quand(a.done_at)}`:`réglé par ${nm(a.done_by||"?")} · ${quand(a.done_at)}`,"")).join("");
   if(alForm){
     const others=MEMBERS.filter(x=>x!==m);
@@ -658,8 +680,8 @@ function taskRow(T,kind){
   const tags=A.map(a=>`<span class="chip asg">👉 pour ${nm(a.to_member)}${a.due?` · ${fmtShort(a.due)}`:""}${a.by_member===me.member||a.to_member===me.member||me.is_parent?` <button type="button" class="x" data-asgdel="${a.id}" aria-label="Retirer">✕</button>`:""}</span>`).join(" ");
   const sub=[T.validate?"📷 à valider par un parent":"",tags].filter(Boolean).join(" ");
   const btn=`<div class="acts">${kind==="f"&&!D.lot5Err?`<button class="btn ghost sm" data-asg="${T.id}" aria-label="Assigner ${esc(T.name)} à quelqu’un" aria-expanded="${asgOpen===String(T.id)}">👉</button>`:""}<button class="btn${kind==="p"?" ghost":""}" data-${kind==="f"?"one":"perso"}="${T.id}">${kind==="f"?`Fait${PM()?` +${T.points}`:" ✓"}`:PM()?`+${T.points}`:"✓"}</button></div>`;
-  let v=R(esc(T.icon),esc(T.name),sub,btn,mine?" wait":"");
-  if(asgOpen===String(T.id))v+=`<div class="box asgbox"><b>👉 Qui doit faire « ${esc(T.name)} » ?</b><div class="chips wrap" style="margin-top:6px">${MEMBERS.map(x=>`<button type="button" data-asgto="${esc(x)}" data-tid="${T.id}">${x===me.member?"Moi":nm(x)}</button>`).join("")}</div><label class="mute">Pour quand ? (facultatif) <input class="inp" id="asgdue" type="date"></label></div>`;
+  let v=T2(esc(T.icon),esc(T.name),sub,btn,mine?" wait":"");
+  if(asgOpen===String(T.id))v+=`<div class="box asgbox"><b>👉 Qui doit faire « ${esc(T.name)} » ?</b><div class="mute" style="margin-top:6px">Pour quand ? (facultatif)</div>${dpField("asgdue","","Pas de date","today,tomorrow,we",1)}<div class="chips wrap" style="margin-top:6px">${MEMBERS.map(x=>`<button type="button" data-asgto="${esc(x)}" data-tid="${T.id}">${x===me.member?"Moi":nm(x)}</button>`).join("")}</div></div>`;
   return v;
 }
 const fmtShort=s=>{const n=dayDiff(s);return n===0?"aujourd’hui":n===1?"demain":new Date(s+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})};
@@ -676,33 +698,42 @@ function rappelsToday(m){
   if(D.lot5Err)return"";
   const L=D.rappels.filter(r=>r.active&&(r.days||[]).includes(dowToday())).sort((a,b)=>a.at<b.at?-1:1);if(!L.length)return"";
   const nowHm=new Date().toTimeString().slice(0,5);
-  return sec("rap","⏰ Rappels du jour",L.map(r=>{
+  const ASK=[],OTH=[];
+  L.forEach(r=>{(rapState(r)==="ask"?ASK:OTH).push(r)});
+  const one=r=>{
     const st=rapState(r),done=st==="taken"||st==="answered"||st==="none",late=st==="late";
     if(st==="ask")return`<div class="row ask" style="display:block"><div class="hd2"><span class="ic">❓</span><div class="t"><b>Qui ${esc(rapPast(r.title))} ?</b><span class="mute">prévu à ${hm(r.at)} · personne n’a répondu</span></div></div><div class="chips wrap" style="margin-top:8px">${[[m,"🙋 C’est moi"],...MEMBERS.filter(x=>x!==m).map(x=>[x,dn(x)]),["Personne","🚫 Personne"]].map(([k,l])=>`<button data-rapwho="${r.id}|${esc(k)}">${esc(l)}</button>`).join("")}</div></div>`;
     const who=r.handled_by===m?"toi":nm(r.handled_by);
     const sub=`${hm(r.at)} · ${st==="none"?`<span class="late">⚠️ personne ne l’a fait</span>`:st==="answered"?`✅ <strong>${r.handled_by===m?"Toi":nm(r.handled_by)}</strong> ${esc(rapPast(r.title).split(" ").slice(0,2).join(" "))}${r.answered_by&&r.answered_by!==r.handled_by?` · répondu par ${nm(r.answered_by)}`:""}`:st==="taken"?`🙋 <strong>${who}</strong> s’en occupe`:late?`<span class="late">personne ne s’en occupe</span>`:"pour "+tgTxt(r.targets)}`;
     const btn=done?((r.handled_by===m||r.answered_by===m)?`<button class="btn ghost sm" data-rapundo="${r.id}">Annuler</button>`:""):`<button class="btn sun sm" data-rapok="${r.id}">🙋 Je m’en occupe</button>`;
-    return R(esc(r.icon),esc(r.title),sub,btn,st==="none"?" late-row":!done&&forRap(r,m)?" wait":"");
-  }).join(""),L.filter(r=>r.handled_on!==today()).length);
+    return T2(esc(r.icon),esc(r.title),sub,btn,st==="none"?" late-row":!done&&forRap(r,m)?" wait":"");
+  };
+  return sec("rap","⏰ Rappels du jour",ASK.map(one).join("")+(OTH.length?`<div class="tgrid">${OTH.map(one).join("")}</div>`:""),L.filter(r=>r.handled_on!==today()).length);
+}
+let rapEdit=null;
+function rapFormHtml(r){
+  return`<form id="frap"${r?` data-rid="${r.id}"`:""}>
+    <div class="line"><input class="inp" id="rapic" placeholder="⏰" maxlength="4" style="max-width:56px;text-align:center" aria-label="Icône" value="${esc(r?r.icon:"")}"><input class="inp" id="raptit" placeholder="Quoi ? (ex. : Récupérer Mellina)" autocomplete="off" required value="${esc(r?r.title:"")}"></div>
+    <div class="mute">Quels jours ?</div><div class="chips wrap">${chipsTog("data-rapday",DSHORT.map((d,i)=>[i,d]),k=>r?(r.days||[]).includes(+k):k<5)}</div>
+    <div class="mute">À quelle heure ?</div>${tpField("rapat",r?String(r.at).slice(0,5):"","Choisir l’heure")}
+    <div class="mute">Pour qui ? (rien de coché = tout le monde)</div><div class="chips wrap">${chipsTog("data-raptg",MEMBERS.map(x=>[x,dn(x)]),k=>!!r&&(r.targets||[]).includes(k))}</div>
+    <label class="mute"><input type="checkbox" id="rapnudge"${!r||r.nudge?" checked":""}> 2e rappel (« Qui a … ? ») 10 min après si personne ne répond</label>
+    <div class="line" style="margin-top:8px">${r?`<button type="button" class="btn ghost" data-rapedit="${r.id}">Annuler</button>`:""}<button class="btn" style="flex:1">${r?"Enregistrer":"Ajouter le rappel"}</button></div></form>`;
 }
 function rappelsView(m){
   if(D.lot5Err)return needSql("11_lot5.sql");
   let v=`<h2>🔁 Rappels qui reviennent</h2><p class="mute" style="margin:-4px 0 8px">Notification à l’heure prévue. 2e rappel 10 min après si personne n’a appuyé sur « Je m’en occupe ».</p>`;
-  v+=D.rappels.slice().sort((a,b)=>(a.at<b.at?-1:1)).map(r=>R(esc(r.icon),esc(r.title),`${daysTxt(r.days)} à ${hm(r.at)} · pour ${tgTxt(r.targets)}${r.nudge?"":" · sans 2e rappel"}${r.active?"":" · ⏸️ en pause"}`,r.created_by===m||me.is_parent?`<div class="acts"><button class="btn ghost sm" data-rappause="${r.id}" aria-label="${r.active?"Mettre en pause":"Réactiver"}">${r.active?"⏸️":"▶️"}</button><button class="btn ghost sm" data-rapdel="${r.id}" aria-label="Supprimer le rappel">🗑️</button></div>`:"",r.active?"":" taken")).join("")||`<p class="mute">Aucun rappel.</p>`;
-  v+=`<details class="more box" data-todo="rapf"${openT.has("rapf")?" open":""}><summary>＋ Nouveau rappel</summary><form id="frap">
-    <div class="line"><input class="inp" id="rapic" placeholder="⏰" maxlength="4" style="max-width:56px;text-align:center" aria-label="Icône"><input class="inp" id="raptit" placeholder="Quoi ? (ex. : Récupérer Mellina)" autocomplete="off" required></div>
-    <div class="mute">Quels jours ?</div><div class="chips wrap">${chipsTog("data-rapday",DSHORT.map((d,i)=>[i,d]),k=>k<5)}</div>
-    <label class="mute">À quelle heure ? <input class="inp" id="rapat" type="time" required></label>
-    <div class="mute">Pour qui ? (rien de coché = tout le monde)</div><div class="chips wrap">${chipsTog("data-raptg",MEMBERS.map(x=>[x,dn(x)]),()=>false)}</div>
-    <label class="mute"><input type="checkbox" id="rapnudge" checked> 2e rappel 10 min après si personne ne répond</label>
-    <button class="btn" style="width:100%;margin-top:8px">Ajouter le rappel</button></form></details>`;
+  v+=D.rappels.slice().sort((a,b)=>(a.at<b.at?-1:1)).map(r=>R(esc(r.icon),esc(r.title),`${daysTxt(r.days)} à ${hm(r.at)} · pour ${tgTxt(r.targets)}${r.nudge?"":" · sans 2e rappel"}${r.active?"":" · ⏸️ en pause"}`,`<div class="acts"><button class="btn ghost sm" data-rapedit="${r.id}" aria-label="Modifier le rappel">✏️</button>`+(r.created_by===m||me.is_parent?`<button class="btn ghost sm" data-rappause="${r.id}" aria-label="${r.active?"Mettre en pause":"Réactiver"}">${r.active?"⏸️":"▶️"}</button><button class="btn ghost sm" data-rapdel="${r.id}" aria-label="Supprimer le rappel">🗑️</button>`:"")+`</div>`,r.active?"":" taken")+(String(rapEdit)===String(r.id)?`<div class="box">${rapFormHtml(r)}</div>`:"")).join("")||`<p class="mute">Aucun rappel.</p>`;
+  v+=`<details class="more box" data-todo="rapf"${openT.has("rapf")?" open":""}><summary>＋ Nouveau rappel</summary>${rapEdit?"":rapFormHtml(null)}</details>`;
   return v;
 }
 async function rapAdd(){
   const title=$("raptit").value.trim(),at=$("rapat").value,days=pressed("[data-rapday]").map(b=>+b.dataset.rapday),targets=pressed("[data-raptg]").map(b=>b.dataset.raptg);
   if(!title||!at){toast("Indique quoi et à quelle heure");return}if(!days.length){toast("Choisis au moins un jour");return}
-  await db(sb.from("rappels").insert({title,icon:$("rapic").value.trim()||"⏰",days,at,targets,nudge:$("rapnudge").checked,created_by:me.member}));
-  openT.delete("rapf");toast(`Rappel ajouté : ${title} ⏰`);document.activeElement.blur();load();
+  const rid=$("frap").dataset.rid,row={title,icon:$("rapic").value.trim()||"⏰",days,at,targets,nudge:$("rapnudge").checked};
+  if(rid){await db(sb.from("rappels").update(row).eq("id",rid));rapEdit=null;toast("Rappel modifié ✓")}
+  else{await db(sb.from("rappels").insert({...row,created_by:me.member}));openT.delete("rapf");toast(`Rappel ajouté : ${title} ⏰`)}
+  document.activeElement.blur();load();
 }
 
 // Fiches horaires (Infos utiles)
@@ -717,7 +748,7 @@ function horForm(){
   const i=hEdit==="new"?null:D.infos.find(x=>String(x.id)===String(hEdit)),d=(i&&i.data)||{},A=d.acts||[];
   const blk=k=>{const a=A[k]||{},s=a.slots||[];return`<fieldset class="hfs"><legend>Activité ${k+1}${k?" (facultatif)":""}</legend><input class="inp" name="hn${k}" value="${esc(a.name||"")}" placeholder="${k===0?"Ex. : 🏫 École Pasteur":"Ex. : 💃 Danse"}" autocomplete="off">
     <div class="chips wrap">${chipsTog(`data-hday="${k}" data-d`,DSHORT.map((x,j)=>[j,x]),j=>(a.days||[]).includes(+j))}</div>
-    ${[0,1].map(j=>`<div class="line tl"><span class="mute">${j?"Puis":"De"}</span><input class="inp" type="time" name="hs${k}${j}" value="${esc((s[j]||[])[0]||"")}" aria-label="Début"><span class="mute">à</span><input class="inp" type="time" name="he${k}${j}" value="${esc((s[j]||[])[1]||"")}" aria-label="Fin"></div>`).join("")}
+    ${[0,1].map(j=>`<div class="line tl"><span class="mute">${j?"Puis":"De"}</span>${tpField(`hs${k}${j}`,(s[j]||[])[0]||"","début")}<span class="mute">à</span>${tpField(`he${k}${j}`,(s[j]||[])[1]||"","fin")}</div>`).join("")}
     <input class="inp" name="hno${k}" value="${esc(a.note||"")}" placeholder="Note (ex. : cantine le midi)" autocomplete="off"></fieldset>`};
   return`<form id="fhor" class="box"><b>${i?"Modifier la fiche":"Nouvelle fiche horaires"}</b><input class="inp" name="hlab" value="${esc(i?i.label:"")}" placeholder="Pour qui ? (ex. : Mellina)" autocomplete="off" required style="margin-top:8px">
     ${[0,1,2].map(blk).join("")}<textarea class="inp" name="hext" rows="2" placeholder="Autres infos (ex. : accueil du soir jusqu’à 19h)">${esc(d.extra||"")}</textarea>
@@ -809,19 +840,19 @@ function budgetTab(m){
   const today_=+today().slice(8);
   v+=sec("bfix","📅 Charges fixes",S.C.sort((x,y)=>(x.day||40)-(y.day||40)).map(x=>{const pd=paidOf(x.id,budYm),late=cur&&x.due&&!pd&&x.day&&x.day<today_;
     const sub=[x.freq==="an"?`annuel (${MONTHS[(x.month||1)-1]}) · ${eur(x.m)}/mois mis de côté`:x.day?`le ${x.day} du mois`:"",o==="commun"&&x.paid_by?`payé par ${nm(x.paid_by)}`:"",catOf(x.category)[2],late?`<span class="late">pas encore coché</span>`:""].filter(Boolean).join(" · ");
-    const btn=`<div class="acts">${x.due?ed?`<button class="btn sm${pd?"":" ghost"}" data-bpaid="${x.id}">${pd?"✅ Payé":"Payé ?"}</button>`:pd?"✅":"":""}<b>${eur(x.amount)}</b>${ed?`<button class="btn ghost sm" data-bfdel="${x.id}" aria-label="Supprimer ${esc(x.name)}">🗑️</button>`:""}</div>`;
+    const btn=`<div class="acts">${x.due?ed?`<button class="btn sm${pd?"":" ghost"}" data-bpaid="${x.id}">${pd?"✅ Payé":"Payé ?"}</button>`:pd?"✅":"":""}<b>${eur(x.amount)}</b>${ed?edBtn("bud_fixed",x.id,"name,amount")+`<button class="btn ghost sm" data-bfdel="${x.id}" aria-label="Supprimer ${esc(x.name)}">🗑️</button>`:""}</div>`;
     return R(catOf(x.category)[1],esc(x.name),sub,btn,late?" wait":"")}).join("")||`<p class="mute">Aucune charge fixe.</p>`,S.C.length);
-  v+=sec("brev","💼 Revenus fixes",D.bud_fixed.filter(x=>x.owner===o&&x.kind==="revenu").map(x=>R(catOf(x.category,1)[1],esc(x.name),x.freq==="an"?`annuel (${MONTHS[(x.month||1)-1]})`:x.day?`le ${x.day} du mois`:"",`<div class="acts"><b>${eur(x.amount)}</b>${ed?`<button class="btn ghost sm" data-bfdel="${x.id}" aria-label="Supprimer ${esc(x.name)}">🗑️</button>`:""}</div>`)).join("")||`<p class="mute">Aucun revenu noté.</p>`);
-  v+=sec("btx","🧾 Dépenses et rentrées du mois",S.T.slice().sort((a,b)=>a.day<b.day?1:-1).map(x=>{const rv=x.kind==="revenu",k=catOf(x.category,rv);return R(k[1],esc(x.label||k[2]),`${fmtDate(String(x.day).slice(0,10))}${x.paid_by?` · ${nm(x.paid_by)}`:""}`,`<div class="acts"><b class="${rv?"okc":""}">${rv?"+":"−"}${eur(x.amount)}</b>${ed?`<button class="btn ghost sm" data-btdel="${x.id}" aria-label="Supprimer">🗑️</button>`:""}</div>`)}).join("")||`<p class="mute">Rien noté ce mois-ci.</p>`,S.T.length);
+  v+=sec("brev","💼 Revenus fixes",D.bud_fixed.filter(x=>x.owner===o&&x.kind==="revenu").map(x=>R(catOf(x.category,1)[1],esc(x.name),x.freq==="an"?`annuel (${MONTHS[(x.month||1)-1]})`:x.day?`le ${x.day} du mois`:"",`<div class="acts"><b>${eur(x.amount)}</b>${ed?edBtn("bud_fixed",x.id,"name,amount")+`<button class="btn ghost sm" data-bfdel="${x.id}" aria-label="Supprimer ${esc(x.name)}">🗑️</button>`:""}</div>`)).join("")||`<p class="mute">Aucun revenu noté.</p>`);
+  v+=sec("btx","🧾 Dépenses et rentrées du mois",S.T.slice().sort((a,b)=>a.day<b.day?1:-1).map(x=>{const rv=x.kind==="revenu",k=catOf(x.category,rv);return R(k[1],esc(x.label||k[2]),`${fmtDate(String(x.day).slice(0,10))}${x.paid_by?` · ${nm(x.paid_by)}`:""}`,`<div class="acts"><b class="${rv?"okc":""}">${rv?"+":"−"}${eur(x.amount)}</b>${ed?edBtn("bud_tx",x.id,"label,amount")+`<button class="btn ghost sm" data-btdel="${x.id}" aria-label="Supprimer">🗑️</button>`:""}</div>`)}).join("")||`<p class="mute">Rien noté ce mois-ci.</p>`,S.T.length);
   // Objectifs d'épargne
   const G=D.bud_goals.filter(g=>g.owner===o);
-  v+=sec("bgoal","🎯 Objectifs d’épargne",G.map(g=>{const pc=Math.min(100,Math.round(+g.saved/ +g.target*100));return`<div class="box"><div class="hd2"><div class="t"><b>${esc(g.name)}</b><span class="mute">${eur(g.saved)} sur ${eur(g.target)}${g.due?` · pour ${fmtDate(g.due)}`:""}</span></div>${ed?`<button class="btn ghost sm" data-bgdel="${g.id}" aria-label="Supprimer l’objectif">🗑️</button>`:""}</div><div class="bar${pc>=100?" done":""}"><i style="width:${pc}%"></i></div>${ed?`<form class="line" data-bgadd="${g.id}"><input class="inp" type="number" step="0.01" inputmode="decimal" placeholder="Montant mis de côté" aria-label="Montant à ajouter"><button class="btn ghost sm">＋</button></form>`:""}</div>`}).join("")||`<p class="mute">Aucun objectif.</p>`);
+  v+=sec("bgoal","🎯 Objectifs d’épargne",G.map(g=>{const pc=Math.min(100,Math.round(+g.saved/ +g.target*100));return`<div class="box"><div class="hd2"><div class="t"><b>${esc(g.name)}</b><span class="mute">${eur(g.saved)} sur ${eur(g.target)}${g.due?` · pour ${fmtDate(g.due)}`:""}</span></div>${ed?`<div class="acts">${edBtn("bud_goals",g.id,"name,target")}<button class="btn ghost sm" data-bgdel="${g.id}" aria-label="Supprimer l’objectif">🗑️</button></div>`:""}</div><div class="bar${pc>=100?" done":""}"><i style="width:${pc}%"></i></div>${ed?`<form class="line" data-bgadd="${g.id}"><input class="inp" type="number" step="0.01" inputmode="decimal" placeholder="Montant mis de côté" aria-label="Montant à ajouter"><button class="btn ghost sm">＋</button></form>`:""}</div>`}).join("")||`<p class="mute">Aucun objectif.</p>`);
   if(ed){
     v+=`<div class="chips wrap" style="margin-top:14px">${[["tx","＋ Dépense / rentrée"],["fixed","＋ Charge ou revenu fixe"],["goal","＋ Objectif"],["cap","＋ Plafond"]].map(([k,l])=>`<button data-bform="${k}" aria-pressed="${budForm===k}">${l}</button>`).join("")}</div>`;
     const payer=`<select class="inp" id="bpay" aria-label="Payé par">${P.map(p=>opt(p,p===m)).join("")}</select>`;
-    if(budForm==="tx")v+=`<form id="fbtx" class="box"><div class="seg2 sm" role="group">${[["depense","➖ Dépense"],["revenu","➕ Rentrée"]].map(([k,l],i)=>`<button type="button" data-tog="1" data-radio="bk" data-bk="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div><div class="line"><input class="inp" id="bamt" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Montant €" required><input class="inp" id="bday2" type="date" value="${cur?today():budYm+"-01"}" aria-label="Date"></div>${catSel("bcat2",0,"courses")}<input class="inp" id="blab" placeholder="Libellé (ex. : Leclerc)" autocomplete="off">${o==="commun"?payer:""}<button class="btn" style="width:100%">Ajouter</button></form>`;
-    if(budForm==="fixed")v+=`<form id="fbfix" class="box"><div class="seg2 sm" role="group">${[["charge","📅 Charge"],["revenu","💼 Revenu"]].map(([k,l],i)=>`<button type="button" data-tog="1" data-radio="bfk" data-bfk="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div><input class="inp" id="bfname" placeholder="Nom (ex. : Loyer, Salaire)" autocomplete="off" required><div class="line"><input class="inp" id="bfamt" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Montant €" required><input class="inp" id="bfday" type="number" min="1" max="31" inputmode="numeric" placeholder="Jour (ex. : 5)" aria-label="Jour du prélèvement"></div><div class="line"><select class="inp" id="bffreq" aria-label="Fréquence"><option value="mois">Chaque mois</option><option value="an">Une fois par an</option></select><select class="inp" id="bfmon" aria-label="Mois (si annuel)">${MONTHS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("")}</select></div>${catSel("bfcat",0,"logement")}<p class="mute" style="margin:0 0 6px">Pour un revenu, la catégorie est ignorée.</p>${o==="commun"?payer:""}<button class="btn" style="width:100%">Ajouter</button></form>`;
-    if(budForm==="goal")v+=`<form id="fbgoal" class="box"><input class="inp" id="bgname" placeholder="Objectif (ex. : Vacances d’été)" autocomplete="off" required><div class="line"><input class="inp" id="bgt" type="number" step="0.01" min="1" inputmode="decimal" placeholder="Montant visé €" required><input class="inp" id="bgd" type="date" aria-label="Pour quand (facultatif)"></div><button class="btn" style="width:100%">Ajouter l’objectif</button></form>`;
+    if(budForm==="tx")v+=`<form id="fbtx" class="box"><div class="seg2 sm" role="group">${[["depense","➖ Dépense"],["revenu","➕ Rentrée"]].map(([k,l],i)=>`<button type="button" data-tog="1" data-radio="bk" data-bk="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div><div class="line"><input class="inp" id="bamt" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Montant €" required><div style="flex:1">${dpField("bday2",cur?today():budYm+"-01","Date","today",0)}</div></div>${catSel("bcat2",0,"courses")}<input class="inp" id="blab" placeholder="Libellé (ex. : Leclerc)" autocomplete="off">${o==="commun"?payer:""}<button class="btn" style="width:100%">Ajouter</button></form>`;
+    if(budForm==="fixed")v+=`<form id="fbfix" class="box"><div class="seg2 sm" role="group">${[["charge","📅 Charge"],["revenu","💼 Revenu"]].map(([k,l],i)=>`<button type="button" data-tog="1" data-radio="bfk" data-bfk="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div><input class="inp" id="bfname" placeholder="Nom (ex. : Loyer, Salaire)" autocomplete="off" required><div class="line"><input class="inp" id="bfamt" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Montant €" required><div style="flex:1">${dayPField("bfday","")}</div></div><div class="line"><select class="inp" id="bffreq" aria-label="Fréquence"><option value="mois">Chaque mois</option><option value="an">Une fois par an</option></select><select class="inp" id="bfmon" aria-label="Mois (si annuel)">${MONTHS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("")}</select></div>${catSel("bfcat",0,"logement")}<p class="mute" style="margin:0 0 6px">Pour un revenu, la catégorie est ignorée.</p>${o==="commun"?payer:""}<button class="btn" style="width:100%">Ajouter</button></form>`;
+    if(budForm==="goal")v+=`<form id="fbgoal" class="box"><input class="inp" id="bgname" placeholder="Objectif (ex. : Vacances d’été)" autocomplete="off" required><div class="line"><input class="inp" id="bgt" type="number" step="0.01" min="1" inputmode="decimal" placeholder="Montant visé €" required><div style="flex:1">${dpField("bgd","","Pour quand ? (facultatif)","m1,m6,y1")}</div></div><button class="btn" style="width:100%">Ajouter l’objectif</button></form>`;
     if(budForm==="cap")v+=`<form id="fbcap" class="box">${catSel("bccat",0,"courses")}<div class="line"><input class="inp" id="bcamt" type="number" step="1" min="0" inputmode="numeric" placeholder="Plafond par mois € (0 = retirer)" required><button class="btn">Enregistrer</button></div><p class="mute" style="margin:0">Alerte quand 80 % du plafond est atteint.</p></form>`;
     v+=`<button class="btn ghost" data-bexp="1" style="width:100%;margin-top:14px">📄 Exporter le budget (Excel)</button>`;
   }
@@ -854,6 +885,142 @@ function budExport(){
   D.bud_tx.slice().sort((a,b)=>a.day<b.day?-1:1).forEach(x=>rows.push([{depense:"Dépense",revenu:"Rentrée",poche_in:"Argent de poche versé",poche_out:"Argent de poche dépensé"}[x.kind],x.owner,x.label||"",n(x.amount),catOf(x.category,x.kind==="revenu")[2],String(x.day).slice(0,10),"",x.paid_by||""].map(q).join(";")));
   download(`budget-foyer-mazouz-${today()}.csv`,"\ufeff"+rows.join("\r\n"),"text/csv;charset=utf-8");
 }
+// ---------- Lot 7 : choix d'heures / dates / jours, modification des textes, emploi du temps au doigt, tuiles
+let HOLD=false;const hold=v=>{HOLD=v;if(!v&&pend){pend=false;setTimeout(render,30)}};
+const pad2=n=>String(n).padStart(2,"0");
+const fmtD=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+function openSheet(html,onClick){return new Promise(res=>{const old=$("sheet");if(old)old.remove();hold(true);
+  const el=document.createElement("div");el.id="sheet";el.innerHTML=`<div class="sh-bg" data-x="1"></div><div class="sh" role="dialog">${html}</div>`;document.body.appendChild(el);
+  const fin=v=>{el.remove();hold(false);res(v)};
+  el.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button,[data-x]");if(!b)return;if(b.dataset.x){fin(null);return}onClick(b,fin,el)});
+})}
+// Heure : grille des heures + minutes + raccourcis
+function pickTime(cur,o={}){
+  let h=cur?+cur.slice(0,2):null,mi=cur?+cur.slice(3,5):0;
+  const body=()=>`<b>${esc(o.title||"Choisir l’heure")}</b><div class="sh-big">${h==null?"--h--":`${pad2(h)}h${pad2(mi)}`}</div>
+   ${o.now?`<div class="chips wrap">${[["now","Maintenant"],["30","+30 min"],["60","+1 h"],["120","+2 h"]].map(([k,l])=>`<button type="button" data-q="${k}">${l}</button>`).join("")}</div>`:""}
+   <div class="mute">Heure</div><div class="hgrid">${[...Array(24).keys()].map(x=>`<button type="button" data-h="${x}" aria-pressed="${x===h}">${x}h</button>`).join("")}</div>
+   <div class="mute">Minutes</div><div class="hgrid m4">${[0,15,30,45].map(x=>`<button type="button" data-mi="${x}" aria-pressed="${x===mi}">${pad2(x)}</button>`).join("")}</div>
+   <div class="line" style="margin-top:12px">${o.clear?`<button type="button" class="btn ghost" data-clr="1">Effacer</button>`:""}<button type="button" class="btn ghost" data-x="1">Annuler</button><button type="button" class="btn" data-ok="1" style="flex:1">OK</button></div>`;
+  return openSheet(body(),(b,fin,el)=>{const d=b.dataset;
+    if(d.clr){fin("");return}
+    if(d.ok){if(h==null){toast("Choisis une heure");return}fin(`${pad2(h)}:${pad2(mi)}`);return}
+    if(d.q){const t=new Date();if(d.q!=="now")t.setMinutes(t.getMinutes()+ +d.q);t.setMinutes(Math.round(t.getMinutes()/5)*5);fin(`${pad2(t.getHours())}:${pad2(t.getMinutes())}`);return}
+    if(d.h!==undefined)h=+d.h;if(d.mi!==undefined)mi=+d.mi;
+    el.querySelector(".sh").innerHTML=body()});
+}
+// Date : raccourcis + calendrier
+function pickDate(cur,o={}){
+  const add=(n,u)=>{const d=new Date(today()+"T12:00");u==="m"?d.setMonth(d.getMonth()+n):d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+  const sat=()=>{const d=new Date(today()+"T12:00");d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return d.toISOString().slice(0,10)};
+  const PR={today:[today(),o.soir?"Ce soir":"Aujourd’hui"],tomorrow:[add(1),"Demain"],we:[sat(),"Ce week-end"],w1:[add(7),"Dans 1 semaine"],m1:[add(1,"m"),"Dans 1 mois"],m6:[add(6,"m"),"Dans 6 mois"],y1:[add(12,"m"),"Dans 1 an"]};
+  const P=(o.presets||["today","tomorrow","we","w1","m1"]).map(k=>PR[k]);
+  return openSheet(`<b>${esc(o.title||"Choisir la date")}</b><div class="chips wrap" style="margin-top:8px">${P.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${l}<small> · ${fmtD(v)}</small></button>`).join("")}</div>
+    <div class="mute">Ou dans le calendrier :</div><input class="inp" type="date" id="shd" value="${esc(cur||"")}">
+    <div class="line" style="margin-top:8px">${o.clear===false?"":`<button type="button" class="btn ghost" data-v="">Aucune date</button>`}<button type="button" class="btn ghost" data-x="1">Annuler</button><button type="button" class="btn" data-ok="1" style="flex:1">OK</button></div>`,
+    (b,fin,el)=>{if(b.dataset.ok){fin(el.querySelector("#shd").value||"");return}if(b.dataset.v!==undefined)fin(b.dataset.v)});
+}
+// Jour du mois (1 à 31)
+function pickDay(cur){return openSheet(`<b>Jour du prélèvement</b><div class="hgrid d7" style="margin-top:8px">${[...Array(31).keys()].map(i=>`<button type="button" data-v="${i+1}" aria-pressed="${+cur===i+1}">${i+1}</button>`).join("")}</div><div class="line" style="margin-top:10px"><button type="button" class="btn ghost" data-v="">Aucun</button><button type="button" class="btn ghost" data-x="1">Annuler</button></div>`,(b,fin)=>{if(b.dataset.v!==undefined)fin(b.dataset.v)})}
+// Champs « bouton » qui ouvrent ces choix (la valeur est dans un champ caché, lu comme avant)
+const tpField=(id,val,ph,now)=>`<input type="hidden" id="${id}" name="${id}" value="${esc(val||"")}"><button type="button" class="inp tpick" data-tp="${id}" data-tpph="${esc(ph||"Choisir l’heure")}"${now?' data-tpnow="1"':""}>${val?`🕒 ${hm(val)}`:`<span class="mute">🕒 ${esc(ph||"Choisir l’heure")}</span>`}</button>`;
+const dpField=(id,val,ph,pre,soir)=>`<input type="hidden" id="${id}" name="${id}" value="${esc(val||"")}"><button type="button" class="inp tpick" data-dp="${id}" data-dpph="${esc(ph||"Choisir la date")}" data-dppre="${esc(pre||"")}"${soir?' data-dpsoir="1"':""}>${val?`📅 ${fmtD(val)}`:`<span class="mute">📅 ${esc(ph||"Choisir la date")}</span>`}</button>`;
+const dayPField=(id,val)=>`<input type="hidden" id="${id}" value="${esc(val||"")}"><button type="button" class="inp tpick" data-dayp="${id}">${val?`📆 le ${val} du mois`:`<span class="mute">📆 Jour du prélèvement</span>`}</button>`;
+async function fieldClick(b){const d=b.dataset;
+  if(d.tp){const v=await pickTime($(d.tp).value,{title:d.tpph,now:!!d.tpnow,clear:true});if(v===null)return true;$(d.tp).value=v;b.innerHTML=v?`🕒 ${hm(v)}`:`<span class="mute">🕒 ${esc(d.tpph)}</span>`;return true}
+  if(d.dp){const v=await pickDate($(d.dp).value,{title:d.dpph,presets:d.dppre?d.dppre.split(","):undefined,soir:!!d.dpsoir});if(v===null)return true;$(d.dp).value=v;b.innerHTML=v?`📅 ${fmtD(v)}`:`<span class="mute">📅 ${esc(d.dpph)}</span>`;return true}
+  if(d.dayp){const v=await pickDay($(d.dayp).value);if(v===null)return true;$(d.dayp).value=v;b.innerHTML=v?`📆 le ${v} du mois`:`<span class="mute">📆 Jour du prélèvement</span>`;return true}
+  return false}
+
+// ✏️ Modifier un texte (ou un montant) partout
+const EDL={name:"Nom",title:"Titre",body:"Texte",label:"Intitulé",value:"Contenu",what:"Quoi ?",who:"Qui ?",amount:"Montant (€)",target:"Montant visé (€)",cost:"Prix (points)",icon:"Icône (un emoji)",note:"Note (vide = aucune)",ingredients:"Ingrédients, séparés par des virgules",idea:"Idée"};
+const NUM=new Set(["amount","target","cost"]),EMPTY_OK=new Set(["note","bud_tx.label"]);
+const edBtn=(t,id,f,lab)=>`<button type="button" class="btn ghost sm ed" data-ed="${t}|${id}|${f}" aria-label="${esc(lab||"Modifier")}">✏️</button>`;
+async function editRow(spec){
+  const [t,id,fs]=spec.split("|"),row=(D[t]||[]).find(x=>String(x.id)===String(id));if(!row)return;const patch={};
+  for(const f of fs.split(",")){
+    let cur=row[f];if(f==="ingredients")cur=(cur||[]).join(", ");
+    const v=prompt(`✏️ ${EDL[f]||f}`,cur==null?"":String(cur));if(v===null)return;const x=v.trim();
+    if(NUM.has(f)){const n=f==="cost"?parseInt(x,10):parseFloat(x.replace(",","."));if(!(n>0)){toast("Nombre invalide");return}patch[f]=n}
+    else if(f==="ingredients")patch[f]=x.split(/,|\n/).map(y=>y.trim()).filter(Boolean);
+    else if(!x){if(EMPTY_OK.has(f)||EMPTY_OK.has(t+"."+f))patch[f]=null;else{toast("Le texte ne peut pas être vide");return}}
+    else patch[f]=x;
+  }
+  await db(sb.from(t).update(patch).eq("id",row.id));
+  const k=Object.keys(patch)[0],old=row[k];
+  if(typeof old==="string"&&old!==patch[k]&&["name","title","label","what","body"].includes(k))info(`✏️ « ${old.slice(0,40)} » → « ${String(patch[k]).slice(0,40)} »`);
+  toast("Modifié ✓");load();
+}
+// Noms des machines (modifiables par les parents)
+const mname=T=>(D.set.machines&&D.set.machines[T.id])||T.n;
+
+// Tuiles 2 par ligne
+const T2=(ic,t,sub,btn,c)=>`<div class="tile${c||""}"><div class="tt">${ic?`<span class="ic">${ic}</span>`:""}<b>${t}</b></div>${sub?`<span class="mute">${sub}</span>`:""}${btn?`<div class="tb">${btn}</div>`:""}</div>`;
+const agoS=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<2?"à l’instant":m<60?`${m} min`:m<1440?`${Math.round(m/60)} h`:`${Math.round(m/1440)} j`};
+
+// Emploi du temps : grille au doigt
+let schDay=(new Date().getDay()+6)%7,schTap=null,sg=null;
+const SCH_WHAT=["🏫 École","💼 Travail","⚽ Sport","💃 Danse","🚗 Trajet","🍽️ Repas","🎮 Loisirs","🏠 Maison"];
+const G0=6*60,G1=23*60,STEP=30,ROWS=(G1-G0)/STEP;
+const tmin=n=>`${pad2(Math.floor(n/60))}:${pad2(n%60)}`;
+const schSlots=(n,d)=>{const r=D.sched.find(s=>s.member===n&&+s.day===d);return(r&&Array.isArray(r.slots))?r.slots:[]};
+function schGrid(m){
+  const S=schSlots(m,schDay),old=(D.sched.find(s=>s.member===m&&+s.day===schDay)||{}).entry||"";
+  let v=`<div class="chips wrap">${DAYS.map((d,i)=>`<button data-schd="${i}" aria-pressed="${schDay===i}">${d.slice(0,3)}${schSlots(m,i).length?" •":""}</button>`).join("")}</div>`;
+  if(!S.length&&old)v+=`<p class="mute">Ancien texte : ${esc(old)}</p>`;
+  v+=`<p class="mute" style="margin:4px 0 6px">👆 Glisse le doigt sur les heures (ou touche le début, puis la fin). Pour faire défiler, glisse sur la colonne des heures.</p>`;
+  v+=`<div class="sgrid" id="sgrid" style="--rows:${ROWS}">`+[...Array(ROWS).keys()].map(i=>{const t=G0+i*STEP;return`<div class="shh" style="grid-row:${i+1}">${t%60?"":(t/60)+"h"}</div><div class="sc" data-c="${i}" style="grid-row:${i+1}"></div>`}).join("")
+    +S.map((s,k)=>{const a=Math.max(0,(atMin(s.s)-G0)/STEP),b=Math.min(ROWS,(atMin(s.e)-G0)/STEP);return`<button type="button" class="sblk c${k%6}" data-sblk="${k}" style="grid-row:${Math.floor(a)+1} / ${Math.max(Math.floor(a)+2,Math.ceil(b)+1)}">${esc(s.w)}<small>${hm(s.s)}–${hm(s.e)}</small></button>`}).join("")+`</div>`;
+  v+=`<div class="line" style="margin-top:8px"><button class="btn ghost sm" data-schcopy="1"${S.length?"":" disabled"}>📋 Copier ce jour sur…</button>${S.length?`<button class="btn ghost sm" data-schclear="1">🗑️ Vider ce jour</button>`:""}</div>`;
+  return v;
+}
+function schMark(a,b){document.querySelectorAll("#sgrid .sc").forEach(c=>{const i=+c.dataset.c;c.classList.toggle("sel",a!=null&&i>=Math.min(a,b)&&i<=Math.max(a,b))})}
+async function schSave(day,S){
+  const entry=S.map(x=>`${x.w} ${hm(x.s)}–${hm(x.e)}`).join(" · ");
+  await db(sb.from("schedule").upsert({member:me.member,day,entry,slots:S},{onConflict:"member,day"}));toast("Enregistré ✓");load();
+}
+function schSheet(s,k){
+  const opts=v=>{let o="";for(let t=G0;t<=G1;t+=15)o+=`<option value="${tmin(t)}"${tmin(t)===v?" selected":""}>${hm(tmin(t))}</option>`;return o};
+  const custom=[...new Set(D.sched.flatMap(r=>Array.isArray(r.slots)?r.slots.map(x=>x.w):[]))].filter(w=>!SCH_WHAT.includes(w));
+  let w=s.w;
+  return openSheet(`<b>${DAYS[schDay]} · ${k<0?"nouvelle plage":"modifier la plage"}</b>
+    <div class="line tl" style="margin-top:8px"><span class="mute">De</span><select class="inp" id="shs">${opts(s.s)}</select><span class="mute">à</span><select class="inp" id="she">${opts(s.e)}</select></div>
+    <div class="mute">Quoi ?</div><div class="chips wrap">${[...SCH_WHAT,...custom].map(x=>`<button type="button" data-w="${esc(x)}" aria-pressed="${x===s.w}">${esc(x)}</button>`).join("")}</div>
+    <input class="inp" id="shw" placeholder="Autre (ex. : 🎹 Piano)" autocomplete="off">
+    <div class="line">${k>=0?`<button type="button" class="btn ghost" data-del="1" aria-label="Supprimer la plage">🗑️</button>`:""}<button type="button" class="btn ghost" data-x="1">Annuler</button><button type="button" class="btn" data-ok="1" style="flex:1">Enregistrer</button></div>`,
+  async(b,fin,el)=>{const d=b.dataset;
+    if(d.w!==undefined){w=d.w;el.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));el.querySelector("#shw").value="";return}
+    const S=schSlots(me.member,schDay).slice();
+    if(d.del){S.splice(k,1);fin(true);await schSave(schDay,S);return}
+    if(!d.ok)return;
+    const st=el.querySelector("#shs").value,en=el.querySelector("#she").value,ww=el.querySelector("#shw").value.trim()||w;
+    if(atMin(en)<=atMin(st)){toast("L’heure de fin doit être après le début");return}
+    if(!ww){toast("Choisis quoi (École, Travail…)");return}
+    const n={s:st,e:en,w:ww};if(k>=0)S[k]=n;else S.push(n);S.sort((x,y)=>atMin(x.s)-atMin(y.s));fin(true);await schSave(schDay,S)});
+}
+function schCopy(){
+  const S=schSlots(me.member,schDay);
+  return openSheet(`<b>Copier ${DAYS[schDay].toLowerCase()} sur…</b><div class="chips wrap" style="margin-top:8px">${DAYS.map((d,i)=>i===schDay?"":`<button type="button" data-tog="1" data-cd="${i}" aria-pressed="false">${d}</button>`).join("")}</div>
+    <div class="chips wrap"><button type="button" data-sem="1">Lun → Ven</button></div><p class="mute">Remplace ce qui est déjà noté ces jours-là.</p>
+    <div class="line"><button type="button" class="btn ghost" data-x="1">Annuler</button><button type="button" class="btn" data-ok="1" style="flex:1">Copier</button></div>`,
+  async(b,fin,el)=>{const d=b.dataset;
+    if(d.tog){b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));return}
+    if(d.sem){el.querySelectorAll("[data-cd]").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.cd<5)));return}
+    if(!d.ok)return;const days=[...el.querySelectorAll('[data-cd][aria-pressed="true"]')].map(x=>+x.dataset.cd);if(!days.length){toast("Choisis au moins un jour");return}
+    fin(true);const entry=S.map(x=>`${x.w} ${hm(x.s)}–${hm(x.e)}`).join(" · ");
+    await db(sb.from("schedule").upsert(days.map(day=>({member:me.member,day,entry,slots:S})),{onConflict:"member,day"}));toast(`Copié sur ${days.length} jour${days.length>1?"s":""} ✓`);load()});
+}
+function schFamily(){
+  const d=schDay,pc=t=>(Math.min(G1,Math.max(G0,t))-G0)/(G1-G0)*100;
+  return`<h2>👨‍👩‍👧 Qui fait quoi · ${DAYS[d]}</h2><div class="frise-h">${[6,9,12,15,18,21].map(h=>`<i style="left:${pc(h*60)}%">${h}h</i>`).join("")}</div>`+MEMBERS.map(n=>{const S=schSlots(n,d),old=(D.sched.find(s=>s.member===n&&+s.day===d)||{}).entry;
+    return`<div class="frise"><b>${nm(n)}</b><div class="fbar">${S.map((s,k)=>`<span class="c${k%6}" style="left:${pc(atMin(s.s))}%;width:${pc(atMin(s.e))-pc(atMin(s.s))}%">${esc(s.w.replace(/^\P{L}+/u,"").slice(0,10))}</span>`).join("")}</div><div class="mute fdet">${S.length?S.map(s=>`${esc(s.w)} ${hm(s.s)}–${hm(s.e)}`).join(" · "):old?esc(old):"pas rempli"}</div></div>`}).join("");
+}
+document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest("#sgrid .sc");if(!c)return;e.preventDefault();hold(true);sg={a:+c.dataset.c,b:+c.dataset.c,moved:false};schMark(sg.a,sg.b)});
+document.addEventListener("pointermove",e=>{if(!sg)return;const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest("#sgrid .sc");if(c&&+c.dataset.c!==sg.b){sg.b=+c.dataset.c;sg.moved=true;schMark(schTap!=null&&!sg.moved?schTap:sg.a,sg.b)}});
+document.addEventListener("pointercancel",()=>{if(sg){sg=null;schTap=null;schMark(null);hold(false)}});
+document.addEventListener("pointerup",async()=>{if(!sg)return;const g=sg;sg=null;
+  if(!g.moved){if(schTap==null){schTap=g.a;schMark(g.a,g.a);toast("Touche maintenant l’heure de fin");setTimeout(()=>{if(schTap===g.a&&!sg){schTap=null;schMark(null);hold(false)}},20000);return}g.a=schTap}
+  schTap=null;const a=Math.min(g.a,g.b),b=Math.max(g.a,g.b);hold(false);await schSheet({s:tmin(G0+a*STEP),e:tmin(G0+(b+1)*STEP),w:""},-1);schMark(null)});
 // ---------- Installation sur l'écran d'accueil
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;render()});
@@ -874,8 +1041,9 @@ function parentPanel(m){
   let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2>${parentExtras()}${PM()?`<h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>opt(x)).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`:""}`;
   if(D.tasksErr)return v+`<h2>Les tâches</h2><div class="row wait"><div class="t">Pour modifier les tâches, lance d’abord le fichier <b>4_taches.sql</b> dans Supabase (SQL Editor).</div></div><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   [["maison","Tâches de la maison"],["perso","Points perso"]].forEach(([k,l])=>{
-    v+=`<h2>${l}</h2>`+TASKS(k).map(T=>R(esc(T.icon),esc(T.name),T.parent_only?"parents seulement":"",`<div class="acts">${D.lot4Err?"":`<button class="btn sm${T.validate?"":" ghost"}" data-tval="${T.id}" aria-pressed="${!!T.validate}" aria-label="Validation par un parent">📷</button>`}<input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div>`)).join("");
+    v+=`<h2>${l}</h2>`+TASKS(k).map(T=>R(esc(T.icon),esc(T.name),T.parent_only?"parents seulement":"",`<div class="acts">${D.tasks.length?edBtn("tasks",T.id,"name,icon","Renommer "+T.name):""}${D.lot4Err?"":`<button class="btn sm${T.validate?"":" ghost"}" data-tval="${T.id}" aria-pressed="${!!T.validate}" aria-label="Validation par un parent">📷</button>`}<input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div>`)).join("");
   });
+  v+=`<h2>🧺 Noms des machines</h2>`+TWO.map(T=>R(T.ic,esc(mname(T)),"",`<button class="btn ghost sm" data-mren="${T.id}" aria-label="Renommer">✏️</button>`)).join("");
   v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Type"><option value="maison">Tâche de la maison</option><option value="perso">Point perso</option></select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label>${D.lot4Err?"":`<br><label class="mute"><input type="checkbox" id="tval"> 📷 Validation par un parent (photo)</label>`}<button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   return v;
 }
@@ -910,8 +1078,9 @@ function todoCard(t){
   return`<div class="todo u${t.urgency}"><div class="hd"><div class="t"><b>${esc(t.title)}</b><span class="mute">${sub}</span></div><button class="btn sm${n&&pc<100?" ghost":""}" data-tddone="${t.id}">Fini ✓</button></div>
   ${n?`<div class="bar${pc===100?" done":""}"><i style="width:${pc}%"></i></div><div class="mute">${k} / ${n} étapes · ${pc} %</div>`:""}
   <details class="more" data-todo="${t.id}"${openT.has(String(t.id))?" open":""}><summary>${n?"Étapes et options":"Options"}</summary>
-  ${n?`<div class="steps">${t.steps.map((s,i)=>`<label><input type="checkbox" data-step="${t.id}:${i}"${s.d?" checked":""}><span class="${s.d?"ok":""}">${esc(s.t)}</span></label>`).join("")}</div>`:""}
+  ${n?`<div class="steps">${t.steps.map((s,i)=>`<label><input type="checkbox" data-step="${t.id}:${i}"${s.d?" checked":""}><span class="${s.d?"ok":""}" style="flex:1">${esc(s.t)}</span><button type="button" class="x" data-edstep="${t.id}:${i}" aria-label="Modifier l’étape">✏️</button></label>`).join("")}</div>`:""}
   <form class="line" data-addstep="${t.id}" style="margin-top:8px"><input class="inp" placeholder="Ajouter une étape" autocomplete="off" aria-label="Nouvelle étape"><button class="btn ghost sm">＋</button></form>
+  <div class="acts" style="flex-wrap:wrap;margin-bottom:6px">${edBtn("todos",t.id,"title","Modifier le titre")}<button type="button" class="btn ghost sm" data-tddate="${t.id}">📅 ${t.due?fmtD(t.due):"Date"}</button>${t.scope==="famille"?`<select class="inp" data-tdasg="${t.id}" aria-label="Pour qui" style="width:auto;margin:0;padding:4px 6px;font-size:13px"><option value="">👨‍👩‍👧 Tout le monde</option>${MEMBERS.map(x=>opt(x,t.assignee===x)).join("")}</select>`:""}</div>
   <div class="line"><select class="inp" data-turg="${t.id}" aria-label="Urgence">${[1,2,3].map(u=>`<option value="${u}"${t.urgency===u?" selected":""}>${URG[u][0]} ${URG[u][1]}</option>`).join("")}</select><button class="btn ghost sm" data-tddel="${t.id}" aria-label="Supprimer la tâche" style="margin-bottom:8px">🗑️</button></div>
   </details></div>`;
 }
@@ -921,7 +1090,7 @@ function todoTab(m){
   const all=D.todos.filter(t=>t.scope===tdScope),open=all.filter(t=>!t.done&&!t.is_template).sort(sortT),tpl=all.filter(t=>t.is_template).sort((a,b)=>a.title.localeCompare(b.title,"fr"));
   const recent=all.filter(t=>t.done&&!t.is_template&&Date.now()-new Date(t.done_at)<7*864e5).sort((a,b)=>new Date(b.done_at)-new Date(a.done_at));
   if(tdForm)v+=`<form id="ftodo" class="box"><div class="line"><input class="inp" id="tdt" placeholder="Quoi ? (ex. : Ranger le garage)" autocomplete="off" required>${micBtn("tdt")}</div>
-    <div class="line"><select class="inp" id="tdu" aria-label="Urgence"><option value="1">🔴 Urgent</option><option value="2" selected>🟠 Normal</option><option value="3">🟢 Pas pressé</option></select><input class="inp" id="tdd" type="date" aria-label="Pour quand (facultatif)"></div>
+    <div class="line"><select class="inp" id="tdu" aria-label="Urgence"><option value="1">🔴 Urgent</option><option value="2" selected>🟠 Normal</option><option value="3">🟢 Pas pressé</option></select></div>${dpField("tdd","","Pour quand ? (facultatif)")}<div></div>
     ${tdScope==="famille"?`<select class="inp" id="tda" aria-label="Pour qui"><option value="">👨‍👩‍👧 Pour tout le monde</option>${MEMBERS.map(x=>opt(x)).join("")}</select>`:""}
     <textarea class="inp" id="tds" rows="4" placeholder="Étapes à cocher, une par ligne (facultatif)"></textarea>
     <select class="inp" id="tdr" aria-label="Répétition"><option value="">Ne se répète pas</option><option value="day">🔁 Chaque jour</option><option value="week">🔁 Chaque semaine</option><option value="month">🔁 Chaque mois</option></select>
@@ -1009,14 +1178,14 @@ function render(){
   }else if(tab==="taches"){
     v+=ptsBar(m);
     v+=teamBox();
-    if(W.length)v+=sec("wait","À terminer, points à prendre",W.map(w=>{const T=TWO.find(a=>a.id===w.task);if(!T)return"";return R(T.ic,T.n,`lancé par ${nm(w.member)} · ${ago(w.created_at)}`,`<button class="btn sun" data-end="${w.id}">${T.end}${pp(T.e)}</button>`," wait")}).join(""),W.length);
+    if(W.length)v+=sec("wait","À terminer, points à prendre",W.map(w=>{const T=TWO.find(a=>a.id===w.task);if(!T)return"";return R(T.ic,esc(mname(T)),`lancé par ${nm(w.member)} · ${ago(w.created_at)}`,`<button class="btn sun" data-end="${w.id}">${T.end}${pp(T.e)}</button>`," wait")}).join(""),W.length);
     const my=(D.svc.find(s=>s.member===m)||{}).points||0;
     if(PM()){let sv=D.sreq.filter(r=>r.to_member===m).map(r=>R("🤝",`Service demandé par ${nm(r.from_member)}`,`${esc(r.what)} · ${ago(r.created_at)}`,`<button class="btn sun" data-sdone="${r.id}">Rendu</button>`," wait")).join("");
     sv+=my>0?`<div class="row"><span class="ic">🎟️</span><div class="t"><b>${my} point${my>1?"s":""} de service</b><span class="mute">1 point = 1 service à demander à quelqu’un</span></div></div><select class="inp" id="sto">${MEMBERS.filter(x=>x!==m).map(x=>opt(x)).join("")}</select><input class="inp" id="swhat" placeholder="Quel service ? (ex. : ranger ma chambre)"><button class="btn" data-sask="1">Utiliser 1 point</button>`:`<p class="mute">Pas de point de service pour l’instant. Le premier du classement en gagne 1 chaque semaine.</p>`;v+=sec("svc","🤝 Services",sv);}
-    v+=sec("mach","🧺 Machines",TWO.map(T=>{const p=W.some(w=>w.task===T.id);return R(T.ic,T.n,p?"déjà en cours":PM()?`+${T.s} pt au lancement, +${T.e} pour qui range`:"",`<button class="btn" data-start="${T.id}"${p?" disabled":""}>Lancer${pp(T.s)}</button>`)}).join(""));
+    v+=sec("mach","🧺 Machines",`<div class="tgrid">`+TWO.map(T=>{const p=W.some(w=>w.task===T.id);return T2(T.ic,esc(mname(T)),p?"en cours":PM()?`+${T.s} · +${T.e} pour qui range`:"",`<button class="btn" data-start="${T.id}"${p?" disabled":""}>Lancer${pp(T.s)}</button>`)}).join("")+`</div>`);
     const TM=TASKS("maison").filter(T=>!(T.parent_only&&!me.is_parent));
-    v+=sec("taches","🧹 Tâches de la maison",TM.map(T=>taskRow(T,"f")).join("")+`<p class="mute">👉 = demander à quelqu’un de la faire. Les courses se font dans l’onglet « Listes »${PM()?` : +${SHOP_PTS} pour celui qui les fait`:""}.</p>`,D.lot5Err?0:D.assigns.length);
-    v+=sec("perso",PM()?"🙋 Mes points perso":"🙋 Pour moi",(PM()?`<p class="mute" style="margin:-2px 0 8px">Ils comptent aussi pour ton objectif de la semaine.</p>`:"")+TASKS("perso").filter(T=>!(T.parent_only&&!me.is_parent)).map(T=>taskRow(T,"p")).join(""));
+    v+=sec("taches","🧹 Tâches de la maison",`<div class="tgrid">`+TM.map(T=>taskRow(T,"f")).join("")+`</div><p class="mute">👉 = demander à quelqu’un de la faire. Les courses se font dans l’onglet « Listes »${PM()?` : +${SHOP_PTS} pour celui qui les fait`:""}.</p>`,D.lot5Err?0:D.assigns.length);
+    v+=sec("perso",PM()?"🙋 Mes points perso":"🙋 Pour moi",(PM()?`<p class="mute" style="margin:-2px 0 8px">Ils comptent aussi pour ton objectif de la semaine.</p>`:"")+`<div class="tgrid">`+TASKS("perso").filter(T=>!(T.parent_only&&!me.is_parent)).map(T=>taskRow(T,"p")).join("")+`</div>`);
     v+=myActions(m);
     if(me.is_parent)v+=tedit?parentPanel(m):`<button class="btn ghost" data-tedit="1" style="width:100%;margin-top:22px">✏️ Gérer les tâches et donner des points</button>`;
   }else if(tab==="lists"){
@@ -1052,9 +1221,9 @@ function render(){
       return R(pl?"🕒":o.arrived_at?"📍":"🚪",pl?`${nm(o.member)} sort dans ${Math.ceil((new Date(o.leave_at)-nw)/6e4)} min`:o.arrived_at?`${nm(o.member)} est arrivé(e)`:`${nm(o.member)} est sorti(e)`,`${esc(o.what)}${o.back?` · retour vers ${esc(o.back)}`:""} · ${pl?`prévu à ${hhmm(o.leave_at)}`:`parti(e) ${quand(o.leave_at)}`}${pos?`<br>${pos}`:""}`,btn," wait")}).join(""):`<p class="mute">Tout le monde est à la maison.</p>`);
     v+=`<details class="more"><summary>🗺️ Suivre en direct avec Google Maps</summary><ol class="mute"><li>Google Maps → ta photo de profil → <b>Partage de position</b></li><li>Choisir les membres de la famille et la durée</li><li>Leur position s’affiche ensuite sur la carte de Google Maps</li></ol><a class="btn ghost" href="https://www.google.com/maps" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Ouvrir Google Maps</a></details>`;
     v+=`<h2>Je préviens que je sors</h2><button class="btn sun" data-outnow="1" style="width:100%;font-size:17px;padding:12px">🚪 Je sors maintenant · ${hhmm(now())}</button>
-    <details class="more"${openT.has("outd")?" open":""} data-todo="outd"><summary>Ajouter des détails (facultatif)</summary><input class="inp" id="owhat" placeholder="Où tu vas ? (facultatif)"><div class="line"><label class="mute" style="flex:1">Départ <input class="inp" id="oat" type="time" value="${hhmm(now())}"></label><label class="mute" style="flex:1">Retour vers <input class="inp" id="oback" type="time"></label></div><label class="mute" style="display:block;margin-bottom:8px"><input type="checkbox" id="ogps"> 📍 Joindre ma position au départ (effacée après 24 h)</label><button class="btn" data-out="1" style="width:100%">Je sors</button></details>`;
-    v+=`<h2>Mon emploi du temps</h2><p class="mute" style="margin:-4px 0 10px">Écris ce que tu fais chaque jour. Ça s’enregistre tout seul.</p>`+DAYS.map((d,i)=>`<label class="day"><span>${d}</span><input class="inp" data-day="${i}" value="${esc(mine[i]||"")}" placeholder="Ex. : école 8h–16h30"></label>`).join("");
-    v+="<h2>Les emplois du temps de la famille</h2>"+MEMBERS.map(n=>{const sc=sch(n);return`<details class="row" style="display:block"><summary style="cursor:pointer"><b>${nm(n)}</b> <span class="mute">· aujourd’hui : ${esc(sc[td]||"pas rempli")}</span></summary>${DAYS.map((d,i)=>`<div class="mute" style="margin-top:6px"><b>${d}</b> : ${esc(sc[i]||"—")}</div>`).join("")}</details>`}).join("");
+    <details class="more"${openT.has("outd")?" open":""} data-todo="outd"><summary>Ajouter des détails (facultatif)</summary><input class="inp" id="owhat" placeholder="Où tu vas ? (facultatif)"><div class="line"><div style="flex:1"><div class="mute">Départ</div>${tpField("oat","","maintenant",1)}</div><div style="flex:1"><div class="mute">Retour vers</div>${tpField("oback","","facultatif",1)}</div></div><label class="mute" style="display:block;margin-bottom:8px"><input type="checkbox" id="ogps"> 📍 Joindre ma position au départ (effacée après 24 h)</label><button class="btn" data-out="1" style="width:100%">Je sors</button></details>`;
+    v+=`<h2>🗓️ Mon emploi du temps</h2>`+schGrid(m);
+    v+=schFamily();
     }
   }
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
@@ -1090,12 +1259,14 @@ document.addEventListener("click",async e=>{
   if(b.dataset.instno){try{localStorage.setItem("fm_inst",String(Date.now()+7*864e5))}catch(_){}render();return}
   if(!me||(b.closest("form")&&b.type!=="button"))return;const d=b.dataset,m=me.member,val=i=>$(i).value.trim();
   try{
+    if(await fieldClick(b))return;
+    if(d.ed){await editRow(d.ed);return}
     if(d.tog){if(d.radio)b.parentElement.querySelectorAll(`[data-radio="${d.radio}"]`).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",d.radio?"true":String(b.getAttribute("aria-pressed")!=="true"));return}
     if(d.tab){tab=d.tab;edit=false;tedit=false;tdForm=false;asgOpen=null;hEdit=null;budForm=null;render();window.scrollTo(0,0)}
     else if(d.push){await pushClick()}
     else if(d.logout){await sb.auth.signOut();sb.removeAllChannels();me=null;["fm_me","fm_cache","fm_out"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});OUT=[];render()}
-    else if(d.start){const T=TWO.find(a=>a.id===d.start);await db(sb.from("waiting").insert({task:T.id,member:m}));await add(`${T.n} · lancé`,T.s,"f")}
-    else if(d.end){const w=D.waiting.find(x=>x.id==d.end),T=TWO.find(a=>a.id===w.task);await db(sb.from("waiting").delete().eq("id",w.id));await add(`${T.n} · terminé`,T.e,"f")}
+    else if(d.start){const T=TWO.find(a=>a.id===d.start);await db(sb.from("waiting").insert({task:T.id,member:m}));await add(`${mname(T)} · lancé`,T.s,"f")}
+    else if(d.end){const w=D.waiting.find(x=>x.id==d.end),T=TWO.find(a=>a.id===w.task);await db(sb.from("waiting").delete().eq("id",w.id));await add(`${mname(T)} · terminé`,T.e,"f")}
     else if(d.one){const T=findTask(d.one);if(T)await doTask(T,"f")}
     else if(d.perso){const T=findTask(d.perso);if(T)await doTask(T,"p")}
     else if(d.tedit){tedit=!tedit;render()}
@@ -1149,6 +1320,17 @@ document.addEventListener("click",async e=>{
     else if(d.infdel){const i=D.infos.find(x=>String(x.id)===d.infdel);if(i&&confirm(`Supprimer « ${i.label} » ?`)){await db(sb.from("infos").delete().eq("id",i.id));load()}}
     else if(d.loanback){await db(sb.from("loans").update({back_at:now()}).eq("id",d.loanback));toast("Noté comme rendu ✓");load()}
     else if(d.mfill){await menuFill()}
+    // Lot 7
+    else if(d.edstep){const [id,i]=d.edstep.split(":"),t=findTodo(id);if(t){const v=prompt("✏️ Étape",t.steps[+i].t);if(v&&v.trim()){const steps=t.steps.map((s,j)=>j===+i?{...s,t:v.trim()}:s);await db(sb.from("todos").update({steps}).eq("id",t.id));openT.add(String(t.id));load()}}}
+    else if(d.tddate){const t=findTodo(d.tddate);if(t){const v=await pickDate(t.due,{title:"Pour quand ?"});if(v===null)return;await db(sb.from("todos").update({due:v||null}).eq("id",t.id));openT.add(String(t.id));load()}}
+    else if(d.dldate){const x=D.deadlines.find(y=>String(y.id)===d.dldate);if(x){const v=await pickDate(x.due,{title:"Nouvelle date",presets:["w1","m1","m6","y1"],clear:false});if(!v)return;await db(sb.from("deadlines").update({due:v}).eq("id",x.id));load()}}
+    else if(d.bdate){const x=D.birthdays.find(y=>String(y.id)===d.bdate);if(x){const v=prompt("📅 Date d’anniversaire (JJ/MM ou JJ/MM/AAAA)",`${pad2(x.day)}/${pad2(x.month)}${x.year?"/"+x.year:""}`);if(!v)return;const p=v.split(/[\/.\- ]/).map(n=>parseInt(n,10));if(!(p[0]>=1&&p[0]<=31&&p[1]>=1&&p[1]<=12)){toast("Date invalide");return}await db(sb.from("birthdays").update({day:p[0],month:p[1],year:p[2]>1900?p[2]:null}).eq("id",x.id));load()}}
+    else if(d.mren){const T=TWO.find(x=>x.id===d.mren),v=prompt("✏️ Nom de la machine",mname(T));if(v&&v.trim()){await db(sb.from("settings").update({machines:{...(D.set.machines||{}),[T.id]:v.trim()}}).eq("id",1));toast("Modifié ✓");load()}}
+    else if(d.rapedit){rapEdit=rapEdit===d.rapedit?null:d.rapedit;render()}
+    else if(d.schd!==undefined){schDay=+d.schd;schTap=null;render()}
+    else if(d.sblk!==undefined){const S=schSlots(m,schDay),k=+d.sblk;await schSheet(S[k],k)}
+    else if(d.schcopy){await schCopy()}
+    else if(d.schclear){if(confirm(`Vider ${DAYS[schDay].toLowerCase()} ?`))await schSave(schDay,[])}
     // Lot 5
     else if(d.undo){await undo(d.undo)}
     else if(d.cok){const c=D.cancels.find(x=>String(x.id)===d.cok);if(c){await db(sb.from("log").delete().eq("id",c.log_id));await db(sb.from("cancels").update({status:"ok",decided_by:m,decided_at:now()}).eq("id",c.id));toast(`Annulé pour ${dn(c.member)} ✓`);load()}}
@@ -1201,6 +1383,7 @@ document.addEventListener("change",async e=>{const el=e.target;const ds=el.datas
   if(el.id==="pfile"){const f=el.files&&el.files[0];el.value="";try{await sendPending(f||null)}catch(_){}return}
   if(me&&ds.gift){el.blur();try{await db(sb.from("gifts").update({bought:el.checked}).eq("id",ds.gift));load()}catch(_){}return}
   if(me&&el.id==="hper"){hPer=el.value;render();return}
+  if(me&&ds.tdasg){el.blur();try{await db(sb.from("todos").update({assignee:el.value||null}).eq("id",ds.tdasg));load()}catch(_){}return}
   if(me&&(ds.paisle||ds.pplace||ds.pdate||ds.mrec!==undefined||ds.mcook!==undefined)){el.blur();try{
     if(ds.pplace){const p=D.products.find(x=>String(x.id)===ds.pplace);await db(sb.from("products").update({place:el.value,...(el.value==="congelo"&&p&&!p.frozen_at?{frozen_at:today()}:{})}).eq("id",ds.pplace));toast(`Rangé dans : ${PLACES.find(x=>x[0]===el.value)[2]}`);load()}
     else if(ds.paisle){await db(sb.from("products").update({aisle:el.value}).eq("id",ds.paisle));load()}
