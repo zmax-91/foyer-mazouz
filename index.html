@@ -27,10 +27,10 @@ h2{font-size:17px;font-weight:800;margin:18px 0 8px}
 .row .t{flex:1;min-width:0}
 .row .t b{display:block;font-weight:600;overflow-wrap:anywhere}
 .ic{font-size:21px;width:28px;text-align:center;flex:none}
-.btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:12px;padding:8px 12px;background:var(--teal);color:#fff;white-space:nowrap}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:10px;padding:5px 10px;font-size:14px;background:var(--teal);color:#fff;white-space:nowrap;line-height:1.3}
 .btn.sun{background:var(--sun);color:#2A2000}
 .btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
-.btn.sm{padding:5px 9px}
+.btn.sm{padding:3px 8px;font-size:13px}
 .btn:disabled{opacity:.4;cursor:default}
 .btn:focus-visible,.tabs button:focus-visible,.seg button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wait{border:2px solid var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--card))}
@@ -162,6 +162,13 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .wkb{position:relative;height:340px;background:var(--line);border-radius:6px;overflow:hidden}.wkc.today .wkb{outline:2px solid var(--teal)}
 .wkb span{position:absolute;left:1px;right:1px;border-radius:4px;color:#fff;font-size:9.5px;font-weight:700;line-height:1.15;padding:1px 2px;overflow:hidden}.wkb small{display:block;font-weight:400;font-size:9px;opacity:.9}
 .chip.lg{display:inline-flex;align-items:center;gap:4px;background:var(--card)}.chip.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tile .tb .btn{padding:3px 4px!important;font-size:12.5px!important;border-radius:8px}.btn.ghost{border-width:1.5px}
+.seg button{padding:4px 7px;font-size:12px}.chips button{padding:4px 10px;font-size:13px}
+.favbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.fav{border:0;background:var(--card);border-radius:12px;padding:6px 3px;font:inherit;font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;overflow:hidden;min-height:44px}
+.fav span{font-size:18px}.fav.ed{background:none;border:1.5px dashed var(--line);color:var(--mute)}.fav:active{transform:scale(.96)}.favadd{width:100%;margin-top:10px}
+.feedopen{width:100%;text-align:left;color:var(--mute);font-weight:600;background:var(--card);border-color:var(--line)!important;margin-bottom:6px}
+.alert.msg{border-left-color:var(--line)}.btn.undo{margin-left:8px;color:var(--bg)!important;border-color:var(--bg)!important;background:none}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -207,7 +214,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${f} / ${G} pts</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${G-f}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -226,10 +233,10 @@ const opt=(x,sel)=>`<option value="${esc(x)}"${sel?" selected":""}>${nm(x)}</opt
 async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket")])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket"),q("favs")])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket"].forEach((n,i)=>D[n]=r[i].data||[]);D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs"].forEach((n,i)=>D[n]=r[i].data||[]);D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
@@ -433,13 +440,8 @@ function calBox(){ // posé une seule fois, hors de l'écran redessiné : l'agen
     <p class="mute">Agenda vide ou « accès refusé » ? Connecte-toi à ton compte Google dans ce navigateur, ou utilise le bouton.</p>`;
 }
 let calKey=0;
-function agendaView(m){
-  let v=`<h2>📅 Agenda de la famille</h2>`;const id=calId(),top=v;v="";
-  if(id){}
-  else v+=`<div class="row wait"><div class="t">Pas encore d’agenda relié.${me.is_parent?" Colle ci-dessous l’ID de l’agenda Google « Famille Mazouz ».":" Un parent doit le configurer."}</div></div>`;
-  if(me.is_parent)v+=`<details class="more"><summary>${id?"Changer l’agenda relié":"Relier l’agenda Google"}</summary><form id="fcal"><input class="inp" id="calid" value="${esc(id)}" placeholder="ex. : abc123@group.calendar.google.com" autocomplete="off"><button class="btn" style="width:100%">Enregistrer</button></form><p class="mute">Google Agenda sur ordinateur → ⚙️ de l’agenda → « Intégrer l’agenda » → « ID de l’agenda ».</p></details>`;
-  if(me.is_parent&&id&&!D.lot5Err){const S=D.set;v+=`<details class="more"><summary>🔗 Recopier les actions dans l’agenda</summary><div class="chips wrap">${[["agenda_sorties","🚪 Les sorties"],["agenda_rappels","🙋 Les rappels pris en charge"],["agenda_taches","✅ Les tâches faites"]].map(([k,l])=>`<button data-agset="${k}" aria-pressed="${!!S[k]}">${l}</button>`).join("")}</div>
-    <p class="mute">Il faut d’abord relier un « compte robot » Google (une seule fois, gratuit) : demande-moi le guide « agenda robot ». Sans lui, rien n’est recopié.</p></details>`}
+function bdaysView(){
+  let v="";
   const B=D.birthdays.map(b=>({...b,n:nextBday(b)})).sort((a,b)=>a.n.days-b.n.days);
   v+=`<h2>🎂 Anniversaires</h2>`+(B.length?B.map(b=>{
     const G=D.gifts.filter(g=>String(g.birthday_id)===String(b.id));
@@ -450,6 +452,15 @@ function agendaView(m){
     <div class="acts" style="flex-wrap:wrap">${edBtn("birthdays",b.id,"name","Modifier le prénom")}<button type="button" class="btn ghost sm" data-bdate="${b.id}">📅 Date</button><button type="button" class="btn ghost sm" data-bdel="${b.id}">🗑️ Retirer</button></div></details></div>`;
   }).join(""):`<p class="mute">Aucun anniversaire noté.</p>`);
   v+=`<details class="more box" data-todo="addb"${openT.has("addb")?" open":""}><summary>＋ Ajouter un anniversaire</summary><form id="fbday"><input class="inp" id="bname" placeholder="Prénom (ex. : Tante Samia)" autocomplete="off" required><div class="line"><input class="inp" id="bday" type="number" inputmode="numeric" min="1" max="31" placeholder="Jour" required style="max-width:80px"><select class="inp" id="bmonth" aria-label="Mois">${MONTHS.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("")}</select><input class="inp" id="byear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Année" style="max-width:96px" aria-label="Année (facultatif)"></div><button class="btn" style="width:100%">Ajouter</button></form></details>`;
+  return v;
+}
+function agendaView(m){
+  let v=`<h2>📅 Agenda de la famille</h2>`;const id=calId(),top=v;v="";
+  if(id){}
+  else v+=`<div class="row wait"><div class="t">Pas encore d’agenda relié.${me.is_parent?" Colle ci-dessous l’ID de l’agenda Google « Famille Mazouz ».":" Un parent doit le configurer."}</div></div>`;
+  if(me.is_parent)v+=`<details class="more"><summary>${id?"Changer l’agenda relié":"Relier l’agenda Google"}</summary><form id="fcal"><input class="inp" id="calid" value="${esc(id)}" placeholder="ex. : abc123@group.calendar.google.com" autocomplete="off"><button class="btn" style="width:100%">Enregistrer</button></form><p class="mute">Google Agenda sur ordinateur → ⚙️ de l’agenda → « Intégrer l’agenda » → « ID de l’agenda ».</p></details>`;
+  if(me.is_parent&&id&&!D.lot5Err){const S=D.set;v+=`<details class="more"><summary>🔗 Recopier les actions dans l’agenda</summary><div class="chips wrap">${[["agenda_sorties","🚪 Les sorties"],["agenda_rappels","🙋 Les rappels pris en charge"],["agenda_taches","✅ Les tâches faites"]].map(([k,l])=>`<button data-agset="${k}" aria-pressed="${!!S[k]}">${l}</button>`).join("")}</div>
+    <p class="mute">Il faut d’abord relier un « compte robot » Google (une seule fois, gratuit) : demande-moi le guide « agenda robot ». Sans lui, rien n’est recopié.</p></details>`}
   return{top,rest:v};
 }
 function infosView(m){
@@ -582,13 +593,14 @@ const DL_SUG=[["Contrôle technique","voiture",24],["Révision de la voiture","v
 function deadlinesView(){
   if(D.dlErr)return needSql("8_lot4.sql");
   const L=D.deadlines.slice().sort((a,b)=>a.due<b.due?-1:1);
-  let v=rappelsView(me.member)+`<h2>⏰ Échéances</h2><p class="mute" style="margin:-4px 0 10px">Rappel dans « À ne pas oublier » 30 jours avant. 🚫 Jamais de numéro de papiers ici, seulement les dates.</p>`;
+  let v=rappelsView(me.member)+(D.famErr?"":bdaysView())+`<h2>⏰ Échéances</h2><p class="mute" style="margin:-4px 0 10px">Rappel dans « À ne pas oublier » 30 jours avant. 🚫 Jamais de numéro de papiers ici, seulement les dates.</p>`;
   v+=L.length?L.map(d=>{const n=dayDiff(d.due);return R(DLC[d.category][0],esc(d.title),`<span class="${n<0?"late":n<=30?"warn":""}">${n<0?"dépassée depuis le":"le"} ${fmtDate(d.due)}</span>${d.repeat_months?` · 🔁 tous les ${d.repeat_months} mois`:""}${d.note?` · ${esc(d.note)}`:""}`,`<div class="acts">${edBtn("deadlines",d.id,"title,note")}<button class="btn ghost sm" data-dldate="${d.id}" aria-label="Changer la date">📅</button><button class="btn ghost sm" data-dldel="${d.id}" aria-label="Supprimer">🗑️</button><button class="btn sm" data-dldone="${d.id}">Fait</button></div>`)}).join(""):`<p class="mute">Aucune échéance notée.</p>`;
-  v+=`<form id="fdl" class="box"><b>Ajouter une échéance</b><div class="chips" style="margin-top:8px">${DL_SUG.map((x,i)=>`<button type="button" data-dlsug="${i}">${DLC[x[1]][0]} ${esc(x[0])}</button>`).join("")}</div>
+  v+=`<form id="fdl" class="box"><b>Ajouter une échéance</b><div class="chips" style="margin-top:8px">${dlSug().map((x,i)=>`<button type="button" data-dlsug="${i}">${DLC[x[1]][0]} ${esc(x[0])}</button>`).join("")}</div>
   <input class="inp" id="dlt" placeholder="Quoi ? (ex. : Contrôle technique)" autocomplete="off" required>
   <div class="line"><select class="inp" id="dlc" aria-label="Catégorie">${Object.entries(DLC).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join("")}</select></div>${dpField("dld","","Quelle date ?","w1,m1,m6,y1")}
   <div class="line"><select class="inp" id="dlr" aria-label="Répétition"><option value="">Une seule fois</option>${[6,12,24,36,60,120].map(x=>`<option value="${x}">🔁 Tous les ${x>=12&&x%12===0?(x/12)+" an"+(x>12?"s":""):x+" mois"}</option>`).join("")}</select><input class="inp" id="dln" placeholder="Note (facultatif)" autocomplete="off"></div>
   <button class="btn" style="width:100%">Ajouter</button></form>`;
+  v+=dlSugEdit?dlSugManage():`<button class="btn ghost sm" data-dlsedit="1" style="width:100%;margin-top:8px">✏️ Gérer les suggestions</button>`;
   return v;
 }
 // Position
@@ -596,35 +608,47 @@ const mapUrl=(a,b)=>`https://www.google.com/maps/search/?api=1&query=${a},${b}`;
 const getPos=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)}),()=>res(null),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})});
 
 // ---------- Signalements avec photo
-let alForm=false,alTags=new Set(),alText="",alFile=null,alPrev="",alKind="faire";const alSeen=new Set();
+let alForm=false,alTags=new Set(),alText="",alFile=null,alPrev="",alKind="msg";const alSeen=new Set();
 const alAtt=a=>a.targets&&a.targets.length?a.targets:MEMBERS.filter(x=>x!==a.author);
 const alAck=(a,x)=>((a.acks||{})[x])||{};
-const alWait=(a,m)=>forMe(a,m)&&!a.done_at&&!(a.kind==="info"&&alAck(a,m).ok);
+const alWait=(a,m)=>a.kind!=="msg"&&forMe(a,m)&&!a.done_at&&!(a.kind==="info"&&alAck(a,m).ok);
 const alStat=a=>alAtt(a).map(x=>{const k=alAck(a,x);return`<span class="ackst">${k.ok?"👍":k.seen?"👁️":"⏳"} ${nm(x)}${k.ok?` ${hhmm(k.ok)}`:k.seen?` vu ${hhmm(k.seen)}`:""}${k.note?` « ${esc(k.note)} »`:""}</span>`}).join("");
-function alMarkSeen(m){D.alerts.forEach(a=>{if(!a.done_at&&forMe(a,m)&&!alAck(a,m).seen&&!alSeen.has(a.id)){alSeen.add(a.id);try{sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{})}catch(_){}}})}
+function alMarkSeen(m){D.alerts.forEach(a=>{if(a.kind!=="msg"&&!a.done_at&&forMe(a,m)&&!alAck(a,m).seen&&!alSeen.has(a.id)){alSeen.add(a.id);try{sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{})}catch(_){}}})}
 const forMe=(a,m)=>a.author!==m&&(!a.targets||!a.targets.length||a.targets.includes(m));
+function alCard(a,m){
+  if(a.kind==="msg")return`<div class="alert msg">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">💬 ${nm(a.author)}${a.targets&&a.targets.length?` → ${a.targets.map(nm).join(", ")}`:""} · ${quand(a.created_at)}</span>${a.author===m||me.is_parent?`<div class="acts" style="margin-top:4px">${a.author===m&&Date.now()-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le message">🗑️</button></div>`:""}</div></div>`;
+  return`<div class="alert${alWait(a,m)?" me":""}${a.kind==="info"?" info":""}">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo du signalement de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info · ":"🛠️ à faire · "}${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}</span><div class="acklist">${alStat(a)}</div><div class="acts" style="margin-top:6px">${a.author===m?"":a.kind==="info"?(forMe(a,m)&&!alAck(a,m).ok?`<button class="btn sm" data-alok="${a.id}">👍 Bien compris</button>`:forMe(a,m)?`<span class="mute">👍 Tu as compris</span>`:""):`<button class="btn sm" data-aldone="${a.id}">C’est fait ✓</button>`}${a.author===m&&Date.now()-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le signalement">🗑️</button>`:""}</div></div></div>`;
+}
 function alertsBox(m){
   if(D.alertErr)return me.is_parent?needSql("10_signalements.sql"):"";
-  const open=D.alerts.filter(a=>!a.done_at),done=D.alerts.filter(a=>a.done_at&&Date.now()-new Date(a.done_at)<864e5);
-  let v=open.length||done.length||alForm?`<h2>⚠️ Signalements</h2>`:"";
-  v+=open.map(a=>`<div class="alert${alWait(a,m)?" me":""}${a.kind==="info"?" info":""}">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo du signalement de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info · ":"🛠️ à faire · "}${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}</span><div class="acklist">${alStat(a)}</div><div class="acts" style="margin-top:8px">${a.author===m?"":a.kind==="info"?(forMe(a,m)&&!alAck(a,m).ok?`<button class="btn sm" data-alok="${a.id}">👍 Bien compris</button>`:forMe(a,m)?`<span class="mute">👍 Tu as compris</span>`:""):`<button class="btn sm" data-aldone="${a.id}">C’est fait ✓</button>`}${a.author===m&&Date.now()-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le signalement">🗑️</button>`:""}</div></div></div>`).join("");
-  v+=done.map(a=>R("✅",esc(a.body),a.kind==="info"?`${alAtt(a).length>1?"tout le monde a compris":`${nm(alAtt(a)[0])} a compris`} · ${quand(a.done_at)}`:`réglé par ${nm(a.done_by||"?")} · ${quand(a.done_at)}`,"")).join("");
+  const nw=Date.now(),D14=14*864e5,items=[];
+  D.alerts.forEach(a=>{
+    if(a.kind==="msg"){if(nw-new Date(a.created_at)<D14&&(a.author===m||forMe(a,m)||me.is_parent))items.push({k:"a",a,t:a.created_at})}
+    else if(!a.done_at)items.push({k:"a",a,t:a.created_at});
+    else if(nw-new Date(a.done_at)<864e5)items.push({k:"done",a,t:a.done_at});
+  });
+  if(!D.famErr)D.messages.forEach(x=>{if(nw-new Date(x.created_at)<D14)items.push({k:"m",x,t:x.created_at})});
+  const w=it=>it.k==="a"&&alWait(it.a,m)?1:0;
+  items.sort((p,q)=>(w(q)-w(p))||(new Date(q.t)-new Date(p.t)));
+  let v="";
   if(alForm){
     const others=MEMBERS.filter(x=>x!==m);
-    v+=`<div class="box alert-form"><b>📸 Signaler quelque chose</b>
-    <div class="seg2 sm" role="group" aria-label="Type de signalement" style="margin-top:8px">${[["faire","🛠️ À faire"],["info","👀 Pour info"]].map(([k,l])=>`<button type="button" data-alkind="${k}" aria-pressed="${alKind===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:0 0 4px">${alKind==="info"?"La personne répond « 👍 Bien compris ».":"La personne répond « C’est fait ✓ »."}</p>
-    <label class="btn ghost photo-btn">${alPrev?`<img src="${alPrev}" alt="Aperçu de la photo"> Changer la photo`:"📷 Prendre une photo (facultatif)"}<input type="file" id="alfile" accept="image/*" capture="environment" hidden></label>
-    <textarea class="inp" id="altext" rows="3" placeholder="Ex. : Attention, n’oubliez pas de ranger les couverts dans le lave-vaisselle !">${esc(alText)}</textarea>
-    <div class="mute" style="margin-bottom:6px">Pour qui ?</div>
+    v+=`<div class="box alert-form"><div class="seg2 sm" role="group" aria-label="Type" style="margin:0 0 4px">${[["msg","💬 Message"],["faire","🛠️ À faire"],["info","👀 Pour info"]].map(([k,l])=>`<button type="button" data-alkind="${k}" aria-pressed="${alKind===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:0 0 4px">${alKind==="info"?"La personne répond « 👍 Bien compris ».":alKind==="faire"?"La personne répond « C’est fait ✓ ».":"Simple message, pas de réponse attendue."}</p>
+    <textarea class="inp" id="altext" rows="2" placeholder="${alKind==="msg"?"Ex. : je rentre tard ce soir":"Ex. : n’oubliez pas de ranger les couverts !"}">${esc(alText)}</textarea>
+    <label class="btn ghost sm photo-btn">${alPrev?`<img src="${alPrev}" alt="Aperçu de la photo"> Changer la photo`:"📷 Photo (facultatif)"}<input type="file" id="alfile" accept="image/*" capture="environment" hidden></label>
+    <div class="mute" style="margin-bottom:4px">Pour qui ?</div>
     <div class="chips wrap">${[["","👨‍👩‍👧 Tout le monde"],...others.map(x=>[x,"@"+dn(x)])].map(([k,l])=>`<button type="button" data-altag="${esc(k)}" aria-pressed="${k===""?!alTags.size:alTags.has(k)}">${esc(l)}</button>`).join("")}</div>
-    <div class="line" style="margin-top:10px"><button type="button" class="btn ghost" data-alnew="1">Annuler</button><button type="button" class="btn" data-alsend="1" style="flex:1">Envoyer</button></div></div>`;
-  }else v+=`<button class="btn sun" data-alnew="1" style="width:100%;margin-top:${open.length||done.length?"4":"18"}px">📸 Signaler quelque chose</button>`;
+    <div class="line" style="margin-top:8px"><button type="button" class="btn ghost" data-alnew="1">Annuler</button><button type="button" class="btn" data-alsend="1" style="flex:1">Envoyer</button></div></div>`;
+  }else v+=`<button class="btn ghost feedopen" data-alnew="1">✍️ Écrire à la famille…</button>`;
+  const shown=feedAll?items:items.slice(0,6);
+  v+=shown.map(it=>it.k==="a"?alCard(it.a,m):it.k==="done"?R("✅",esc(it.a.body),it.a.kind==="info"?`${alAtt(it.a).length>1?"tout le monde a compris":`${nm(alAtt(it.a)[0])} a compris`} · ${quand(it.a.done_at)}`:`réglé par ${nm(it.a.done_by||"?")} · ${quand(it.a.done_at)}`,""):R("💬",esc(it.x.body),`${nm(it.x.member)} · ${quand(it.x.created_at)}`,it.x.member===m||me.is_parent?`<div class="acts">${it.x.member===m&&Date.now()-new Date(it.x.created_at)<36e5?edBtn("messages",it.x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${it.x.id}" aria-label="Supprimer le message">🗑️</button></div>`:"")).join("");
+  if(items.length>6)v+=`<button class="btn ghost sm" data-feedall="1" style="width:100%">${feedAll?"Voir moins":`Voir tout (${items.length})`}</button>`;
   setTimeout(()=>alMarkSeen(m),300);
-  return v;
+  return sec("feed","💬 Messages et signalements",v,items.filter(it=>w(it)).length);
 }
 function alertsHistory(){
   if(D.alertErr)return"";
-  const L=D.alerts.filter(a=>Date.now()-new Date(a.created_at)<31*864e5);if(!L.length)return"";
+  const L=D.alerts.filter(a=>a.kind!=="msg"&&Date.now()-new Date(a.created_at)<31*864e5);if(!L.length)return"";
   return sec("alh","⚠️ Signalements du mois",L.map(a=>`<div class="alert${a.done_at?"":" me"}${a.kind==="info"?" info":""}"><div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info":"🛠️ à faire"} · ${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}${a.done_at?` · ✅ ${a.kind==="info"?"compris":"réglé"} ${quand(a.done_at)}`:""}</span><div class="acklist">${alStat(a)}</div></div></div>`).join(""),L.filter(a=>!a.done_at).length);
 }
 async function alertSend(){
@@ -632,14 +656,14 @@ async function alertSend(){
   if(!body){toast("Écris un message ou prends une photo");return}
   let photo=null;
   if(alFile){toast("Envoi de la photo…",6000);try{const blob=await shrink(alFile);photo=`alerte-${Date.now()}.jpg`;const up=await sb.storage.from("preuves").upload(photo,blob,{contentType:"image/jpeg"});if(up.error){toast("Photo non envoyée : "+up.error.message);photo=null}}catch(_){photo=null}}
-  await db(sb.from("alerts").insert({author:me.member,targets:[...alTags],body,photo,...(D.alerts.length&&!("kind" in D.alerts[0])?{}:{kind:alKind})}));info(`⚠️ Signalement : ${body.slice(0,60)}`);
+  await db(sb.from("alerts").insert({author:me.member,targets:[...alTags],body,photo,...(D.alerts.length&&!("kind" in D.alerts[0])?{}:{kind:alKind})}));info(`${alKind==="msg"?"💬 Message":"⚠️ Signalement"} : ${body.slice(0,60)}`);
   const who=alTags.size?[...alTags].join(", "):"toute la famille";
   if(alPrev)URL.revokeObjectURL(alPrev);
-  alForm=false;alTags=new Set();alText="";alFile=null;alPrev="";alKind="faire";
-  toast(`Signalement envoyé à ${who} ⚠️`);load();
+  alForm=false;alTags=new Set();alText="";alFile=null;alPrev="";const wasMsg=alKind==="msg";alKind="msg";
+  toast(wasMsg?`Message envoyé à ${who} 💬`:`Signalement envoyé à ${who} ⚠️`);load();
 }
 function alertCleanup(m){ // efface ses propres signalements réglés depuis plus de 3 jours
-  D.alerts.filter(a=>a.author===m&&a.done_at&&Date.now()-new Date(a.done_at)>35*864e5).forEach(async a=>{try{await sb.from("alerts").delete().eq("id",a.id);await rmPhoto(a.photo)}catch(_){}});
+  D.alerts.filter(a=>a.author===m&&((a.done_at&&Date.now()-new Date(a.done_at)>35*864e5)||(a.kind==="msg"&&Date.now()-new Date(a.created_at)>35*864e5))).forEach(async a=>{try{await sb.from("alerts").delete().eq("id",a.id);await rmPhoto(a.photo)}catch(_){}});
 }
 
 // ---------- Lot 5 : sections repliables, horodatage, annulations, tâches assignées, rappels, fiches horaires
@@ -1054,6 +1078,69 @@ document.addEventListener("pointercancel",()=>{if(sg){sg=null;schTap=null;schMar
 document.addEventListener("pointerup",async()=>{if(!sg)return;const g=sg;sg=null;
   if(!g.moved){if(schTap==null){schTap=g.a;schMark(g.a,g.a);toast("Touche maintenant l’heure de fin");setTimeout(()=>{if(schTap===g.a&&!sg){schTap=null;schMark(null);hold(false)}},20000);return}g.a=schTap}
   schTap=null;const a=Math.min(g.a,g.b),b=Math.max(g.a,g.b);hold(false);await schSheet({s:tmin(G0+a*STEP),e:tmin(G0+(b+1)*STEP),w:""},-1);schMark(null)});
+// ---------- Lot 8 : raccourcis, suggestions d'échéances
+let favEdit=false,lastUndo=null,dlSugEdit=false,feedAll=false;
+const myFavs=()=>((D.favs||[]).find(f=>f.member===me.member)||{}).items||[];
+function favCands(){
+  const L=[];
+  if(!D.lot5Err)D.rappels.filter(r=>r.active).forEach(r=>L.push({t:"rap",id:String(r.id),ic:r.icon,l:r.title}));
+  TASKS("maison").filter(T=>!(T.parent_only&&!me.is_parent)).forEach(T=>L.push({t:"task",id:String(T.id),ic:T.icon,l:T.name}));
+  TASKS("perso").filter(T=>!(T.parent_only&&!me.is_parent)).forEach(T=>L.push({t:"perso",id:String(T.id),ic:T.icon,l:T.name}));
+  TWO.forEach(T=>L.push({t:"mach",id:T.id,ic:T.ic,l:mname(T)}));
+  L.push({t:"out",id:"out",ic:"🚪",l:"Je sors"});
+  return L;
+}
+const favKey=f=>f.t+":"+f.id;
+const favFind=k=>favCands().find(c=>favKey(c)===k);
+function favBar(){
+  if(D.favErr)return"";
+  const F=myFavs().map(favFind).filter(Boolean);
+  let v=F.length?`<div class="favbar">${F.map(c=>`<button class="fav" data-fav="${esc(favKey(c))}"><span>${esc(c.ic)}</span>${esc(c.l)}</button>`).join("")}<button class="fav ed" data-favedit="${favEdit?0:1}" aria-label="Modifier mes raccourcis"><span>⭐</span>${favEdit?"Fermer":"Modifier"}</button></div>`
+    :favEdit?"":`<button class="btn ghost sm favadd" data-favedit="1">⭐ Ajouter mes raccourcis</button>`;
+  if(favEdit)v+=favManage();
+  return v;
+}
+function favManage(){
+  const sel=new Set(myFavs()),C=favCands();
+  const groups=[["rap","⏰ Rappels"],["task","🧹 Tâches"],["perso","🙋 Points perso"],["mach","🧺 Machines"],["out","🚪 Sorties"]];
+  return`<div class="box"><b>⭐ Mes raccourcis</b> <span class="mute">(8 maximum, rien que pour toi)</span>${groups.map(([g,l])=>{const L=C.filter(c=>c.t===g);return L.length?`<div class="mute" style="margin-top:8px">${l}</div><div class="chips wrap">${L.map(c=>`<button data-favtog="${esc(favKey(c))}" aria-pressed="${sel.has(favKey(c))}">${esc(c.ic)} ${esc(c.l)}</button>`).join("")}</div>`:""}).join("")}
+  ${sel.size?`<details class="more"><summary>📲 Mettre un raccourci sur l’écran d’accueil</summary>${[...sel].map(favFind).filter(Boolean).map(c=>`<div class="line" style="align-items:center"><span style="flex:1">${esc(c.ic)} ${esc(c.l)}</span><button class="btn ghost sm" data-favlink="${esc(favKey(c))}">🔗 Copier le lien</button></div>`).join("")}<ol class="mute"><li><b>Android</b> : colle le lien dans Chrome → menu ⋮ → <b>Ajouter à l’écran d’accueil</b>.</li><li><b>iPhone</b> : appli <b>Raccourcis</b> → ＋ → <b>Ouvrir les URL</b> → colle le lien → partager → <b>Sur l’écran d’accueil</b>.</li></ol><p class="mute">L’icône ouvre l’appli et demande « Confirmer ? » avant de valider.</p></details>`:""}
+  <button class="btn" data-favedit="0" style="width:100%;margin-top:8px">Terminé</button></div>`;
+}
+async function favSave(items){await db(sb.from("favs").upsert({member:me.member,items},{onConflict:"member"}));load()}
+function undoToast(msg){const e=$("toast");e.innerHTML=`${esc(msg)} <button class="btn sm ghost undo" data-undofav="1">↩️ Annuler</button>`;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>{e.classList.remove("on");lastUndo=null},7000)}
+const firstId=r=>{const d=r&&r.data;return Array.isArray(d)?(d[0]||{}).id:d&&d.id};
+async function favRun(k,ask){
+  const c=favFind(k);if(!c){toast("Raccourci introuvable");return}
+  if(ask&&!confirm(`Confirmer : ${c.ic} ${c.l} ?`))return;
+  const m=me.member;let undo=null,msg="";
+  if(c.t==="task"||c.t==="perso"){const T=findTask(c.id);if(!T)return;const kind=c.t==="task"?"f":"p";
+    if(T.validate&&!me.is_parent&&!D.lot4Err){await doTask(T,kind);return}
+    const id=firstId(await db(sb.from("log").insert({member:m,label:T.name,points:T.points,kind}).select()));await clearAsg(T.id);
+    undo=async()=>{await db(sb.rpc("undo_log",{lid:id}))};msg=`${T.icon} ${T.name} ✓${PM()?` +${T.points}`:""}`}
+  else if(c.t==="rap"){const r=D.rappels.find(x=>String(x.id)===c.id);if(!r)return;
+    if(r.handled_on===today()){toast(`Déjà fait (${r.handled_by===m?"par toi":dn(r.handled_by)})`);return}
+    const ask2=rapState(r)==="ask";await db(sb.from("rappels").update({handled_on:today(),handled_by:m,answered_by:ask2?m:null,handled_at:now()}).eq("id",r.id));
+    if(ask2)sb.from("log").insert({member:m,label:`✅ ${r.title}`,points:0,kind:"i"}).then(()=>{},()=>{});else info(`🙋 ${r.title}`);
+    undo=async()=>{await db(sb.from("rappels").update({handled_on:null,handled_by:null,answered_by:null,handled_at:null}).eq("id",r.id))};msg=`${r.icon} ${ask2?"C’est noté":"Tu t’en occupes"} : ${r.title}`}
+  else if(c.t==="mach"){const T=TWO.find(x=>x.id===c.id);if(D.waiting.some(w=>w.task===T.id)){toast(`${mname(T)} : déjà en cours`);return}
+    const wid=firstId(await db(sb.from("waiting").insert({task:T.id,member:m}).select())),lid=firstId(await db(sb.from("log").insert({member:m,label:`${mname(T)} · lancé`,points:T.s,kind:"f"}).select()));
+    undo=async()=>{await db(sb.from("waiting").delete().eq("id",wid));await db(sb.rpc("undo_log",{lid}))};msg=`${T.ic} ${mname(T)} lancée`}
+  else if(c.t==="out"){const oid=firstId(await db(sb.from("outings").insert({member:m,what:"Sortie",leave_at:now()}).select()));info("🚪 Je sors");
+    undo=async()=>{await db(sb.from("outings").delete().eq("id",oid))};msg=`🚪 Tout le monde est prévenu · ${hhmm(now())}`}
+  lastUndo=undo;undoToast(msg);load();
+}
+// Suggestions d'échéances (modifiables par la famille)
+const dlSug=()=>Array.isArray(D.set.dl_sug)?D.set.dl_sug:DL_SUG;
+const repTxt=x=>x?`🔁 tous les ${x>=12&&x%12===0?(x/12)+" an"+(x>12?"s":""):x+" mois"}`:"une seule fois";
+const repSel=(id,v)=>`<select class="inp" id="${id}" aria-label="Répétition"><option value="">Une seule fois</option>${[6,12,24,36,60,120].map(x=>`<option value="${x}"${+v===x?" selected":""}>${repTxt(x)}</option>`).join("")}</select>`;
+function dlSugManage(){
+  const L=dlSug();
+  return`<div class="box"><b>✏️ Mes suggestions d’échéances</b>${L.map((x,i)=>R(DLC[x[1]]?DLC[x[1]][0]:"📌",esc(x[0]),`${(DLC[x[1]]||DLC.autre)[1]} · ${repTxt(x[2])}`,`<div class="acts"><button class="btn ghost sm" data-dlsren="${i}" aria-label="Modifier">✏️</button><button class="btn ghost sm" data-dlsdel="${i}" aria-label="Supprimer">🗑️</button></div>`)).join("")||`<p class="mute">Aucune suggestion.</p>`}
+  <div class="mute" style="margin-top:8px">Ajouter une suggestion</div><input class="inp" id="dlsn" placeholder="Ex. : Vidange de la voiture" autocomplete="off"><div class="line"><select class="inp" id="dlsc" aria-label="Catégorie">${Object.entries(DLC).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join("")}</select>${repSel("dlsr","")}</div>
+  <div class="line"><button class="btn ghost" data-dlsedit="0">Terminé</button><button class="btn" data-dlsadd="1" style="flex:1">＋ Ajouter</button></div></div>`;
+}
+async function dlSugSave(L){await db(sb.from("settings").update({dl_sug:L}).eq("id",1));load()}
 // ---------- Installation sur l'écran d'accueil
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;render()});
@@ -1071,7 +1158,7 @@ function installBox(){
 }
 // ---------- Panneau des parents : tâches et points
 function parentPanel(m){
-  let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2>${parentExtras()}${PM()?`<h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>opt(x)).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`:""}`;
+  let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2>${parentExtras()}${D.famErr?"":`<h2>📅 Agenda Google</h2>`+agendaView(m).rest}${PM()?`<h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>opt(x)).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`:""}`;
   if(D.tasksErr)return v+`<h2>Les tâches</h2><div class="row wait"><div class="t">Pour modifier les tâches, lance d’abord le fichier <b>4_taches.sql</b> dans Supabase (SQL Editor).</div></div><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   [["maison","Tâches de la maison"],["perso","Points perso"]].forEach(([k,l])=>{
     v+=`<h2>${l}</h2>`+TASKS(k).map(T=>R(esc(T.icon),esc(T.name),T.parent_only?"parents seulement":"",`<div class="acts">${D.tasks.length?edBtn("tasks",T.id,"name,icon","Renommer "+T.name):""}${D.lot4Err?"":`<button class="btn sm${T.validate?"":" ghost"}" data-tval="${T.id}" aria-pressed="${!!T.validate}" aria-label="Validation par un parent">📷</button>`}<input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div>`)).join("");
@@ -1204,10 +1291,10 @@ function render(){
   if(tab==="do"){
     v+=installBox();
     v+=approvals(m);
+    v+=favBar();
     v+=alertsBox(m);
     v+=rappelsToday(m);
     if(!D.famErr)v+=reminders(m);
-    if(!D.famErr)v+=wall(m);
   }else if(tab==="taches"){
     v+=ptsBar(m);
     v+=teamBox();
@@ -1243,7 +1330,7 @@ function render(){
     v+=historyView();
     if(me.is_parent)v+=`<button class="btn ghost" data-backup="1" style="width:100%;margin-top:16px">💾 Télécharger une sauvegarde de tout</button><p class="mute">Une copie est aussi faite automatiquement chaque dimanche dans Supabase.</p>`;
   }else if(tab==="plan"){
-    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["pl","🗓️ Planning"],["cal","📅 Agenda"],["inf","📇 Infos"],["dl","⏰ Dates"]].map(([k,l])=>`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
+    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["pl","🗓️ Planning"],["cal","📅 Agenda"],["inf","📇 Infos"],["dl","⏰ Dates"]].map(([k,l])=>k==="cal"?`<button data-gcal="1">${l} ↗</button>`:`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
     if(famView==="cal"&&!D.famErr){const a=agendaView(m);v+=a.top;app2=a.rest}
     else if(famView==="pl")v+=planView(m);
     else if(famView!=="out")v+=D.famErr?needSql("7_lot3.sql"):famView==="dl"?deadlinesView():infosView(m);
@@ -1344,7 +1431,7 @@ document.addEventListener("click",async e=>{
     else if(d.rok){await db(sb.from("redemptions").update({status:"ok",decided_by:m}).eq("id",d.rok));toast("Récompense accordée 🎁");load()}
     else if(d.rno){if(confirm("Refuser cette demande ? Les points sont rendus.")){await db(sb.from("redemptions").delete().eq("id",d.rno));load()}}
     else if(d.rwdel){const r=D.rewards.find(x=>String(x.id)===d.rwdel);if(r&&confirm(`Supprimer « ${r.name} » ?`)){await db(sb.from("rewards").delete().eq("id",r.id));load()}}
-    else if(d.dlsug!==undefined){const x=DL_SUG[+d.dlsug];$("dlt").value=x[0];$("dlc").value=x[1];$("dlr").value=x[2]?String(x[2]):"";$("dld").focus()}
+    else if(d.dlsug!==undefined){const x=dlSug()[+d.dlsug];$("dlt").value=x[0];$("dlc").value=x[1];$("dlr").value=x[2]?String(x[2]):"";$("dld").focus()}
     else if(d.dldone){const x=D.deadlines.find(y=>String(y.id)===d.dldone);if(x){if(x.repeat_months){const nd=new Date((dayDiff(x.due)<0?today():x.due)+"T12:00");nd.setMonth(nd.getMonth()+x.repeat_months);const s2=nd.toISOString().slice(0,10);await db(sb.from("deadlines").update({due:s2}).eq("id",x.id));toast(`Prochaine fois : ${fmtDate(s2)}`)}else if(confirm(`« ${x.title} » est fait : on le retire ?`)){await db(sb.from("deadlines").delete().eq("id",x.id));toast("Retiré ✓")}load()}}
     else if(d.dldel){const x=D.deadlines.find(y=>String(y.id)===d.dldel);if(x&&confirm(`Supprimer « ${x.title} » ?`)){await db(sb.from("deadlines").delete().eq("id",x.id));load()}}
     else if(d.msgdel){await db(sb.from("messages").delete().eq("id",d.msgdel));load()}
@@ -1353,6 +1440,18 @@ document.addEventListener("click",async e=>{
     else if(d.infdel){const i=D.infos.find(x=>String(x.id)===d.infdel);if(i&&confirm(`Supprimer « ${i.label} » ?`)){await db(sb.from("infos").delete().eq("id",i.id));load()}}
     else if(d.loanback){await db(sb.from("loans").update({back_at:now()}).eq("id",d.loanback));toast("Noté comme rendu ✓");load()}
     else if(d.mfill){await menuFill()}
+    // Lot 8
+    else if(d.gcal){window.open("https://calendar.google.com/calendar/r","_blank","noopener")}
+    else if(d.feedall){feedAll=!feedAll;render()}
+    else if(d.favedit!==undefined){favEdit=d.favedit==="1";render()}
+    else if(d.favtog){const S=myFavs().slice(),i=S.indexOf(d.favtog);if(i>=0)S.splice(i,1);else{if(S.length>=8){toast("8 raccourcis maximum");return}S.push(d.favtog)}await favSave(S)}
+    else if(d.fav){b.disabled=true;try{await favRun(d.fav,false)}finally{b.disabled=false}}
+    else if(d.undofav){if(lastUndo){const u=lastUndo;lastUndo=null;$("toast").classList.remove("on");await u();toast("Annulé ↩️");load()}}
+    else if(d.favlink){const u=location.origin+location.pathname+"?fav="+encodeURIComponent(d.favlink);try{await navigator.clipboard.writeText(u);toast("Lien copié 🔗")}catch(_){prompt("Copie ce lien :",u)}}
+    else if(d.dlsedit!==undefined){dlSugEdit=d.dlsedit==="1";render()}
+    else if(d.dlsdel!==undefined){const L=dlSug().slice(),x=L[+d.dlsdel];if(x&&confirm(`Supprimer la suggestion « ${x[0]} » ?`)){L.splice(+d.dlsdel,1);await dlSugSave(L)}}
+    else if(d.dlsren!==undefined){const L=dlSug().map(x=>x.slice()),x=L[+d.dlsren];const v=prompt("✏️ Nom de la suggestion",x[0]);if(v&&v.trim()){x[0]=v.trim();const rr=prompt("🔁 Répéter tous les combien de mois ? (0 = une seule fois)",String(x[2]||0));if(rr!==null)x[2]=Math.max(0,parseInt(rr,10)||0);await dlSugSave(L)}}
+    else if(d.dlsadd){const n=$("dlsn").value.trim();if(!n){toast("Écris le nom de la suggestion");return}const L=dlSug().map(x=>x.slice());L.push([n,$("dlsc").value,+$("dlsr").value||0]);await dlSugSave(L);toast("Suggestion ajoutée ✓")}
     // Lot 7
     else if(d.edstep){const [id,i]=d.edstep.split(":"),t=findTodo(id);if(t){const v=prompt("✏️ Étape",t.steps[+i].t);if(v&&v.trim()){const steps=t.steps.map((s,j)=>j===+i?{...s,t:v.trim()}:s);await db(sb.from("todos").update({steps}).eq("id",t.id));openT.add(String(t.id));load()}}}
     else if(d.tddate){const t=findTodo(d.tddate);if(t){const v=await pickDate(t.due,{title:"Pour quand ?"});if(v===null)return;await db(sb.from("todos").update({due:v||null}).eq("id",t.id));openT.add(String(t.id));load()}}
@@ -1479,6 +1578,10 @@ async function start(){
   sb.removeAllChannels();
   sb.channel("foyer").on("postgres_changes",{event:"*",schema:"public"},()=>load()).subscribe();
   await load();
+  try{const q=new URLSearchParams(location.search),t=q.get("tab"),lv=q.get("lv"),f=q.get("fav");
+    if(t&&["do","taches","lists","plan","bud","rank"].includes(t))tab=t;if(lv){listView=lv}
+    if(q.toString())history.replaceState(null,"",location.pathname);
+    render();if(f)setTimeout(()=>favRun(f,true),400)}catch(e){console.warn("lien",e);render()}
   await pushCheck();render();
 }
 setInterval(()=>{if(!me)return;D.outs.forEach(o=>{if(!seen.has(o.id)&&new Date(o.leave_at)<=Date.now()){seen.add(o.id);toast(`${dn(o.member)} sort maintenant : ${o.what}`)}});if((tab==="plan"||tab==="lists"||tab==="do")&&!busy())render()},20000);
