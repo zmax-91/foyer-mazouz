@@ -210,6 +210,22 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .msgcnt{background:rgba(255,255,255,.25);border-radius:999px;padding:1px 9px;font-size:13px}.msgbox:not([open]){margin-bottom:10px}
 .bub.nu .bx{font-weight:800;color:var(--ink)}.bub.nu .bn b{font-weight:900}.bub.lu{background:color-mix(in srgb,var(--line) 35%,var(--card))}.bub.lu .bx{font-weight:400;color:var(--mute)}.bub.lu .bn b{font-weight:600;color:var(--mute)}.bub.lu .av{filter:grayscale(.7);opacity:.7}
 .sigsec .sec>summary h2{color:#d32f2f}.sigsec .alert{border-left:8px solid #e5484d;background:#fdecec}.sigsec .alert.me{background:#fbd5d5}.sigsec .alert b{font-size:18px;color:#b71c1c}.sigsec .alert .mute{font-size:14px}.sigsec .feedopen{border-color:#e5484d!important;color:#c62828}
+.whobox{background:var(--card);border-radius:16px;padding:10px 12px;margin:8px 0 12px}.whol{margin-bottom:6px}.whol>b{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+.who{display:inline-flex;align-items:center;gap:3px;background:color-mix(in srgb,var(--teal) 12%,var(--card));border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;font-weight:700;font-size:14px}
+.who.out{background:#fff3e0;flex-wrap:wrap}.who small{font-weight:500;color:var(--mute);font-size:12px;margin-left:4px}.wholbtn{align-items:center;margin-top:4px}.wholbtn .big{flex:1;font-size:17px;padding:10px}
+.todokid h2,.donebox h2{margin:6px 0}.row.kt{align-items:center}.row.kt .t{flex:1;min-width:0}.row.kt>.btn{flex:none;white-space:nowrap}.row.kt.late{border-left:6px solid #e5484d;background:#fdecec}.row.kt.sig{border-left:6px solid #e5484d}.row.kt.val{background:#fff3c4}
+.donebox{margin-bottom:10px}.sigsec.empty{margin:4px 0 8px}
+.sm-tile.valid,.sm-tile.off{opacity:.45;filter:grayscale(.8);cursor:default;animation:none;box-shadow:none}.sm-tile.ask{width:100%;min-height:130px;border-color:#7c5cff;background:#efe9ff;position:relative;margin-bottom:14px}
+.sm-who{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 14px}.sm-who span{display:flex;flex-direction:column;align-items:center;background:var(--card);border-radius:18px;padding:6px 12px;font-weight:800;font-size:17px;min-width:84px}.sm-who i{font-style:normal;font-size:36px}.sm-who small{font-size:13px;color:#2e7d32}.sm-who span.out{opacity:.6}.sm-who span.out small{color:#c62828}
+.sm-card small{font-size:14px}
+.obtns{display:flex;gap:8px;margin-top:10px}.obtns .btn{flex:1;padding:8px 6px;font-size:14px}.more label:has(input[type=checkbox]){display:flex;gap:8px;align-items:flex-start}
+.bfedit label{display:block;margin-top:6px}.bfedit .inp{margin-top:2px}.bfehead{display:flex;gap:8px;align-items:baseline;margin:12px 0 4px}.bfeline{gap:4px}.bfeline .inp{padding:6px 8px;font-size:14px}
+.bfdelbtn{display:block;margin:16px auto 0;color:#c62828;border-color:#e5a3a3!important}.bfl{margin-top:4px;padding:1px 8px;font-size:12.5px}.bflines{margin:-4px 0 10px 46px;background:var(--card);border-radius:0 0 12px 12px;border-left:3px solid var(--teal);padding:6px 12px}.bflines div{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:2px 0}
+.whocost div{display:flex;justify-content:space-between;padding:2px 0}
+.dropcat{background:color-mix(in srgb,var(--line) 30%,transparent);border-radius:14px;padding:6px;margin-bottom:10px;border:2px dashed transparent}.dropcat.dover{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.dch{font-weight:800;padding:2px 6px 6px}.drow{align-items:center;gap:6px}.drag{font-size:22px;color:var(--mute);padding:6px 4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.drow .t{flex:1;min-width:0}.catsel{margin:4px 0 0;padding:3px 6px;font-size:12.5px;max-width:200px}.dsrc{opacity:.35}.dbefore{box-shadow:0 -3px 0 var(--teal)}.dempty{text-align:center;margin:6px}
+.dghost{position:fixed;z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:rotate(1deg)}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -256,7 +272,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${fs(f)} / ${fp(G)}</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${fs(G-f)}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[]};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -275,15 +291,15 @@ const opt=(x,sel)=>`<option value="${esc(x)}"${sel?" selected":""}>${nm(x)}</opt
 async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket"),q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10))])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket"),q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),q("bud_trash")])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac"].forEach((n,i)=>D[n]=r[i].data||[]);D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash"].forEach((n,i)=>D[n]=r[i].data||[]);D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
   D.todos.forEach(t=>{if(!Array.isArray(t.steps))t.steps=[]});
-  D.set=D.set[0]||{};
+  D.set=D.set[0]||{};syncMachines();
   MEMBERS=D.profiles.filter(p=>p.mode!=="simple").map(p=>p.member);
   if(me){const p=D.profiles.find(x=>x.member===me.member);if(p&&(p.mode||null)!==(me.mode||null)){me.mode=p.mode||null;try{localStorage.setItem("fm_me",JSON.stringify(me))}catch(_){}}}
   if(first){D.outs.forEach(o=>{if(new Date(o.leave_at)<=Date.now())seen.add(o.id)});first=false}
@@ -668,8 +684,9 @@ function alertsBox(m){
   const nw=Date.now(),D14=14*864e5,items=[];
   D.alerts.forEach(a=>{
     if(isMsg(a))return;
+    if(!me.is_parent&&a.author!==m&&forMe(a,m))return;
     if(!a.done_at)items.push({k:"a",a,t:a.created_at});
-    else if(nw-new Date(a.done_at)<864e5)items.push({k:"done",a,t:a.done_at});
+
   });
   const w=it=>it.k==="a"&&alWait(it.a,m)?1:0;
   items.sort((p,q)=>(w(q)-w(p))||(new Date(q.t)-new Date(p.t)));
@@ -680,6 +697,7 @@ function alertsBox(m){
   v+=shown.map(it=>it.k==="a"?alCard(it.a,m):it.k==="done"?R("✅",esc(it.a.body),it.a.kind==="info"?`${alAtt(it.a).length>1?"tout le monde a compris":`${nm(alAtt(it.a)[0])} a compris`} · ${quand(it.a.done_at)}`:`réglé par ${nm(it.a.done_by||"?")} · ${quand(it.a.done_at)}`,""):R("💬",esc(it.x.body),`${nm(it.x.member)} · ${quand(it.x.created_at)}`,it.x.member===m||me.is_parent?`<div class="acts">${it.x.member===m&&Date.now()-new Date(it.x.created_at)<36e5?edBtn("messages",it.x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${it.x.id}" aria-label="Supprimer le message">🗑️</button></div>`:"")).join("");
   if(items.length>6)v+=`<button class="btn ghost sm" data-feedall="1" style="width:100%">${feedAll?"Voir moins":`Voir tout (${items.length})`}</button>`;
   setTimeout(()=>alMarkSeen(m),300);
+  if(!items.length&&!alForm)return`<div class="sigsec empty"><button class="btn ghost sm feedopen" data-msgnew="faire">🛠️ Signaler quelque chose…</button></div>`;
   return`<div class="sigsec">${sec("feed","🛠️ Signalements",v,items.filter(it=>w(it)).length)}</div>`;
 }
 function alertsHistory(){
@@ -751,7 +769,7 @@ function taskRow(T,kind){
   const sub=[T.validate?"📷 à valider par un parent":"",tags].filter(Boolean).join(" ");
   const btn=`<div class="acts">${kind==="f"&&!D.lot5Err?`<button class="btn ghost sm" data-asg="${T.id}" aria-label="Assigner ${esc(T.name)} à quelqu’un" aria-expanded="${asgOpen===String(T.id)}">👉</button>`:""}<button class="btn${kind==="p"?" ghost":""}" data-${kind==="f"?"one":"perso"}="${T.id}">${kind==="f"?`Fait${PM()?` +${fs(T.points)}`:" ✓"}`:PM()?`+${fs(T.points)}`:"✓"}</button></div>`;
   let v=T2(esc(T.icon),esc(T.name),sub,btn,mine?" wait":"");
-  if(asgOpen===String(T.id))v+=`<div class="box asgbox"><b>👉 Qui doit faire « ${esc(T.name)} » ?</b><div class="mute" style="margin-top:6px">Pour quand ? (facultatif)</div>${dpField("asgdue","","Pas de date","today,tomorrow,we",1)}<div class="chips wrap" style="margin-top:6px">${MEMBERS.map(x=>`<button type="button" data-asgto="${esc(x)}" data-tid="${T.id}">${x===me.member?"Moi":nm(x)}</button>`).join("")}</div></div>`;
+  if(asgOpen===String(T.id))v+=`<div class="box asgbox"><b>👉 Qui doit faire « ${esc(T.name)} » ?</b><div class="mute" style="margin-top:6px">Pour quand ? (facultatif)</div>${dpField("asgdue","","Pas de date","today,tomorrow,we",1)}<div class="chips wrap" style="margin-top:6px">${ALLM().map(x=>`<button type="button" data-asgto="${esc(x)}" data-tid="${T.id}">${x===me.member?"Moi":nm(x)}</button>`).join("")}</div></div>`;
   return v;
 }
 const fmtShort=s=>{const n=dayDiff(s);return n===0?"aujourd’hui":n===1?"demain":new Date(s+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})};
@@ -883,14 +901,14 @@ const capOf=(o,c)=>D.bud_caps.find(x=>x.owner===o&&x.category===c);
 const catSel=(id,rev,val)=>`<select class="inp" id="${id}" aria-label="Catégorie">${(rev?RCATS:CATS).map(([k,i,l])=>`<option value="${k}"${val===k?" selected":""}>${i} ${l}</option>`).join("")}</select>`;
 function budgetTab(m){
   if(D.budErr)return needSql("11_lot5.sql");
-  budYm=budYm||ymNow();const P=PARENTS(),ed=me.is_parent,o=budWho;
-  let v=`<div class="seg2" role="group" aria-label="Quel budget">${[["commun","👨‍👩‍👧 Commun"],...P.map(p=>[p,"👤 "+dn(p)]),["poche","🐷 Poche"]].map(([k,l])=>`<button data-bwho="${esc(k)}" aria-pressed="${o===k}">${esc(l)}</button>`).join("")}</div>`;
+  budYm=budYm||ymNow();const P=PARENTS(),ed=me.is_parent;if(BFOYER()&&budWho!=="poche")budWho="commun";const o=budWho;
+  let v=`<div class="seg2" role="group" aria-label="Quel budget">${(BFOYER()?[["commun","🏠 Foyer"],["poche","🐷 Poche"]]:[["commun","👨‍👩‍👧 Commun"],...P.map(p=>[p,"👤 "+dn(p)]),["poche","🐷 Poche"]]).map(([k,l])=>`<button data-bwho="${esc(k)}" aria-pressed="${o===k}">${esc(l)}</button>`).join("")}</div>`;
   if(o==="poche")return v+pocketView(m);
   const S=budMonth(o,budYm),pv=ymAdd(budYm,-1),SP=budMonth(o,pv),cur=budYm===ymNow();
   v+=`<div class="mnav"><button class="btn ghost sm" data-ym="-1" aria-label="Mois précédent">◀</button><b class="cap">${ymTxt(budYm)}</b><button class="btn ghost sm" data-ym="1" aria-label="Mois suivant">▶</button></div>`;
   const evo=SP.dep>0?Math.round((S.dep-SP.dep)/SP.dep*100):null;
   v+=`<div class="box bsum"><div><span class="mute">Revenus</span><b>${eur(S.rev)}</b></div><div><span class="mute">Charges fixes</span><b>${eur(S.ch)}</b></div><div><span class="mute">Dépenses</span><b>${eur(S.dep)}</b></div><div><span class="mute">${o==="commun"?"Solde du mois":"Reste à vivre"}</span><b class="${S.rest<0?"late":"okc"}">${eur(S.rest)}</b></div></div>`;
-  if(o==="commun"&&S.rest<0)v+=`<p class="mute" style="margin:4px 2px 0">Solde négatif = ce que les parents versent au pot commun ce mois-ci.</p>`;
+  if(o==="commun"&&S.rest<0&&!BFOYER())v+=`<p class="mute" style="margin:4px 2px 0">Solde négatif = ce que les parents versent au pot commun ce mois-ci.</p>`;
   if(evo!==null)v+=`<p class="mute" style="margin:4px 2px 0">Dépenses : ${evo>0?"+":""}${evo} % par rapport à ${ymTxt(pv).split(" ")[0]}.</p>`;
   // Alertes de plafond
   const al=Object.entries(S.byCat).map(([c,n])=>{const cp=capOf(o,c);return cp&&n>=0.8*cp.amount?`${catOf(c)[1]} ${catOf(c)[2]} : ${eur(n)} sur ${eur(cp.amount)}${n>cp.amount?" · <b>dépassé</b>":""}`:""}).filter(Boolean);
@@ -899,7 +917,7 @@ function budgetTab(m){
   const cats=Object.entries(S.byCat).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cats.map(c=>Math.max(c[1],(capOf(o,c[0])||{}).amount||0)));
   v+=sec("bcat","📊 Où part l’argent",cats.map(([c,n])=>{const cp=capOf(o,c),k=catOf(c);return`<div class="bcat"><span>${k[1]} ${k[2]}</span><div class="bar${cp&&n>cp.amount?" over":""}"><i style="width:${Math.min(100,n/mx*100)}%"></i>${cp?`<s style="left:${Math.min(100,cp.amount/mx*100)}%"></s>`:""}</div><b>${eur(n)}</b></div>`}).join("")||`<p class="mute">Rien ce mois-ci.</p>`);
   // Équilibre Papa / Maman (budget commun)
-  if(o==="commun"&&P.length===2){
+  if(o==="commun"&&P.length===2&&!BFOYER()){
     const by={};P.forEach(p=>by[p]=0);
     S.T.filter(x=>x.kind==="depense"&&x.paid_by in by).forEach(x=>by[x.paid_by]+= +x.amount);
     S.C.filter(x=>x.due).forEach(x=>{const pd=paidOf(x.id,budYm),w=x.paid_by||(pd&&pd.by_member);if(pd&&w in by)by[w]+= +x.amount});
@@ -909,14 +927,15 @@ function budgetTab(m){
   // Charges fixes
   const today_=+today().slice(8);
   v+=sec("bfix","📅 Charges fixes",S.C.sort((x,y)=>(x.day||40)-(y.day||40)).map(x=>{const pd=paidOf(x.id,budYm),late=cur&&x.due&&!pd&&x.day&&x.day<today_;
-    const sub=[x.freq==="an"?`annuel (${MONTHS[(x.month||1)-1]}) · ${eur(x.m)}/mois mis de côté`:x.day?`le ${x.day} du mois`:"",o==="commun"&&x.paid_by?`payé par ${nm(x.paid_by)}`:"",catOf(x.category)[2],late?`<span class="late">pas encore coché</span>`:""].filter(Boolean).join(" · ");
-    const btn=`<div class="acts">${x.due?ed?`<button class="btn sm${pd?"":" ghost"}" data-bpaid="${x.id}">${pd?"✅ Payé":"Payé ?"}</button>`:pd?"✅":"":""}<b>${eur(x.amount)}</b>${ed?edBtn("bud_fixed",x.id,"name,amount")+`<button class="btn ghost sm" data-bfdel="${x.id}" aria-label="Supprimer ${esc(x.name)}">🗑️</button>`:""}</div>`;
-    return R(catOf(x.category)[1],esc(x.name),sub,btn,late?" wait":"")}).join("")||`<p class="mute">Aucune charge fixe.</p>`,S.C.length);
-  v+=sec("brev","💼 Revenus fixes",D.bud_fixed.filter(x=>x.owner===o&&x.kind==="revenu").map(x=>R(catOf(x.category,1)[1],esc(x.name),x.freq==="an"?`annuel (${MONTHS[(x.month||1)-1]})`:x.day?`le ${x.day} du mois`:"",`<div class="acts"><b>${eur(x.amount)}</b>${ed?edBtn("bud_fixed",x.id,"name,amount")+`<button class="btn ghost sm" data-bfdel="${x.id}" aria-label="Supprimer ${esc(x.name)}">🗑️</button>`:""}</div>`)).join("")||`<p class="mute">Aucun revenu noté.</p>`);
+    const sub=[x.freq==="an"?`annuel (${MONTHS[(x.month||1)-1]}) · ${eur(x.m)}/mois mis de côté`:x.day?`le ${x.day} du mois`:"",o==="commun"&&x.paid_by?(BFOYER()?`compte de ${nm(x.paid_by)}`:`payé par ${nm(x.paid_by)}`):"",catOf(x.category)[2],late?`<span class="late">pas encore coché</span>`:""].filter(Boolean).join(" · ");
+    const btn=`<div class="acts">${x.due?ed?`<button class="btn sm${pd?"":" ghost"}" data-bpaid="${x.id}">${pd?"✅ Payé":"Payé ?"}</button>`:pd?"✅":"":""}<b>${eur(x.amount)}</b>${ed?`<button class="btn ghost sm" data-bfedit="${x.id}" aria-label="Modifier ${esc(x.name)}">✏️</button>`:""}</div>`;
+    return R(catOf(x.category)[1],esc(x.name),sub+bfLinesHTML(x),btn,late?" wait":"")+bfLinesList(x)+(String(bfEdit)===String(x.id)?bfEditor(x):"")}).join("")+whoCosts(S.C)||`<p class="mute">Aucune charge fixe.</p>`,S.C.length);
+  v+=sec("brev","💼 Revenus fixes",D.bud_fixed.filter(x=>x.owner===o&&x.kind==="revenu").map(x=>R(catOf(x.category,1)[1],esc(x.name),x.freq==="an"?`annuel (${MONTHS[(x.month||1)-1]})`:x.day?`le ${x.day} du mois`:"",`<div class="acts"><b>${eur(x.amount)}</b>${ed?`<button class="btn ghost sm" data-bfedit="${x.id}" aria-label="Modifier ${esc(x.name)}">✏️</button>`:""}</div>`)+(String(bfEdit)===String(x.id)?bfEditor(x):"")).join("")||`<p class="mute">Aucun revenu noté.</p>`);
   v+=sec("btx","🧾 Dépenses et rentrées du mois",S.T.slice().sort((a,b)=>a.day<b.day?1:-1).map(x=>{const rv=x.kind==="revenu",k=catOf(x.category,rv);return R(k[1],esc(x.label||k[2]),`${fmtDate(String(x.day).slice(0,10))}${x.paid_by?` · ${nm(x.paid_by)}`:""}`,`<div class="acts"><b class="${rv?"okc":""}">${rv?"+":"−"}${eur(x.amount)}</b>${ed?edBtn("bud_tx",x.id,"label,amount")+`<button class="btn ghost sm" data-btdel="${x.id}" aria-label="Supprimer">🗑️</button>`:""}</div>`)}).join("")||`<p class="mute">Rien noté ce mois-ci.</p>`,S.T.length);
   // Objectifs d'épargne
   const G=D.bud_goals.filter(g=>g.owner===o);
   v+=sec("bgoal","🎯 Objectifs d’épargne",G.map(g=>{const pc=Math.min(100,Math.round(+g.saved/ +g.target*100));return`<div class="box"><div class="hd2"><div class="t"><b>${esc(g.name)}</b><span class="mute">${eur(g.saved)} sur ${eur(g.target)}${g.due?` · pour ${fmtDate(g.due)}`:""}</span></div>${ed?`<div class="acts">${edBtn("bud_goals",g.id,"name,target")}<button class="btn ghost sm" data-bgdel="${g.id}" aria-label="Supprimer l’objectif">🗑️</button></div>`:""}</div><div class="bar${pc>=100?" done":""}"><i style="width:${pc}%"></i></div>${ed?`<form class="line" data-bgadd="${g.id}"><input class="inp" type="number" step="0.01" inputmode="decimal" placeholder="Montant mis de côté" aria-label="Montant à ajouter"><button class="btn ghost sm">＋</button></form>`:""}</div>`}).join("")||`<p class="mute">Aucun objectif.</p>`);
+  v+=budTrashBox();
   if(ed){
     v+=`<div class="chips wrap" style="margin-top:14px">${[["tx","＋ Dépense / rentrée"],["fixed","＋ Charge ou revenu fixe"],["goal","＋ Objectif"],["cap","＋ Plafond"]].map(([k,l])=>`<button data-bform="${k}" aria-pressed="${budForm===k}">${l}</button>`).join("")}</div>`;
     const payer=`<select class="inp" id="bpay" aria-label="Payé par">${P.map(p=>opt(p,p===m)).join("")}</select>`;
@@ -925,6 +944,7 @@ function budgetTab(m){
     if(budForm==="goal")v+=`<form id="fbgoal" class="box"><input class="inp" id="bgname" placeholder="Objectif (ex. : Vacances d’été)" autocomplete="off" required><div class="line"><input class="inp" id="bgt" type="number" step="0.01" min="1" inputmode="decimal" placeholder="Montant visé €" required><div style="flex:1">${dpField("bgd","","Pour quand ? (facultatif)","m1,m6,y1")}</div></div><button class="btn" style="width:100%">Ajouter l’objectif</button></form>`;
     if(budForm==="cap")v+=`<form id="fbcap" class="box">${catSel("bccat",0,"courses")}<div class="line"><input class="inp" id="bcamt" type="number" step="1" min="0" inputmode="numeric" placeholder="Plafond par mois € (0 = retirer)" required><button class="btn">Enregistrer</button></div><p class="mute" style="margin:0">Alerte quand 80 % du plafond est atteint.</p></form>`;
     v+=`<button class="btn ghost" data-bexp="1" style="width:100%;margin-top:14px">📄 Exporter le budget (Excel)</button>`;
+    v+=`<details class="more"><summary>⚙️ Organisation du budget</summary><div class="seg2 sm" role="group"><button data-bmode="foyer" aria-pressed="${BFOYER()}">🏠 Un seul budget du foyer</button><button data-bmode="separe" aria-pressed="${!BFOYER()}">👥 Commun + un budget par parent</button></div><p class="mute">Le mode « un seul budget » cache « Qui a payé quoi ».</p></details>`;
   }
   return v;
 }
@@ -1339,8 +1359,15 @@ function simpleView(){
   let v="";
   if(smView==="home"){
     v=`<h1 class="sm-h">Coucou ${esc(m)} 👋</h1><p class="sm-clock">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} · ${hhmm(now())}</p>${vacOf(today())&&vacOf(today()).kind!=="ferie"?`<div class="sm-vac">🏖️ C’est les vacances !</div>`:vacEve()&&new Date().getHours()>=12?`<div class="sm-vac">🏖️ Les vacances commencent ! Pas d’école jusqu’au ${new Date(dPlus(vacEve().end_day,1)+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</div>`:""}`;
+    v+=smWho();
     if(nw.length)v+=`<button class="sm-new" data-smv="inbox"><span>📩</span>${nw.length>1?`${nw.length} nouveaux messages !`:`${esc(dn(nw[0].author))} t’a laissé un message !`}<b>▶️</b></button>`;
-    v+=`<div class="sm-grid">${["lever","retour","coucher"].map(k=>{const [a,b]=rProg(m,k);return`<button class="sm-tile${k===mo?" now":""}${b&&a===b?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${k==="retour"?"École finie":MOM[k][1]}<i>${b?(a===b?"⭐ Tout est fait":`${a} / ${b}`):rList(m,k).length?(k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances !":"😴 Pas aujourd’hui"):""}</i></button>`}).join("")}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
+    const asks=smAsks(m);
+    if(asks.length)v+=`<button class="sm-tile ask" data-smv="asks"><span>📋</span>Papa et Maman m’ont demandé<em class="sm-badge">${asks.length}</em><i>Touche pour voir</i></button>`;
+    v+=`<div class="sm-grid">${["lever","retour","coucher"].map(k=>{const [a,b]=rProg(m,k),val=rValid(m,k),off=!b&&rList(m,k).length,full=b&&a===b;
+      const lab=k==="retour"?"École finie":MOM[k][1];
+      if(val)return`<button class="sm-tile valid" disabled><span>${MOM[k][0]}</span>${lab}<i>✅ Validé par ${esc(dn(val.by_member))}</i></button>`;
+      if(off)return`<button class="sm-tile off" disabled><span>${MOM[k][0]}</span>${lab}<i>${k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances":"😴 Pas aujourd’hui"}</i></button>`;
+      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
   }else if(MOM[smView]){
     const L=rDueL(m,smView),[a,b]=rProg(m,smView);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
@@ -1348,6 +1375,9 @@ function simpleView(){
     v+=`<div class="sm-cards">${L.map(r=>{const d=rDoneT(r);return`<button class="sm-card${d?" ok":""}" data-rtick="${r.id}" aria-pressed="${!!d}">${r.photo?`<img data-photo="${esc(r.photo)}" alt="">`:`<span>${esc(r.icon)}</span>`}<b>${esc(r.label)}</b>${d?`<i>✅</i>`:""}</button>`}).join("")||`<p class="sm-h">Rien à faire 😊</p>`}</div>`;
   }else if(smView==="inbox"){
     v=smInboxView(m);
+  }else if(smView==="asks"){
+    const A=smAsks(m);
+    v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">📋 On m’a demandé</h1></div><div class="sm-cards">${A.map(a=>`<button class="sm-card" data-smask="${a.id}"><span>${esc(a.icon||"👉")}</span><b>${esc(a.task_name)}</b><small class="mute">${esc(dn(a.by_member))}${a.due?` · ${fmtShort(a.due)}`:""}</small></button>`).join("")||`<p class="sm-h">Tout est fait 🎉</p>`}</div>`;
   }else if(smView==="talk"){
     const P=D.profiles.filter(p=>p.member!==m);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">🎤 Parler à…</h1></div>`;
@@ -1361,37 +1391,10 @@ function simpleView(){
 }
 // ---------- Lot 11 : rubrique Messages (adultes) et Mes messages (Mellina)
 const MS14=14*864e5;
-const msgUnread=(a,m)=>isMsg(a)&&a.author!==m&&forMe(a,m)&&!alAck(a,m).seen&&Date.now()-new Date(a.created_at)<MS14;
+const msgUnread=(a,m)=>isUnreadMsg(a,m);
 const avatarOf=n=>{const p=D.profiles.find(x=>x.member===n);return!p?"🙂":p.is_parent?(p.kid_name==="Maman"?"👩":"👨"):p.mode==="simple"?"👧":"🧑"};
 let wallSeen=(()=>{try{return localStorage.getItem("fm_wallseen")||""}catch(_){return""}})();
 let msgAll=false;
-function msgBox(m){
-  if(D.alertErr&&D.famErr)return"";
-  const nw=Date.now(),items=[];
-  if(!D.alertErr)D.alerts.forEach(a=>{if(isMsg(a)&&nw-new Date(a.created_at)<MS14&&(a.author===m||forMe(a,m)||me.is_parent))items.push({k:"a",a,t:a.created_at,nu:msgUnread(a,m)})});
-  if(!D.famErr)D.messages.forEach(x=>{if(nw-new Date(x.created_at)<MS14)items.push({k:"m",x,t:x.created_at,nu:x.member!==m&&x.created_at>wallSeen})});
-  items.sort((p,q)=>new Date(q.t)-new Date(p.t));
-  const nNew=items.filter(i=>i.nu).length;
-  let v=`<details class="msgbox" data-sec="msgs"${secClosed.has("msgs")?"":" open"}><summary class="msghead"><b>💬 Messages</b>${nNew?`<span class="msgnew">${nNew} nouveau${nNew>1?"x":""}</span>`:items.length?`<span class="msgcnt">${items.length}</span>`:""}<span class="chev" aria-hidden="true">▾</span></summary>`;
-  const shown=msgAll?items:items.slice(0,3);
-  v+=shown.map(it=>{
-    if(it.k==="m"){const x=it.x;return`<div class="bub${it.nu?" nu":" lu"}${x.member===m?" mine":""}"><span class="av">${avatarOf(x.member)}</span><div class="bt"><div class="bn"><b>${nm(x.member)}</b>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(x.created_at)}</span></div><div class="bx">${esc(x.body)}</div>${x.member===m||me.is_parent?`<div class="bacts">${x.member===m&&nw-new Date(x.created_at)<36e5?edBtn("messages",x.id,"body"):""}<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`}
-    const a=it.a,to=a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde",H=heardBy(a).filter(x=>x!==a.author);
-    const body=a.kind==="voice"?`<button class="vplay" data-vplay="${a.id}" aria-label="Écouter le message de ${nm(a.author)}">▶️</button> <b>Message vocal · ${a.dur||"?"} s</b>`:`${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo" class="bph">`:""}${esc(a.body)}`;
-    return`<div class="bub${it.nu?" nu":" lu"}${a.author===m?" mine":""}"><span class="av">${avatarOf(a.author)}</span><div class="bt"><div class="bn"><b>${nm(a.author)}</b><span class="to">→ ${to}</span>${it.nu?`<i>• Nouveau</i>`:""}<span>${quand(a.created_at)}</span></div><div class="bx">${body}</div>${a.author===m&&H.length?`<div class="mute bh">👂 ${a.kind==="voice"?"écouté":"lu"} par ${H.map(nm).join(", ")}</div>`:""}${a.author===m||me.is_parent?`<div class="bacts">${a.kind!=="voice"&&a.author===m&&nw-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer">🗑️</button></div>`:""}</div></div>`;
-  }).join("")||`<p class="mute" style="margin:6px 4px">Aucun message ces 14 derniers jours.</p>`;
-  if(items.length>3)v+=`<button class="btn ghost sm" data-msgall="1" style="width:100%">${msgAll?"Voir moins":`Voir tout (${items.length})`}</button>`;
-  if(alForm&&(alKind==="msg"||alKind==="voice"))v+=alFormHTML(m,[["msg","💬 Écrit"],["voice","🎤 Vocal"]]);
-  else v+=`<div class="line msgbtns"><button class="btn" data-msgnew="msg">✍️ Écrire</button><button class="btn" data-msgnew="voice">🎤 Vocal</button></div>`;
-  v+=`</details>`;
-  // marquer comme lus (les écrits) après quelques secondes
-  const toSee=items.filter(i=>i.nu&&i.k==="a"&&i.a.kind!=="voice").map(i=>i.a),newestWall=items.filter(i=>i.k==="m").map(i=>i.t).sort().pop();
-  if(toSee.length||(newestWall&&newestWall>wallSeen))setTimeout(()=>{if(tab!=="do"||secClosed.has("msgs"))return;
-    toSee.forEach(a=>{const c=alAck(a,m);if(!c.seen){a.acks=a.acks||{};a.acks[m]={...c,seen:now()};sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{})}});
-    if(newestWall&&newestWall>wallSeen){wallSeen=newestWall;try{localStorage.setItem("fm_wallseen",wallSeen)}catch(_){}}
-    if(!busy())render()},5000);
-  return v;
-}
 function alFormHTML(m,kinds){
   const others=[...MEMBERS,...SIMPLE()].filter(x=>x!==m);
   return`<div class="box alert-form"><div class="seg2 sm" role="group" aria-label="Type" style="margin:0 0 4px">${kinds.map(([k,l])=>`<button type="button" data-alkind="${k}" aria-pressed="${alKind===k}">${l}</button>`).join("")}</div><p class="mute" style="margin:0 0 4px">${alKind==="info"?"La personne répond « 👍 Bien compris ».":alKind==="faire"?"La personne répond « C’est fait ✓ ».":alKind==="voice"?"Jusqu’à 60 secondes. Effacé automatiquement après 14 jours.":"Simple message, pas de réponse attendue."}</p>
@@ -1407,13 +1410,228 @@ async function smRead(id){
   const a=D.alerts.find(x=>String(x.id)===String(id));if(!a)return;
   if(a.kind==="voice"){await voicePlay(id);return}
   speak(`${dn(a.author)} dit : ${a.body}`);
-  const m=me.member;if(!alAck(a,m).seen){a.acks=a.acks||{};a.acks[m]={seen:now()};sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{});setTimeout(render,400)}
+  const m=me.member;if(!alAck(a,m).ok){a.acks=a.acks||{};a.acks[m]={seen:now(),ok:now()};sb.rpc("alert_ack",{aid:a.id,quoi:"ok"}).then(()=>{},()=>{});setTimeout(render,400)}
 }
 function smInboxView(m){
   const L=smInbox(m);
   return`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">📩 Mes messages</h1></div>`+
   (L.map(a=>{const nu=!alAck(a,m).seen;return`<button class="sm-card2${nu?" new":""}" data-smread="${a.id}"><span class="av">${avatarOf(a.author)}</span><span class="tx"><b>${esc(dn(a.author))}</b>${a.kind==="voice"?`<i>🎤 Message vocal · ${a.dur||"?"} s</i>`:`<i>${esc(a.body)}</i>`}<small>${quand(a.created_at)}</small></span><span class="pl">${nu?"🆕":""}${a.kind==="voice"?"▶️":"🔊"}${nu?"":"✅"}</span></button>`}).join("")||`<p class="sm-h" style="font-size:24px;margin-top:40px">Pas de message pour l’instant 😊</p>`);
 }
+// ---------- Lot 14 : accueil (qui est là, à faire, validations, messages OK)
+const ALLM=()=>[...MEMBERS,...SIMPLE()];
+const outOf=n=>(D.outs||[]).find(o=>o.member===n&&new Date(o.leave_at)<=Date.now());
+const lsSet=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||"[]"))}catch(_){return new Set()}};
+const lsSave=(k,S)=>{try{localStorage.setItem(k,JSON.stringify([...S].slice(-400)))}catch(_){}};
+let okDone=lsSet("fm_okdone"),wallOk=lsSet("fm_wallok");
+function whoBox(m){
+  const L=ALLM(),out=L.filter(outOf),home=L.filter(n=>!outOf(n)),mo=outOf(m);
+  const chip=n=>`<span class="who">${avatarOf(n)} ${nm(n)}</span>`;
+  return`<div class="whobox"><div class="whol"><b>🏠 À la maison</b><div>${home.map(chip).join("")||`<span class="mute">personne</span>`}</div></div>
+  ${out.length?`<div class="whol"><b>🚪 Sortis</b><div>${out.map(n=>{const o=outOf(n);return`<span class="who out">${avatarOf(n)} ${nm(n)}<small>${o.what&&o.what!=="Sortie"?esc(o.what)+" · ":""}depuis ${hhmm(o.leave_at)}${o.back?` · retour ${esc(o.back)}`:""}</small></span>`}).join("")}</div></div>`:""}
+  <div class="line wholbtn">${mo?`<button class="btn sun big" data-home="${mo.id}">🏠 Je suis rentré(e)</button>`:`<button class="btn sun big" data-outnow="1">🚪 Je sors</button>`}<button class="btn ghost sm" data-goout="1" aria-label="Sortie avec détails">＋ détails</button></div></div>`;
+}
+// Enfants : tout ce qu'on leur demande
+function todoKid(m){
+  const L=[],td=today();
+  if(!D.lot5Err)D.assigns.filter(a=>a.to_member===m).forEach(a=>{const late=a.due&&a.due<td;L.push(`<div class="row kt${late?" late":""}"><span class="ic">${esc(a.icon||"👉")}</span><div class="t"><b>${esc(a.task_name)}</b><span class="mute">👉 ${nm(a.by_member)}${a.due?` · ${late?"⚠️ prévu ":"pour "}${fmtShort(a.due)}`:""}</span></div><button class="btn" data-asgdone="${a.id}">✓ Fait</button></div>`)});
+  if(!D.alertErr)D.alerts.filter(a=>!isMsg(a)&&!a.done_at&&a.author!==m&&forMe(a,m)&&!(a.kind==="info"&&alAck(a,m).ok)).forEach(a=>L.push(`<div class="row kt sig"><span class="ic">${a.kind==="info"?"👀":"🛠️"}</span><div class="t"><b>${esc(a.body)}</b><span class="mute">${nm(a.author)} · ${quand(a.created_at)}</span></div>${a.kind==="info"?`<button class="btn" data-alok="${a.id}">👍 Compris</button>`:`<button class="btn" data-aldone="${a.id}">✓ C’est fait</button>`}</div>`));
+  if(!D.routErr&&rList(m).length){const mo=momNow(m),[a,b]=rProg(m,mo);if(b&&a<b)L.push(`<div class="row kt"><span class="ic">🔁</span><div class="t"><b>${MOM[mo][0]} Routine ${MOM[mo][1].toLowerCase()}</b><span class="mute">${a} / ${b} fait${a>1?"s":""}</span></div><button class="btn ghost" data-rgo="${mo}">Voir</button></div>`)}
+  const n=L.length;
+  return`<div class="todokid"><h2>📋 À faire pour toi${n?` <span class="cnt">${n}</span>`:""}</h2>${n?L.join(""):`<div class="box" style="text-align:center;font-size:17px">🎉 Tout est fait, bravo !</div>`}</div>`;
+}
+// Parents : fait par les enfants (OK = rangé dans l'historique), routines à valider
+const rValid=(n,mo,day)=>(D.rok||[]).find(x=>x.member===n&&x.moment===mo&&x.day===(day||today()));
+const rFull=(n,mo)=>{const [a,b]=rProg(n,mo);return b>0&&a===b};
+function doneByKids(){
+  if(!me.is_parent)return"";
+  const kids=D.profiles.filter(p=>!p.is_parent).map(p=>p.member),L=[];
+  if(!D.routErr&&!D.rokErr)SIMPLE().forEach(n=>MOMK.forEach(mo=>{if(rFull(n,mo)&&!rValid(n,mo))L.push(`<div class="row kt val"><span class="ic">🎉</span><div class="t"><b>${nm(n)} a fini « ${MOM[mo][0]} ${mo==="retour"?"École finie":MOM[mo][1]} »</b><span class="mute">${rDueL(n,mo).length} étapes · à vérifier</span></div><button class="btn" data-rval="${esc(n)}|${mo}">✓ Valider</button></div>`)}));
+  const rlog=new Set((D.rdone||[]).map(x=>String(x.log_id)).filter(x=>x!=="null"));
+  const lg=(D.log||[]).filter(l=>kids.includes(l.member)&&!okDone.has(String(l.id))&&!rlog.has(String(l.id))&&Date.now()-new Date(l.created_at)<2*864e5&&(l.points>0||/^✅ /.test(l.label))&&l.kind!=="i").slice(0,10);
+  lg.forEach(l=>L.push(`<div class="row kt"><span class="ic">${avatarOf(l.member)}</span><div class="t"><b>${esc(l.label)}</b><span class="mute">${nm(l.member)} · ${quand(l.created_at)}${l.points>0&&PM()?` · +${fp(l.points)}`:""}</span></div><button class="btn ghost" data-okdone="${l.id}">✓ OK</button></div>`));
+  if(!L.length)return"";
+  return`<div class="donebox"><h2>✅ Fait par les enfants <span class="cnt">${L.length}</span></h2>${L.join("")}${lg.length>1?`<button class="btn ghost sm" data-okall="${lg.map(l=>l.id).join(",")}" style="width:100%">✓ Tout OK</button>`:""}</div>`;
+}
+// Messages : non lus seulement, OK pour ranger
+const LOT14="2026-12-19T15:00:00Z";
+const msgOk=(a,m)=>{const c=alAck(a,m);return!!c.ok||!!(c.seen&&c.seen<LOT14)};
+const isUnreadMsg=(a,m)=>isMsg(a)&&a.author!==m&&forMe(a,m)&&!msgOk(a,m)&&Date.now()-new Date(a.created_at)<MS14;
+const wallUnread=(x,m)=>x.member!==m&&!wallOk.has(String(x.id))&&Date.now()-new Date(x.created_at)<MS14&&x.created_at>wallSeen;
+function msgItems(m){
+  const nw=Date.now(),items=[];
+  if(!D.alertErr)D.alerts.forEach(a=>{if(isMsg(a)&&nw-new Date(a.created_at)<MS14&&(a.author===m||forMe(a,m)||me.is_parent))items.push({k:"a",a,t:a.created_at,nu:isUnreadMsg(a,m)})});
+  if(!D.famErr)D.messages.forEach(x=>{if(nw-new Date(x.created_at)<MS14)items.push({k:"m",x,t:x.created_at,nu:wallUnread(x,m)})});
+  return items.sort((p,q)=>new Date(q.t)-new Date(p.t));
+}
+function bubble(it,m,withOk){
+  const nw=Date.now();
+  if(it.k==="m"){const x=it.x;return`<div class="bub${it.nu?" nu":" lu"}"><span class="av">${avatarOf(x.member)}</span><div class="bt"><div class="bn"><b>${nm(x.member)}</b><span>${quand(x.created_at)}</span></div><div class="bx">${esc(x.body)}</div><div class="bacts">${withOk?`<button class="btn" data-wallok="${x.id}">✓ OK</button>`:""}${x.member===m||me.is_parent?`<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer">🗑️</button>`:""}</div></div></div>`}
+  const a=it.a,to=a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde",H=heardBy(a).filter(x=>x!==a.author);
+  const body=a.kind==="voice"?`<button class="vplay" data-vplay="${a.id}" aria-label="Écouter le message de ${nm(a.author)}">▶️</button> <b>Message vocal · ${a.dur||"?"} s</b>`:`${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo" class="bph">`:""}${esc(a.body)}`;
+  return`<div class="bub${it.nu?" nu":" lu"}"><span class="av">${avatarOf(a.author)}</span><div class="bt"><div class="bn"><b>${nm(a.author)}</b><span class="to">→ ${to}</span><span>${quand(a.created_at)}</span></div><div class="bx">${body}</div>${a.author===m&&H.length?`<div class="mute bh">👂 ${a.kind==="voice"?"écouté":"lu"} par ${H.map(nm).join(", ")}</div>`:""}<div class="bacts">${withOk?`<button class="btn" data-msgok="${a.id}">✓ OK</button>`:""}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer">🗑️</button>`:""}</div></div></div>`;
+}
+function msgBox(m){
+  if(D.alertErr&&D.famErr)return"";
+  const U=msgItems(m).filter(i=>i.nu);
+  let v=`<details class="msgbox" data-sec="msgs"${secClosed.has("msgs")?"":" open"}><summary class="msghead"><b>💬 Messages</b>${U.length?`<span class="msgnew">${U.length} nouveau${U.length>1?"x":""}</span>`:`<span class="msgcnt">rien de nouveau</span>`}<span class="chev" aria-hidden="true">▾</span></summary>`;
+  v+=U.map(it=>bubble(it,m,true)).join("");
+  if(U.length>1)v+=`<button class="btn ghost sm" data-msgokall="1" style="width:calc(100% - 24px);margin:6px 12px 0">✓ Tout marquer comme lu</button>`;
+  if(alForm&&(alKind==="msg"||alKind==="voice"))v+=alFormHTML(m,[["msg","💬 Écrit"],["voice","🎤 Vocal"]]);
+  else v+=`<div class="line msgbtns"><button class="btn" data-msgnew="msg">✍️ Écrire</button><button class="btn" data-msgnew="voice">🎤 Vocal</button></div>`;
+  return v+`</details>`;
+}
+function msgHistory(m){
+  const H=msgItems(m).filter(i=>!i.nu);if(!H.length)return"";
+  const shown=msgAll?H:H.slice(0,10);
+  return sec("msgh","📜 Historique des messages",shown.map(it=>bubble(it,m,false)).join("")+(H.length>10?`<button class="btn ghost sm" data-msgall="1" style="width:100%">${msgAll?"Voir moins":`Voir tout (${H.length})`}</button>`:""),0);
+}
+async function msgOkOne(id){
+  const a=D.alerts.find(x=>String(x.id)===String(id));if(!a)return;const m=me.member,c=alAck(a,m);
+  a.acks=a.acks||{};a.acks[m]={...c,seen:c.seen||now(),ok:now()};render();
+  try{await sb.rpc("alert_ack",{aid:a.id,quoi:"ok"})}catch(_){}
+}
+// Mellina : tâches demandées
+function smAsks(m){return D.lot5Err?[]:D.assigns.filter(a=>a.to_member===m)}
+async function smAskDone(id){
+  const a=D.assigns.find(x=>String(x.id)===String(id));if(!a)return;const m=me.member;
+  speak(`Bravo ! ${a.task_name}, c’est fait !`);D.assigns=D.assigns.filter(x=>x!==a);render();
+  await db(sb.from("log").insert({member:m,label:`✅ ${a.task_name}`,points:0,kind:"p"}));
+  await db(sb.from("assigns").delete().eq("id",a.id));
+  const par=D.profiles.filter(p=>p.is_parent).map(p=>p.member);
+  sb.from("alerts").insert({author:m,targets:par,body:`✅ ${m} a fait : ${a.task_name}`,kind:"msg"}).then(()=>{},()=>{});
+  load();
+}
+function smWho(){
+  return`<div class="sm-who">${ALLM().filter(n=>n!==me.member).map(n=>{const o=outOf(n);return`<span class="${o?"out":""}"><i>${avatarOf(n)}</i>${esc(dn(n))}<small>${o?"🚪 sorti":"🏠 maison"}</small></span>`}).join("")}</div>`;
+}
+// ---------- Lot 12 : budget du foyer, fiche charge (lignes de détail), corbeille
+const BFOYER=()=>(D.set.bud_mode||"foyer")==="foyer";
+let bfEdit=null,bfLines=[],bfOpen=new Set();
+const linesOf=x=>Array.isArray(x.lines)?x.lines:[];
+function bfLinesHTML(x){
+  const L=linesOf(x);if(!L.length)return"";
+  const open=bfOpen.has(String(x.id));
+  return`<button class="btn ghost sm bfl" data-bfl="${x.id}" aria-expanded="${open}">${open?"▾":"▸"} ${L.length} ligne${L.length>1?"s":""}</button>`;
+}
+function bfLinesList(x){
+  const L=linesOf(x);if(!L.length||!bfOpen.has(String(x.id)))return"";
+  return`<div class="bflines">${L.map(l=>`<div><span>${l.who?avatarOf(l.who)+" ":""}${esc(l.label||"—")}</span><b>${eur(l.amount)}</b></div>`).join("")}</div>`;
+}
+function bfEditor(x){
+  const P=PARENTS(),rev=x.kind==="revenu",who=[["","👨‍👩‍👧 Toute la famille"],...D.profiles.map(p=>[p.member,`${avatarOf(p.member)} ${dn(p.member)}`])];
+  const tot=bfLines.reduce((a,l)=>a+(parseFloat(String(l.amount).replace(",","."))||0),0);
+  return`<form id="fbfedit" class="box bfedit"><b>✏️ ${esc(x.name)}</b>
+  <label class="mute">Nom<input class="inp" id="bfe_name" value="${esc(x.name)}" required></label>
+  <div class="line"><label class="mute" style="flex:1">Montant €<input class="inp" id="bfe_amt" type="number" step="0.01" min="0" inputmode="decimal" value="${bfLines.length?tot.toFixed(2):x.amount}"${bfLines.length?" disabled":""}></label><label class="mute" style="flex:1">Jour du prélèvement<input class="inp" id="bfe_day" type="number" min="1" max="31" inputmode="numeric" value="${x.day||""}" placeholder="—"></label></div>
+  <div class="line"><label class="mute" style="flex:1">Catégorie${catSel("bfe_cat",rev,x.category)}</label><label class="mute" style="flex:1">Fréquence<select class="inp" id="bfe_freq"><option value="mois"${x.freq!=="an"?" selected":""}>Chaque mois</option><option value="an"${x.freq==="an"?" selected":""}>Une fois par an</option></select></label></div>
+  <label class="mute">Prélevé sur le compte de<select class="inp" id="bfe_pay"><option value="">—</option>${P.map(p=>`<option value="${esc(p)}"${x.paid_by===p?" selected":""}>${esc(p)}</option>`).join("")}</select></label>
+  ${rev?"":`<div class="bfehead"><b>🧾 Détail</b><span class="mute">ex. : mobile de chacun</span></div>
+  ${bfLines.map((l,i)=>`<div class="line bfeline"><input class="inp" data-bfln="${i}" data-k="label" value="${esc(l.label||"")}" placeholder="Ex. : Mobile Dalys" aria-label="Nom de la ligne"><input class="inp" data-bfln="${i}" data-k="amount" type="number" step="0.01" min="0" inputmode="decimal" value="${l.amount??""}" placeholder="€" style="max-width:86px" aria-label="Montant"><select class="inp" data-bfln="${i}" data-k="who" style="max-width:120px" aria-label="Pour qui">${who.map(([k,lb])=>`<option value="${esc(k)}"${(l.who||"")===k?" selected":""}>${esc(lb)}</option>`).join("")}</select><button type="button" class="btn ghost sm" data-bflrm="${i}" aria-label="Retirer la ligne">✖️</button></div>`).join("")}
+  <button type="button" class="btn ghost sm" data-bfladd="1" style="width:100%">＋ Ajouter une ligne</button>${bfLines.length?`<p class="mute" style="margin:4px 0 0">Total calculé : <b id="bfe_tot">${eur(tot)}</b></p>`:""}`}
+  <div class="line" style="margin-top:10px"><button type="button" class="btn ghost" data-bfecancel="1">Annuler</button><button class="btn" style="flex:1">Enregistrer</button></div>
+  <button type="button" class="btn ghost sm bfdelbtn" data-bfdel="${x.id}">🗑️ Supprimer cette ${rev?"rentrée":"charge"}</button></form>`;
+}
+async function bfSave(){
+  const x=D.bud_fixed.find(y=>String(y.id)===String(bfEdit));if(!x)return;
+  const L=bfLines.map(l=>({label:String(l.label||"").trim(),amount:Math.round((parseFloat(String(l.amount).replace(",","."))||0)*100)/100,who:l.who||null})).filter(l=>l.label||l.amount);
+  const amt=L.length?L.reduce((a,l)=>a+l.amount,0):parseFloat($("bfe_amt").value);
+  if(!(amt>=0)){toast("Vérifie le montant");return}
+  const fr=$("bfe_freq").value;
+  await db(sb.from("bud_fixed").update({name:$("bfe_name").value.trim()||x.name,amount:Math.round(amt*100)/100,day:parseInt($("bfe_day").value,10)||null,category:$("bfe_cat").value,freq:fr,month:fr==="an"?(x.month||+ymNow().slice(5)):null,paid_by:$("bfe_pay").value||null,lines:L}).eq("id",x.id));
+  bfEdit=null;bfLines=[];toast("Enregistré ✓");load();
+}
+// Corbeille : supprimer = ranger 30 jours, avec « Annuler »
+async function budTrash(tbl,row,label){
+  const data={...row};delete data.id;delete data.m;delete data.due;
+  const tid=firstId(await db(sb.from("bud_trash").insert({tbl,data,deleted_by:me.member}).select()));
+  await db(sb.from(tbl).delete().eq("id",row.id));
+  lastUndo=async()=>{await db(sb.from(tbl).insert(data));if(tid)await db(sb.from("bud_trash").delete().eq("id",tid))};
+  undoToast(`🗑️ « ${label} » mis à la corbeille`);load();
+}
+async function budRestore(id){
+  const t=(D.bud_trash||[]).find(x=>String(x.id)===String(id));if(!t)return;
+  await db(sb.from(t.tbl).insert(t.data));await db(sb.from("bud_trash").delete().eq("id",t.id));toast("♻️ Remis en place");load();
+}
+function budTrashBox(){
+  const T=(D.bud_trash||[]).map(t=>({...t,deleted_at:t.deleted_at||t.created_at||now()}));if(!me.is_parent||!T.length)return"";
+  const lab=t=>t.data.name||t.data.label||catOf(t.data.category,t.data.kind==="revenu")[2];
+  return sec("btrash","🗑️ Corbeille",T.slice().sort((a,b)=>a.deleted_at<b.deleted_at?1:-1).map(t=>R(t.tbl==="bud_goals"?"🎯":t.tbl==="bud_tx"?"🧾":"📅",esc(lab(t)),`${t.data.amount!=null?eur(t.data.amount)+" · ":t.data.target!=null?eur(t.data.target)+" · ":""}supprimé ${quand(t.deleted_at)}${t.deleted_by?` par ${nm(t.deleted_by)}`:""} · effacé dans ${Math.max(1,30-Math.floor((Date.now()-new Date(t.deleted_at))/864e5))} j`,`<button class="btn ghost sm" data-btrest="${t.id}">♻️ Restaurer</button>`)).join(""),T.length);
+}
+function whoCosts(C){
+  const by={};C.forEach(x=>linesOf(x).forEach(l=>{if(l.who)by[l.who]=(by[l.who]||0)+(+l.amount||0)}));
+  const E=Object.entries(by);if(!E.length)return"";
+  return`<div class="box whocost"><b>👥 Combien coûte chacun</b>${E.sort((a,b)=>b[1]-a[1]).map(([n,a])=>`<div><span>${avatarOf(n)} ${nm(n)}</span><b>${eur(a)}</b></div>`).join("")}<p class="mute" style="margin:4px 0 0">D’après le détail des charges (abonnements, mobiles…).</p></div>`;
+}
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.bfln===undefined)return;const l=bfLines[+t.dataset.bfln];if(!l)return;l[t.dataset.k]=t.value;const tot=bfLines.reduce((a,x)=>a+(parseFloat(String(x.amount).replace(",","."))||0),0);const T=$("bfe_tot");if(T)T.textContent=eur(tot);const A=$("bfe_amt");if(A)A.value=tot.toFixed(2)},true);
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.bfln!==undefined){const l=bfLines[+t.dataset.bfln];if(l)l[t.dataset.k]=t.value;e.stopImmediatePropagation()}},true);
+// ---------- Lot 13 : catégories de tâches, glisser-déposer, machines
+const DEF_CATS=[{id:"mach",icon:"🧺",name:"Machines"},{id:"maison",icon:"🧹",name:"Tâches de la maison"},{id:"perso",icon:"🙋",name:"Points perso"}];
+const taskCats=()=>{const C=Array.isArray(D.set.task_cats)&&D.set.task_cats.length?D.set.task_cats:DEF_CATS;const ids=new Set(C.map(c=>c.id));return[...C,...DEF_CATS.filter(c=>!ids.has(c.id))]};
+const effCat=T=>T.cat&&taskCats().some(c=>c.id===T.cat)?T.cat:(T.kind==="perso"?"perso":"maison");
+const machCat=M=>{const c=(D.set.machines_cat||{})[M.id];return c&&taskCats().some(x=>x.id===c)?c:"mach"};
+const allTasks=()=>(D.tasks.length?D.tasks:DEF_TASKS).slice().sort((a,b)=>(a.sort-b.sort)||(a.id>b.id?1:-1));
+const TWO_BASE=TWO.slice();
+function syncMachines(){const X=Array.isArray(D.set.machines_add)?D.set.machines_add:[];TWO.length=0;TWO.push(...TWO_BASE.filter(M=>!(D.set.machines_off||[]).includes(M.id)),...X.map(x=>({id:x.id,n:x.n,ic:x.ic||"🧺",s:+x.s||1,e:+x.e||3,end:x.end||"J’ai rangé"})))}
+const catKey=c=>c==="maison"?"taches":c==="perso"?"perso":c==="mach"?"mach":"cat_"+c;
+function catSections(m,W){
+  let v="";
+  taskCats().forEach(c=>{
+    const TT=allTasks().filter(T=>effCat(T)===c.id&&!(T.parent_only&&!me.is_parent)),MM=TWO.filter(M=>machCat(M)===c.id);
+    if(!TT.length&&!MM.length)return;
+    const tiles=MM.map(T=>{const p=W.some(w=>w.task===T.id);return T2(T.ic,esc(mname(T)),p?"en cours":PM()?`+${fs(T.s)} · +${fs(T.e)} pour qui range`:"",`<button class="btn" data-start="${T.id}"${p?" disabled":""}>Lancer${pp(T.s)}</button>`)}).join("")+TT.map(T=>taskRow(T,T.kind==="perso"?"p":"f")).join("");
+    const nA=D.lot5Err?0:D.assigns.filter(a=>TT.some(T=>String(T.id)===String(a.task_id))).length;
+    v+=sec(catKey(c.id),`${c.icon} ${c.id==="perso"&&PM()?"Mes points perso":esc(c.name)}`,(c.id==="perso"&&PM()?`<p class="mute" style="margin:-2px 0 8px">Ils comptent aussi pour ton objectif de la semaine.</p>`:"")+`<div class="tgrid">${tiles}</div>`,nA);
+  });
+  return v+`<p class="mute">👉 = demander à quelqu’un de la faire. Les courses se font dans l’onglet « Listes »${PM()?` : +${fs(SHOP_PTS)} pour celui qui les fait`:""}.</p>`;
+}
+// Gestion (espace parents)
+const catOpts=sel=>taskCats().map(c=>`<option value="${esc(c.id)}"${c.id===sel?" selected":""}>${c.icon} ${esc(c.name)}</option>`).join("");
+function catManage(){
+  const C=taskCats();
+  return`<h2>🗂️ Catégories</h2>${C.map((c,i)=>R(esc(c.icon),esc(c.name),c.id==="perso"?"chacun les coche pour soi":c.id==="mach"?"machines : « Lancée » puis « Rangée »":"",`<div class="acts"><button class="btn ghost sm" data-catren="${esc(c.id)}" aria-label="Renommer ${esc(c.name)}">✏️</button>${i?`<button class="btn ghost sm" data-catup="${esc(c.id)}" aria-label="Monter">⬆️</button>`:""}${DEF_CATS.some(d=>d.id===c.id)?"":`<button class="btn ghost sm" data-catdel="${esc(c.id)}" aria-label="Supprimer ${esc(c.name)}">🗑️</button>`}</div>`)).join("")}
+  <form id="ftcat" class="line"><input class="inp" id="tcaticon" placeholder="🍳" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tcatname" placeholder="Nouvelle catégorie (ex. : Cuisine)" autocomplete="off" required><button class="btn">＋</button></form>`;
+}
+function taskManage(){
+  let v=`<h2>🧹 Les tâches</h2><p class="mute" style="margin:-4px 0 8px">✋ Garde le doigt sur ⠿ et glisse la tâche vers sa place ou une autre catégorie. Tu peux aussi choisir la catégorie dans la liste.</p>`;
+  taskCats().forEach(c=>{
+    const TT=allTasks().filter(T=>effCat(T)===c.id),MM=TWO.filter(M=>machCat(M)===c.id);
+    v+=`<div class="dropcat" data-dropcat="${esc(c.id)}"><div class="dch">${c.icon} ${esc(c.name)}</div>`;
+    v+=MM.map(M=>`<div class="row drow" data-dkind="m" data-did="${esc(M.id)}"><span class="drag" data-drag="1" aria-label="Déplacer">⠿</span><span class="ic">${esc(M.ic)}</span><div class="t"><b>${esc(mname(M))}</b><span class="mute">machine</span><select class="inp sm catsel" data-mcat="${esc(M.id)}" aria-label="Catégorie">${catOpts(c.id)}</select></div><div class="acts"><button class="btn ghost sm" data-mren="${esc(M.id)}" aria-label="Renommer">✏️</button>${M.id.startsWith("mx")?`<button class="btn ghost sm" data-mdel="${esc(M.id)}" aria-label="Supprimer la machine">🗑️</button>`:""}</div></div>`).join("");
+    v+=TT.map(T=>`<div class="row drow" data-dkind="t" data-did="${T.id}"><span class="drag" data-drag="1" aria-label="Déplacer">⠿</span><span class="ic">${esc(T.icon)}</span><div class="t"><b>${esc(T.name)}</b>${T.parent_only?`<span class="mute">parents seulement</span>`:""}<select class="inp sm catsel" data-tcat="${T.id}" aria-label="Catégorie">${catOpts(c.id)}</select></div><div class="acts">${D.tasks.length?edBtn("tasks",T.id,"name,icon","Renommer "+T.name):""}${D.lot4Err?"":`<button class="btn sm${T.validate?"":" ghost"}" data-tval="${T.id}" aria-pressed="${!!T.validate}" aria-label="Validation par un parent">📷</button>`}<input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div></div>`).join("");
+    if(!TT.length&&!MM.length)v+=`<p class="mute dempty">Glisse une tâche ici</p>`;
+    v+=`</div>`;
+  });
+  v+=`<details class="more"><summary>🧺 Ajouter une machine</summary><form id="fmach"><div class="line"><input class="inp" id="mic" placeholder="🧺" maxlength="4" style="max-width:64px;text-align:center" aria-label="Icône"><input class="inp" id="mname" placeholder="Ex. : Sèche-linge, four…" required autocomplete="off"></div><input class="inp" id="mend" placeholder="Fin : ex. « J’ai vidé le sèche-linge »" autocomplete="off"><select class="inp" id="mcat0" aria-label="Catégorie">${catOpts("mach")}</select><button class="btn" style="width:100%">Ajouter la machine</button></form></details>`;
+  return v;
+}
+async function saveSet(o){await db(sb.from("settings").update(o).eq("id",1));Object.assign(D.set,o);syncMachines();render();load()}
+async function moveTask(id,cat,beforeId){
+  const L=allTasks().filter(T=>effCat(T)===cat&&String(T.id)!==String(id)),T=allTasks().find(x=>String(x.id)===String(id));if(!T||!D.tasks.length)return;
+  let i=beforeId?L.findIndex(x=>String(x.id)===String(beforeId)):-1;if(i<0)i=L.length;L.splice(i,0,T);
+  const kind=cat==="perso"?"perso":"maison";T.cat=cat;T.kind=kind;
+  L.forEach((x,k)=>x.sort=k+1);render();
+  await Promise.all(L.map((x,k)=>db(sb.from("tasks").update(String(x.id)===String(id)?{sort:k+1,cat,kind}:{sort:k+1}).eq("id",x.id))));
+  toast(`${T.icon} ${T.name} → ${(taskCats().find(c=>c.id===cat)||{}).name}`);load();
+}
+// Glisser-déposer (seulement par la poignée ⠿)
+let DRAG=null;
+document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest("[data-drag]");if(!h)return;const row=h.closest(".drow");if(!row)return;e.preventDefault();
+  const r=row.getBoundingClientRect(),g=row.cloneNode(true);g.classList.add("dghost");g.style.width=r.width+"px";g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);
+  row.classList.add("dsrc");DRAG={row,g,dy:e.clientY-r.top,kind:row.dataset.dkind,id:row.dataset.did,target:null};HOLD=true;try{h.setPointerCapture(e.pointerId)}catch(_){}},true);
+document.addEventListener("pointermove",e=>{if(!DRAG)return;e.preventDefault();DRAG.g.style.top=(e.clientY-DRAG.dy)+"px";
+  if(e.clientY<60)scrollBy(0,-12);else if(e.clientY>innerHeight-60)scrollBy(0,12);
+  DRAG.g.style.display="none";const el=document.elementFromPoint(e.clientX,e.clientY);DRAG.g.style.display="";
+  document.querySelectorAll(".dover,.dbefore").forEach(x=>x.classList.remove("dover","dbefore"));
+  const cat=el&&el.closest("[data-dropcat]");if(!cat){DRAG.target=null;return}
+  const row=el.closest(".drow");cat.classList.add("dover");
+  let before=null;if(row&&row!==DRAG.row&&row.dataset.dkind==="t"){const rr=row.getBoundingClientRect();before=e.clientY<rr.top+rr.height/2?row:row.nextElementSibling&&row.nextElementSibling.classList.contains("drow")?row.nextElementSibling:null;if(before)before.classList.add("dbefore")}
+  DRAG.target={cat:cat.dataset.dropcat,before:before&&before.dataset.dkind==="t"?before.dataset.did:null}},{passive:false,capture:true});
+async function dragEnd(){if(!DRAG)return;const d=DRAG;DRAG=null;d.g.remove();d.row.classList.remove("dsrc");document.querySelectorAll(".dover,.dbefore").forEach(x=>x.classList.remove("dover","dbefore"));HOLD=false;
+  if(!d.target){render();return}
+  if(d.kind==="m"){const mc={...(D.set.machines_cat||{}),[d.id]:d.target.cat};await saveSet({machines_cat:mc});toast("Machine déplacée")}
+  else if(d.target.before!==d.id)await moveTask(d.id,d.target.cat,d.target.before);else render()}
+document.addEventListener("pointerup",()=>{if(DRAG)dragEnd()},true);
+document.addEventListener("pointercancel",()=>{if(DRAG)dragEnd()},true);
 // ---------- Lot 10 : vacances scolaires, jours fériés, pauses
 const dPlus=(k,n)=>{const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return dayKey(d)};
 const vacOf=k=>(D.vac||[]).filter(v=>k>=v.start_day&&k<=v.end_day).sort((a,b)=>(a.kind==="ferie")-(b.kind==="ferie"))[0]||null;
@@ -1473,17 +1691,14 @@ function installBox(){
 function parentPanel(m){
   let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2>${parentExtras()}${vacManage()}${routinesManage()}${eurSettings()}${D.famErr?"":`<h2>📅 Agenda Google</h2>`+agendaView(m).rest}${PM()?`<h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>opt(x)).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`:""}`;
   if(D.tasksErr)return v+`<h2>Les tâches</h2><div class="row wait"><div class="t">Pour modifier les tâches, lance d’abord le fichier <b>4_taches.sql</b> dans Supabase (SQL Editor).</div></div><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
-  [["maison","Tâches de la maison"],["perso","Points perso"]].forEach(([k,l])=>{
-    v+=`<h2>${l}</h2>`+TASKS(k).map(T=>R(esc(T.icon),esc(T.name),T.parent_only?"parents seulement":"",`<div class="acts">${D.tasks.length?edBtn("tasks",T.id,"name,icon","Renommer "+T.name):""}${D.lot4Err?"":`<button class="btn sm${T.validate?"":" ghost"}" data-tval="${T.id}" aria-pressed="${!!T.validate}" aria-label="Validation par un parent">📷</button>`}<input class="inp pts" type="number" inputmode="numeric" min="1" max="50" value="${T.points}" data-tpts="${T.id}" aria-label="Points pour ${esc(T.name)}"><button class="btn ghost sm" data-tdel="${T.id}" aria-label="Supprimer ${esc(T.name)}">🗑️</button></div>`)).join("");
-  });
-  v+=`<h2>🧺 Noms des machines</h2>`+TWO.map(T=>R(T.ic,esc(mname(T)),"",`<button class="btn ghost sm" data-mren="${T.id}" aria-label="Renommer">✏️</button>`)).join("");
-  v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Type"><option value="maison">Tâche de la maison</option><option value="perso">Point perso</option></select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label>${D.lot4Err?"":`<br><label class="mute"><input type="checkbox" id="tval"> 📷 Validation par un parent (photo)</label>`}<button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
+  v+=catManage()+taskManage();
+  v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Catégorie">${catOpts("maison").replace(/<option value="mach"[^<]*<\/option>/,"")}</select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label>${D.lot4Err?"":`<br><label class="mute"><input type="checkbox" id="tval"> 📷 Validation par un parent (photo)</label>`}<button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   return v;
 }
 async function taskAdd(){
   const name=$("tname").value.trim(),points=parseInt($("tpts").value,10);
   if(!name)return;if(!(points>=1&&points<=50)){toast("Points : entre 1 et 50");return}
-  await db(sb.from("tasks").insert({name,icon:$("ticon").value.trim()||"✅",points,kind:$("tkind").value,parent_only:$("tpar").checked,...($("tval")?{validate:$("tval").checked}:{})}));
+  await db(sb.from("tasks").insert({name,icon:$("ticon").value.trim()||"✅",points,kind:$("tkind").value==="perso"?"perso":"maison",cat:$("tkind").value,parent_only:$("tpar").checked,...($("tval")?{validate:$("tval").checked}:{})}));
   toast(`Tâche ajoutée : ${name}`);document.activeElement.blur();load();
 }
 async function bonus(){
@@ -1608,13 +1823,17 @@ function render(){
     v+=installBox();
     v+=approvals(m);
     v+=vacBanner();
-    v+=msgBox(m);
-    v+=favBar();
-    v+=routinesBox(m);
+    v+=whoBox(m);
+    if(!me.is_parent)v+=todoKid(m);
+    v+=doneByKids();
     v+=alertsBox(m);
-    if(me.is_parent)v+=routinesParentSummary();
+    v+=msgBox(m);
     v+=rappelsToday(m);
+    v+=routinesBox(m);
+    if(me.is_parent)v+=routinesParentSummary();
+    v+=favBar();
     if(!D.famErr)v+=reminders(m);
+    v+=msgHistory(m);
   }else if(tab==="taches"){
     v+=ptsBar(m);
     v+=teamBox();
@@ -1622,10 +1841,7 @@ function render(){
     const my=(D.svc.find(s=>s.member===m)||{}).points||0;
     if(PM()){let sv=D.sreq.filter(r=>r.to_member===m).map(r=>R("🤝",`Service demandé par ${nm(r.from_member)}`,`${esc(r.what)} · ${ago(r.created_at)}`,`<button class="btn sun" data-sdone="${r.id}">Rendu</button>`," wait")).join("");
     sv+=my>0?`<div class="row"><span class="ic">🎟️</span><div class="t"><b>${my} point${my>1?"s":""} de service</b><span class="mute">1 point = 1 service à demander à quelqu’un</span></div></div><select class="inp" id="sto">${MEMBERS.filter(x=>x!==m).map(x=>opt(x)).join("")}</select><input class="inp" id="swhat" placeholder="Quel service ? (ex. : ranger ma chambre)"><button class="btn" data-sask="1">Utiliser 1 point</button>`:`<p class="mute">Pas de point de service pour l’instant. Le premier du classement en gagne 1 chaque semaine.</p>`;v+=sec("svc","🤝 Services",sv);}
-    v+=sec("mach","🧺 Machines",`<div class="tgrid">`+TWO.map(T=>{const p=W.some(w=>w.task===T.id);return T2(T.ic,esc(mname(T)),p?"en cours":PM()?`+${fs(T.s)} · +${fs(T.e)} pour qui range`:"",`<button class="btn" data-start="${T.id}"${p?" disabled":""}>Lancer${pp(T.s)}</button>`)}).join("")+`</div>`);
-    const TM=TASKS("maison").filter(T=>!(T.parent_only&&!me.is_parent));
-    v+=sec("taches","🧹 Tâches de la maison",`<div class="tgrid">`+TM.map(T=>taskRow(T,"f")).join("")+`</div><p class="mute">👉 = demander à quelqu’un de la faire. Les courses se font dans l’onglet « Listes »${PM()?` : +${fs(SHOP_PTS)} pour celui qui les fait`:""}.</p>`,D.lot5Err?0:D.assigns.length);
-    v+=sec("perso",PM()?"🙋 Mes points perso":"🙋 Pour moi",(PM()?`<p class="mute" style="margin:-2px 0 8px">Ils comptent aussi pour ton objectif de la semaine.</p>`:"")+`<div class="tgrid">`+TASKS("perso").filter(T=>!(T.parent_only&&!me.is_parent)).map(T=>taskRow(T,"p")).join("")+`</div>`);
+    v+=catSections(m,W);
     v+=myActions(m);
     if(me.is_parent)v+=tedit?parentPanel(m):`<button class="btn ghost" data-tedit="1" style="width:100%;margin-top:22px">✏️ Gérer les tâches et donner des points</button>`;
   }else if(tab==="lists"){
@@ -1650,18 +1866,18 @@ function render(){
     v+=historyView();
     if(me.is_parent)v+=`<button class="btn ghost" data-backup="1" style="width:100%;margin-top:16px">💾 Télécharger une sauvegarde de tout</button><p class="mute">Une copie est aussi faite automatiquement chaque dimanche dans Supabase.</p>`;
   }else if(tab==="plan"){
-    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["pl","🗓️ Planning"],["cal","📅 Agenda"],["inf","📇 Infos"],["dl","⏰ Dates"]].map(([k,l])=>k==="cal"?`<button data-gcal="1">${l} ↗</button>`:`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
+    v+=`<div class="seg2" role="group" aria-label="Vue">${[["out","🚪 Sorties"],["pl","🗓️ Planning"],["inf","📇 Infos"],["dl","⏰ Dates"]].map(([k,l])=>`<button data-fv="${k}" aria-pressed="${famView===k}">${l}</button>`).join("")}</div>`;
     if(famView==="cal"&&!D.famErr){const a=agendaView(m);v+=a.top;app2=a.rest}
-    else if(famView==="pl")v+=planView(m);
+    else if(famView==="pl")v+=planView(m)+`<a class="btn ghost" data-gcal="1" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:18px">📅 Ouvrir Google Agenda ↗</a>`;
     else if(famView!=="out")v+=D.famErr?needSql("7_lot3.sql"):famView==="dl"?deadlinesView():infosView(m);
     else{
     const td=(new Date().getDay()+6)%7,nw=Date.now(),mine=sch(m);
     v+="<h2>Qui est sorti ?</h2>"+(D.outs.length?D.outs.map(o=>{const pl=new Date(o.leave_at)>nw;
       const pos=[o.lat_out!=null?`<a href="${mapUrl(o.lat_out,o.lng_out)}" target="_blank" rel="noopener">📍 départ</a>`:"",o.arrived_at?`✅ arrivé(e) ${ago(o.arrived_at)}${o.lat_arr!=null?` · <a href="${mapUrl(o.lat_arr,o.lng_arr)}" target="_blank" rel="noopener">📍 arrivée</a>`:""}`:""].filter(Boolean).join(" · ");
-      const btn=o.member===m?`<div class="acts">${!pl&&!o.arrived_at?`<button class="btn ghost sm" data-arr="${o.id}">📍 Arrivé(e)</button>`:""}<button class="btn sun sm" data-home="${o.id}">${pl?"Annuler":"Rentré(e)"}</button></div>`:"";
-      return R(pl?"🕒":o.arrived_at?"📍":"🚪",pl?`${nm(o.member)} sort dans ${Math.ceil((new Date(o.leave_at)-nw)/6e4)} min`:o.arrived_at?`${nm(o.member)} est arrivé(e)`:`${nm(o.member)} est sorti(e)`,`${esc(o.what)}${o.back?` · retour vers ${esc(o.back)}`:""} · ${pl?`prévu à ${hhmm(o.leave_at)}`:`parti(e) ${quand(o.leave_at)}`}${pos?`<br>${pos}`:""}`,btn," wait")}).join(""):`<p class="mute">Tout le monde est à la maison.</p>`);
+      const btn=o.member===m?`<div class="obtns">${!pl&&!o.arrived_at?`<button class="btn ghost" data-arr="${o.id}">📍 Je suis arrivé(e)</button>`:""}<button class="btn sun" data-home="${o.id}">${pl?"✖️ Annuler":"🏠 Je suis rentré(e)"}</button></div>`:"";
+      return R(pl?"🕒":o.arrived_at?"📍":"🚪",pl?`${nm(o.member)} sort dans ${Math.ceil((new Date(o.leave_at)-nw)/6e4)} min`:o.arrived_at?`${nm(o.member)} est arrivé(e)`:`${nm(o.member)} est sorti(e)`,`${esc(o.what)}${o.back?` · retour vers ${esc(o.back)}`:""} · ${pl?`prévu à ${hhmm(o.leave_at)}`:`parti(e) ${quand(o.leave_at)}`}${pos?`<br>${pos}`:""}${btn}`,""," wait")}).join(""):`<p class="mute">Tout le monde est à la maison.</p>`);
     v+=`<details class="more"><summary>🗺️ Suivre en direct avec Google Maps</summary><ol class="mute"><li>Google Maps → ta photo de profil → <b>Partage de position</b></li><li>Choisir les membres de la famille et la durée</li><li>Leur position s’affiche ensuite sur la carte de Google Maps</li></ol><a class="btn ghost" href="https://www.google.com/maps" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Ouvrir Google Maps</a></details>`;
-    v+=`<h2>Je préviens que je sors</h2><button class="btn sun" data-outnow="1" style="width:100%;font-size:17px;padding:12px">🚪 Je sors maintenant · ${hhmm(now())}</button>
+    if(!outOf(m))v+=`<h2>Je préviens que je sors</h2><button class="btn sun" data-outnow="1" style="width:100%;font-size:17px;padding:12px">🚪 Je sors maintenant · ${hhmm(now())}</button>
     <details class="more"${openT.has("outd")?" open":""} data-todo="outd"><summary>Ajouter des détails (facultatif)</summary><input class="inp" id="owhat" placeholder="Où tu vas ? (facultatif)"><div class="line"><div style="flex:1"><div class="mute">Départ</div>${tpField("oat","","maintenant",1)}</div><div style="flex:1"><div class="mute">Retour vers</div>${tpField("oback","","facultatif",1)}</div></div><label class="mute" style="display:block;margin-bottom:8px"><input type="checkbox" id="ogps"> 📍 Joindre ma position au départ (effacée après 24 h)</label><button class="btn" data-out="1" style="width:100%">Je sors</button></details>`;
     v+=`<button class="btn ghost" data-fv="pl" style="width:100%;margin-top:14px">🗓️ Voir l’emploi du temps de la famille</button>`;
     }
@@ -1761,6 +1977,22 @@ document.addEventListener("click",async e=>{
     else if(d.infdel){const i=D.infos.find(x=>String(x.id)===d.infdel);if(i&&confirm(`Supprimer « ${i.label} » ?`)){await db(sb.from("infos").delete().eq("id",i.id));load()}}
     else if(d.loanback){await db(sb.from("loans").update({back_at:now()}).eq("id",d.loanback));toast("Noté comme rendu ✓");load()}
     else if(d.mfill){await menuFill()}
+    // Lot 13
+    else if(d.catren){const C=taskCats().map(c=>({...c})),c=C.find(x=>x.id===d.catren);const n=prompt("✏️ Nom de la catégorie",c.name);if(n&&n.trim()){const ic=prompt("Icône (emoji)",c.icon);c.name=n.trim();if(ic&&ic.trim())c.icon=ic.trim();await saveSet({task_cats:C});toast("Modifié ✓")}}
+    else if(d.catup){const C=taskCats().map(c=>({...c})),i=C.findIndex(x=>x.id===d.catup);if(i>0){[C[i-1],C[i]]=[C[i],C[i-1]];await saveSet({task_cats:C})}}
+    else if(d.catdel){const c=taskCats().find(x=>x.id===d.catdel);if(c&&confirm(`Supprimer la catégorie « ${c.name} » ?\n\nSes tâches retournent dans « Tâches de la maison » ou « Points perso ».`)){for(const T of allTasks().filter(T=>T.cat===c.id))await db(sb.from("tasks").update({cat:null}).eq("id",T.id));const mc={...(D.set.machines_cat||{})};Object.keys(mc).forEach(k=>{if(mc[k]===c.id)delete mc[k]});await saveSet({task_cats:taskCats().filter(x=>x.id!==c.id),machines_cat:mc})}}
+    else if(d.mdel){const X=(D.set.machines_add||[]).filter(x=>x.id!==d.mdel);if(confirm("Supprimer cette machine ?"))await saveSet({machines_add:X})}
+    // Lot 14
+    else if(d.goout){tab="plan";famView="out";openT.add("outd");render();scrollTo(0,0)}
+    else if(d.msgok){await msgOkOne(d.msgok);load()}
+    else if(d.msgokall){const U=msgItems(m).filter(i=>i.nu);for(const it of U){if(it.k==="a")await msgOkOne(it.a.id);else wallOk.add(String(it.x.id))}lsSave("fm_wallok",wallOk);render();load()}
+    else if(d.wallok){wallOk.add(String(d.wallok));lsSave("fm_wallok",wallOk);render()}
+    else if(d.okdone){okDone.add(String(d.okdone));lsSave("fm_okdone",okDone);render()}
+    else if(d.okall){d.okall.split(",").forEach(x=>okDone.add(x));lsSave("fm_okdone",okDone);render()}
+    else if(d.rval){const [n,mo]=d.rval.split("|");D.rok.push({member:n,moment:mo,day:today(),by_member:m});render();await db(sb.from("routine_ok").upsert({member:n,moment:mo,day:today(),by_member:m},{onConflict:"member,moment,day"}));toast(`⭐ Validé pour ${n}`);load()}
+    else if(d.rgo){rMo=d.rgo;secClosed.delete("rout");render();const e=document.querySelector('[data-sec="rout"]');if(e)e.scrollIntoView({behavior:"smooth"})}
+    else if(d.asgdone){const a=D.assigns.find(x=>String(x.id)===d.asgdone);if(a){const T=findTask(a.task_id);if(T){await doTask(T,T.kind==="perso"?"p":"f")}else{await db(sb.from("log").insert({member:m,label:`✅ ${a.task_name}`,points:0,kind:"f"}))}await db(sb.from("assigns").delete().eq("id",a.id));toast(`✓ ${a.task_name}`);load()}}
+    else if(d.smask){b.disabled=true;await smAskDone(d.smask)}
     // Lot 11
     else if(d.msgnew){recReset();alForm=true;alKind=d.msgnew;alTags=new Set();alText="";render();setTimeout(()=>{const t=$("altext");if(t)t.focus()},80)}
     else if(d.msgall){msgAll=!msgAll;render()}
@@ -1833,9 +2065,16 @@ document.addEventListener("click",async e=>{
     else if(d.ym){budYm=ymAdd(budYm||ymNow(),+d.ym);render()}
     else if(d.bform){budForm=budForm===d.bform?null:d.bform;render()}
     else if(d.bpaid){const pd=paidOf(d.bpaid,budYm);if(pd)await db(sb.from("bud_paid").delete().eq("fixed_id",d.bpaid).eq("ym",budYm));else await db(sb.from("bud_paid").insert({fixed_id:+d.bpaid,ym:budYm,by_member:m}));load()}
-    else if(d.bfdel){const x=D.bud_fixed.find(y=>String(y.id)===d.bfdel);if(x&&confirm(`Supprimer « ${x.name} » ?`)){await db(sb.from("bud_fixed").delete().eq("id",x.id));load()}}
-    else if(d.btdel){if(confirm("Supprimer cette ligne ?")){await db(sb.from("bud_tx").delete().eq("id",d.btdel));load()}}
-    else if(d.bgdel){const g=D.bud_goals.find(y=>String(y.id)===d.bgdel);if(g&&confirm(`Supprimer l’objectif « ${g.name} » ?`)){await db(sb.from("bud_goals").delete().eq("id",g.id));load()}}
+    else if(d.bfdel){const x=D.bud_fixed.find(y=>String(y.id)===d.bfdel);if(x&&confirm(`Supprimer « ${x.name} » ?\n\nElle ira dans la corbeille 30 jours.`)){bfEdit=null;await budTrash("bud_fixed",x,x.name)}}
+    else if(d.btdel){const x=D.bud_tx.find(y=>String(y.id)===d.btdel);if(x&&confirm("Supprimer cette ligne ?\n\nElle ira dans la corbeille 30 jours."))await budTrash("bud_tx",x,x.label||eur(x.amount))}
+    else if(d.bgdel){const g=D.bud_goals.find(y=>String(y.id)===d.bgdel);if(g&&confirm(`Supprimer l’objectif « ${g.name} » ?\n\nIl ira dans la corbeille 30 jours.`))await budTrash("bud_goals",g,g.name)}
+    else if(d.bfedit){bfEdit=d.bfedit;const x=D.bud_fixed.find(y=>String(y.id)===d.bfedit);bfLines=x?linesOf(x).map(l=>({...l})):[];render();setTimeout(()=>{const e=document.querySelector(".bfedit");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},60)}
+    else if(d.bfecancel){bfEdit=null;bfLines=[];render()}
+    else if(d.bfladd){const x=D.bud_fixed.find(y=>String(y.id)===String(bfEdit));if(!bfLines.length&&x&&+x.amount>0)bfLines.push({label:x.name,amount:+x.amount,who:""});bfLines.push({label:"",amount:"",who:""});render()}
+    else if(d.bflrm!==undefined){bfLines.splice(+d.bflrm,1);render()}
+    else if(d.bfl){const k=String(d.bfl);bfOpen.has(k)?bfOpen.delete(k):bfOpen.add(k);render()}
+    else if(d.btrest){await budRestore(d.btrest)}
+    else if(d.bmode){await db(sb.from("settings").update({bud_mode:d.bmode}).eq("id",1));toast(d.bmode==="foyer"?"🏠 Un seul budget du foyer":"👥 Budgets séparés");load()}
     else if(d.bexp){budExport()}
     else if(d.ppay){const al=D.bud_pocket.find(p=>p.member===d.ppay);if(al&&confirm(`Verser ${eur(al.amount)} d’argent de poche à ${dn(d.ppay)} ?`)){await db(sb.from("bud_tx").insert({owner:d.ppay,kind:"poche_in",amount:al.amount,category:"enfants",label:"Argent de poche",created_by:m}));toast("Versé 💸");load()}}
     else if(d.pconv){const k=d.pconv,al=D.bud_pocket.find(p=>p.member===k),r=al&&al.pts_per_euro;if(!r)return;const n=parseInt(prompt(`Combien de points de ${dn(k)} convertir ? (${bal(k)} disponibles, ${r} points = 1 €)`,String(Math.floor(bal(k)/r)*r))||"",10);if(!(n>0))return;if(n>bal(k)){toast("Pas assez de points");return}const e=Math.round(n/r*100)/100;await db(sb.from("redemptions").insert({member:k,reward:`💶 ${eur(e)} d’argent de poche`,cost:n,status:"ok",decided_by:m}));await db(sb.from("bud_tx").insert({owner:k,kind:"poche_in",amount:e,category:"enfants",label:`${n} points convertis`,created_by:m}));toast(`${n} points → ${eur(e)} 🐷`);load()}
@@ -1858,6 +2097,8 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("change",async e=>{const el=e.target;const ds=el.dataset||{};
   if(el.dataset&&el.dataset.rphoto){const f=el.files&&el.files[0];if(f)await routinePhoto(el.dataset.rphoto,f);return}
+  if(el.dataset&&el.dataset.tcat){await moveTask(el.dataset.tcat,el.value,null);return}
+  if(el.dataset&&el.dataset.mcat){await saveSet({machines_cat:{...(D.set.machines_cat||{}),[el.dataset.mcat]:el.value}});toast("Machine déplacée");return}
   if(el.dataset&&el.dataset.rapvac){try{await db(sb.from("rappels").update({vac:el.value}).eq("id",el.dataset.rapvac));toast("Réglage vacances enregistré");load()}catch(_){}return}
   if(el.dataset&&el.dataset.rfreq){try{await db(sb.from("routines").update(freqVals(el.value)).eq("id",el.dataset.rfreq));toast("Fréquence modifiée");load()}catch(_){}return}
   if(el.dataset&&el.dataset.rpts){const n=parseInt(el.value,10);if(!(n>=0&&n<=20)){toast("Points : entre 0 et 20");return}try{await db(sb.from("routines").update({points:n}).eq("id",el.dataset.rpts));toast("Points modifiés")}catch(_){}return}
@@ -1894,6 +2135,8 @@ document.addEventListener("submit",async e=>{
     else if(id==="finfo"&&me){await db(sb.from("infos").insert({label:$("ilab").value.trim(),value:$("ival").value.trim()}));toast("Info ajoutée");document.activeElement.blur();load()}
     else if(id==="fteam"&&me){const g=parseInt($("tgoal").value,10)||null;await db(sb.from("settings").update({team_goal:g,team_reward:$("treward").value.trim()||null}).eq("id",1));toast(g?"Défi enregistré 🤝":"Défi retiré");document.activeElement.blur();load()}
     else if(id==="froutine"&&me){await routineAdd()}
+    else if(id==="ftcat"&&me){const n=$("tcatname").value.trim();if(n){await saveSet({task_cats:[...taskCats(),{id:"c"+Date.now().toString(36),icon:$("tcaticon").value.trim()||"📁",name:n}]});toast("Catégorie ajoutée ✓")}}
+    else if(id==="fmach"&&me){const n=$("mname").value.trim();if(n){const idm="mx"+Date.now().toString(36);await saveSet({machines_add:[...(D.set.machines_add||[]),{id:idm,n,ic:$("mic").value.trim()||"🧺",end:$("mend").value.trim()||"J’ai rangé",s:1,e:3}],machines_cat:{...(D.set.machines_cat||{}),[idm]:$("mcat0").value}});toast(`Machine ajoutée : ${n}`)}}
     else if(id==="fvac"&&me){await vacAdd()}
     else if(id==="frw"&&me){const c=parseInt($("rwcost").value,10);if(!(c>0)){toast("Prix en points supérieur à 0");return}await db(sb.from("rewards").insert({name:$("rwname").value.trim(),icon:$("rwic").value.trim()||"🎁",cost:c}));toast("Récompense ajoutée");document.activeElement.blur();load()}
     else if(id==="fdl"&&me){await db(sb.from("deadlines").insert({title:$("dlt").value.trim(),category:$("dlc").value,due:$("dld").value,repeat_months:$("dlr").value?+$("dlr").value:null,note:$("dln").value.trim()||null}));toast("Échéance ajoutée ⏰");document.activeElement.blur();load()}
@@ -1904,6 +2147,7 @@ document.addEventListener("submit",async e=>{
     else if(id==="fhor"&&me)await horSave(e.target);
     else if(id==="fticket"&&me){const a=parseFloat($("tkamt").value);if(!(a>0))return;const o=$("tkown").value;await db(sb.from("bud_tx").insert({owner:o,kind:"depense",amount:a,category:"courses",label:"Courses",paid_by:me.member,created_by:me.member,day:today()}));toast(`🧾 ${eur(a)} ajoutés au budget ${o==="commun"?"commun":"perso"}`);document.activeElement.blur();load()}
     else if(id==="fbtx"&&me){const a=parseFloat($("bamt").value),k=(pressed("[data-bk]")[0]||{dataset:{bk:"depense"}}).dataset.bk;if(!(a>0))return;await db(sb.from("bud_tx").insert({owner:budWho,kind:k,amount:a,category:k==="revenu"?"autre":$("bcat2").value,label:$("blab").value.trim()||null,day:$("bday2").value||today(),paid_by:$("bpay")?$("bpay").value:me.member,created_by:me.member}));toast("Ajouté au budget 💶");document.activeElement.blur();load()}
+    else if(id==="fbfedit"&&me){await bfSave()}
     else if(id==="fbfix"&&me){const a=parseFloat($("bfamt").value),k=(pressed("[data-bfk]")[0]||{dataset:{bfk:"charge"}}).dataset.bfk,fr=$("bffreq").value;if(!(a>0))return;await db(sb.from("bud_fixed").insert({owner:budWho,kind:k,name:$("bfname").value.trim(),amount:a,category:k==="revenu"?"salaire":$("bfcat").value,day:parseInt($("bfday").value,10)||null,freq:fr,month:fr==="an"?+$("bfmon").value:null,paid_by:$("bpay")?$("bpay").value:null}));budForm=null;toast("Ajouté 💶");document.activeElement.blur();load()}
     else if(id==="fbgoal"&&me){await db(sb.from("bud_goals").insert({owner:budWho,name:$("bgname").value.trim(),target:parseFloat($("bgt").value),due:$("bgd").value||null}));budForm=null;toast("Objectif ajouté 🎯");document.activeElement.blur();load()}
     else if(id==="fbcap"&&me){const a=parseFloat($("bcamt").value),c=$("bccat").value;if(a>0)await db(sb.from("bud_caps").upsert({owner:budWho,category:c,amount:a},{onConflict:"owner,category"}));else await db(sb.from("bud_caps").delete().eq("owner",budWho).eq("category",c));budForm=null;toast(a>0?"Plafond enregistré":"Plafond retiré");document.activeElement.blur();load()}
