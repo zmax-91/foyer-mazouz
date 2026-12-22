@@ -227,7 +227,7 @@ details.sec:not([open])>summary h2::after{transform:rotate(-90deg)}details.sec:n
 .drow .t{flex:1;min-width:0}.catsel{margin:4px 0 0;padding:3px 6px;font-size:12.5px;max-width:200px}.dsrc{opacity:.35}.dbefore{box-shadow:0 -3px 0 var(--teal)}.dempty{text-align:center;margin:6px}
 .dghost{position:fixed;z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:rotate(1deg)}
 .whos{display:flex;flex-wrap:wrap;gap:5px}.who{border:0;font:inherit;cursor:default}.who.in{background:#e3f5e7;color:#1b5e20}.who.outr{background:#fde3e3;color:#b71c1c;cursor:pointer;flex-wrap:wrap}.who .tip{display:block;flex-basis:100%;font-size:12px;font-weight:500;color:#7f1d1d;margin:2px 0 0}
-.acts2{margin-top:8px;gap:8px}.acts2 .btn{flex:1;padding:9px 6px;font-size:15px}.btn.red{background:#e5484d;color:#fff;border-color:#e5484d}.outsheet{margin:8px 0 0}
+.gbar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.gbar i{display:block;height:100%;background:var(--ok)}.gbar.over i{background:#e5484d}.gday{display:flex;align-items:center;gap:10px}.gday span{white-space:nowrap}.gwk{display:grid;grid-template-columns:42px 1fr 110px;align-items:center;gap:8px;font-size:14px}.gkid{margin:4px 0 12px}.gchk{display:flex;gap:8px;align-items:center;margin:6px 0}.gtab{width:100%;border-collapse:collapse;margin:8px 0}.gtab td,.gtab th{padding:2px;font-size:13px;text-align:left}.gtab .inp{margin:0;padding:6px;min-width:0;width:100%}.btn.dim{opacity:.55}.acts2{margin-top:8px;gap:8px}.acts2 .btn{flex:1;padding:9px 6px;font-size:15px}.btn.red{background:#e5484d;color:#fff;border-color:#e5484d}.outsheet{margin:8px 0 0}
 .tlist{display:flex;flex-direction:column;gap:4px}.tlist .tile{display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:0}.tlist .tile .tt{flex:1;min-width:0;margin:0}.tlist .tile>.mute{display:none}.tlist .tile .tb{margin:0;display:flex;gap:4px;flex:none}.tlist .tile .tb .btn{padding:3px 8px!important}
 .infd{background:var(--card);border-radius:12px;margin-bottom:6px}.infd>summary{list-style:none;display:flex;gap:8px;align-items:center;padding:9px 12px;cursor:pointer}.infd>summary::-webkit-details-marker{display:none}.infd>summary b{flex:1}.infd>summary::after{content:"▸";color:var(--mute)}.infd[open]>summary::after{content:"▾"}.infb{padding:0 12px 10px 40px;font-size:15px}.infb .acts{margin-top:6px}
 .row.pick{border-left:6px solid #f5a623;background:#fff8e6}
@@ -277,7 +277,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${fs(f)} / ${fp(G)}</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${fs(G-f)}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -296,10 +296,10 @@ const opt=(x,sel)=>`<option value="${esc(x)}"${sel?" selected":""}>${nm(x)}</opt
 async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket"),q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),q("bud_trash"),q("picks").order("created_at")])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket"),q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),q("bud_trash"),q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString())])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks"].forEach((n,i)=>D[n]=r[i].data||[]);D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred"].forEach((n,i)=>D[n]=r[i].data||[]);D.gameErr=!!r[42].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
@@ -1132,6 +1132,7 @@ function planView(m){
   let v=`<h2>🗓️ L’emploi du temps de la famille</h2>`+schFamily();
   if(schEdit)v+=`<div class="box editbox"><div class="hd2"><b style="flex:1">✏️ Modification en cours</b><button class="btn sm" data-schedit="0">✅ Terminé</button></div>${schGrid(m)}</div>`;
   else v+=`<button class="btn ghost" data-schedit="1" style="width:100%;margin-top:14px">✏️ Modifier mon emploi du temps</button>`;
+  v+=gPlanBox();
   return v;
 }
 document.addEventListener("pointerdown",e=>{if(!schEdit)return;const c=e.target.closest&&e.target.closest("#sgrid .sc");if(!c)return;e.preventDefault();hold(true);sg={a:+c.dataset.c,b:+c.dataset.c,moved:false};schMark(sg.a,sg.b)});
@@ -1648,13 +1649,14 @@ function whoBox(m){
     const b=backOf(n),tip=whoTip===n;
     return`<button class="who outr" data-whotip="${esc(n)}">${avatarOf(n)} ${nm(n)}${tip?`<small class="tip">${o.what&&o.what!=="Sortie"?esc(o.what)+" · ":""}depuis ${hhmm(o.leave_at)}${b?` · rentre vers ${minTxt(b.t)} (${inTxt(b.t)})${b.src}`:" · retour inconnu"}</small>`:""}</button>`};
   let v=`<div class="whobox"><div class="whos">${L.map(chip).join("")}</div>`;
-  v+=`<div class="line acts2">${mo?`<button class="btn sun" data-home="${mo.id}">🏠 Je suis rentré(e)</button>`:`<button class="btn sun" data-outsheet="1">🚪 Je sors</button>`}<button class="btn red" data-msgnew="faire">🛠️ Signaler</button></div>`;
+  v+=`<div class="line acts2">${mo?`<button class="btn sun" data-home="${mo.id}">🏠 Je suis rentré(e)</button>`:`<button class="btn sun" data-outsheet="1">🚪 Je sors</button>`}${gBtn(m)}<button class="btn red" data-msgnew="faire">🛠️ Signaler</button></div>`;
   if(outSheet&&!mo){
     const home=L.filter(n=>n!==m&&!outOf(n));
     v+=`<form id="fout2" class="box outsheet"><b>🚪 Je sors</b>${home.length?`<div class="mute" style="margin:6px 0 2px">Avec qui ?</div><div class="chips wrap">${home.map(n=>`<button type="button" data-outw="${esc(n)}" aria-pressed="${outWith.has(n)}">${avatarOf(n)} ${esc(dn(n))}</button>`).join("")}</div>`:""}
     <div class="line"><input class="inp" id="o2what" placeholder="Où ? (facultatif)" autocomplete="off"><input class="inp" id="o2back" type="time" aria-label="Retour prévu" style="max-width:120px"></div>
     <div class="line"><button type="button" class="btn ghost" data-outsheet="0">Annuler</button><button class="btn sun" style="flex:1">🚪 Partir${outWith.size?` à ${outWith.size+1}`:""}</button></div></form>`;
   }
+  v+=gSheetHtml(m);
   return v+`</div>`;
 }
 async function outGo(){
@@ -1708,6 +1710,164 @@ async function pickDone(id){
 const DEF_SHOPS=["Lidl","Netto","Le Turc","Auchan","Boulangerie","PizzaDiNapoli","PizzaHut","Bosphore","SpiceVillage","100%Crousti","DominosPizza","AsianTime"];
 const shopList=()=>Array.isArray(D.set.shops)&&D.set.shops.length?D.set.shops:DEF_SHOPS;
 const shopSel=()=>`<select class="inp" id="bshop" aria-label="Magasin ou resto"><option value="">🏪 Magasin ou resto…</option>${shopList().map(s=>`<option>${esc(s)}</option>`).join("")}<option value="__add">＋ Ajouter un magasin…</option></select>`;
+// ---------- Lot 16 : 🎮 Je joue (temps de jeu)
+const GDEF={on:true,kids:["Dalys"],timer:true,days:{"0":{q:0,s:"16:30",e:"20:00"},"1":{q:0,s:"16:30",e:"20:00"},"2":{q:120,s:"13:00",e:"20:00"},"3":{q:0,s:"16:30",e:"20:00"},"4":{q:120,s:"16:30",e:"23:30"},"5":{q:180,s:"09:00",e:"24:00"},"6":{q:180,s:"09:00",e:"19:00"}},vac:{q:180,s:"09:00",e:"24:00"},pauses:[["12:00","13:00"],["19:30","20:30"]],rate:{pts:10,min:15},cap:90,bonus0:false,checks:{tasks:true,routines:true,room:true}};
+const GS=()=>{const g=D.set.game||{};return{...GDEF,...g,rate:{...GDEF.rate,...(g.rate||{})},checks:{...GDEF.checks,...(g.checks||{})},days:{...GDEF.days,...(g.days||{})},vac:{...GDEF.vac,...(g.vac||{})},pauses:Array.isArray(g.pauses)?g.pauses:GDEF.pauses,kids:Array.isArray(g.kids)?g.kids:GDEF.kids}};
+const gOn=()=>!D.gameErr&&GS().on!==false;
+const gKid=n=>gOn()&&GS().kids.includes(n);
+const GWD=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const gWd=k=>(new Date(k+"T12:00").getDay()+6)%7;
+const gCfg=k=>vacOf(k)?GS().vac:(GS().days[String(gWd(k))]||{q:0,s:"09:00",e:"20:00"});
+const gM=t=>!t?0:(t==="24:00"||t==="00:00")?1440:atMin(t);
+const gT=x=>x>=1440?"minuit":minTxt(x);
+const durTxt=n=>{n=Math.max(0,Math.round(n));return n>=60?`${Math.floor(n/60)} h${n%60?String(n%60).padStart(2,"0"):""}`:`${n} min`};
+const gSessOf=(n,k)=>(D.gsess||[]).filter(s=>s.member===n&&dayKey(s.start_at)===(k||today()));
+const gEndMs=s=>Math.min(s.end_at?+new Date(s.end_at):Date.now(),+new Date(s.planned_end));
+const gDur=s=>Math.max(0,Math.round((gEndMs(s)-new Date(s.start_at))/60000));
+const gPlayed=(n,k)=>gSessOf(n,k).reduce((a,s)=>a+gDur(s),0);
+const gRun=n=>(D.gsess||[]).find(s=>s.member===n&&!s.end_at&&+new Date(s.planned_end)>Date.now());
+const gBonus=(n,k)=>(D.gred||[]).filter(r=>r.member===n&&dayKey(r.created_at)===(k||today())).reduce((a,r)=>a+(+((String(r.reward).match(/\+(\d+) min/)||[])[1])||0),0);
+const gBl=(n,k)=>(D.gblk||[]).filter(b=>(!b.member||b.member===n)&&(b.kind==="ban"?k>=b.day&&k<=(b.day_end||b.day):b.weekly?k>=b.day&&gWd(k)===gWd(b.day):b.day===k));
+const gPlus=(n,k)=>gBl(n,k).filter(b=>b.kind==="plus").reduce((a,b)=>a+(+b.minutes||0),0);
+const gBan=(n,k)=>gBl(n,k).find(b=>b.kind==="ban");
+const gCanBonus=k=>(+gCfg(k).q||0)>0||GS().bonus0;
+const gAllowed=(n,k)=>{k=k||today();if(gBan(n,k))return 0;return(+gCfg(k).q||0)+(gCanBonus(k)?gBonus(n,k):0)+gPlus(n,k)};
+function gStops(n,k){const L=GS().pauses.filter(p=>p&&p[0]&&p[1]).map(([a,b])=>[gM(a),gM(b),"⏸️ Pause repas"]);
+  gBl(n,k).filter(b=>b.kind==="block").forEach(b=>L.push(b.start_t?[gM(b.start_t),gM(b.end_t||"24:00"),"🚫 "+(b.label||"Bloqué")]:[0,1440,"🚫 "+(b.label||"Bloqué")]));return L}
+function gState(n){
+  const k=today(),c=gCfg(k),g=GS(),t=nowMin(),al=gAllowed(n,k),pl=gPlayed(n,k),rem=al-pl,s=gM(c.s),e=gM(c.e),ban=gBan(n,k),St=gStops(n,k);
+  let why="";
+  if(!gOn())why="Jeu désactivé";
+  else if(ban)why=`🔒 Privé de jeu${ban.day_end&&ban.day_end>k?` jusqu’au ${fmtShort(ban.day_end)}`:" aujourd’hui"}${ban.label?" · "+ban.label:""}`;
+  else if(al<=0)why=`Pas de jeu aujourd’hui${!gCanBonus(k)?"":" (échange tes points ⭐ contre du temps)"}`;
+  else if(rem<=0)why="⌛ Temps de jeu du jour terminé";
+  else if(t<s)why=`⏰ Jeu possible à partir de ${gT(s)}`;
+  else if(t>=e)why=`🌙 Couvre-feu (${gT(e)})`;
+  else{const st=St.find(([a,b])=>t>=a&&t<b);if(st)why=`${st[2]} jusqu’à ${gT(st[1])}`}
+  if(!why&&g.checks.tasks&&!D.lot5Err){const A=D.assigns.filter(a=>a.to_member===n&&(!a.due||a.due<=k));if(A.length)why=`📋 Finis d’abord : ${A.slice(0,2).map(a=>a.task_name).join(", ")}${A.length>2?"…":""}`}
+  if(!why&&g.checks.routines&&!D.routErr){const L=rList(n).filter(r=>r.moment!=="coucher"&&rDue(r)&&!rDoneT(r));if(L.length)why=`🔁 Finis d’abord tes routines (${L.length} à faire)`}
+  const nx=Math.min(t+Math.max(rem,0),e,...St.map(x=>x[0]).filter(a=>a>t));
+  return{ok:!why,why,al,pl,rem,end:nx,len:nx-t,c};
+}
+const gIso=x=>{const d=new Date();d.setHours(0,0,0,0);d.setMinutes(x);return d.toISOString()};
+const gLeft=s=>Math.max(0,Math.ceil((+new Date(s.planned_end)-Date.now())/60000));
+const gBar=(pl,al)=>`<div class="gbar${pl>al?" over":""}"><i style="width:${al>0?Math.min(100,Math.round(pl/al*100)):pl>0?100:0}%"></i></div>`;
+let gSheet=false;
+function gBtn(m){
+  if(!gKid(m))return"";const r=gRun(m);
+  if(r)return`<button class="btn" data-gstop="${r.id}">⏹️ J’arrête · <span data-gcd="${r.planned_end}">${durTxt(gLeft(r))}</span></button>`;
+  const st=gState(m);return`<button class="btn${st.ok?"":" dim"}" data-gsheet="1">🎮 Je joue</button>`;
+}
+function gSheetHtml(m){
+  if(!gSheet||!gKid(m)||gRun(m))return"";const st=gState(m),g=GS();if(!st.ok)return"";
+  return`<form id="fgame" class="box outsheet"><b>🎮 Je joue</b><p class="mute" style="margin:4px 0">Tu peux jouer <b>${durTxt(st.len)}</b> (jusqu’à ${gT(st.end)}). Il te reste ${durTxt(st.rem)} aujourd’hui.</p>${g.checks.room?`<label class="gchk"><input type="checkbox" id="groom"> 🛏️ J’ai rangé ma chambre</label>`:""}${g.checks.routines?`<label class="gchk"><input type="checkbox" id="grout"> 🔁 Mes routines sont faites</label>`:""}<p class="mute" style="margin:4px 0">Papa et Maman vont vérifier 👀</p><div class="line"><button type="button" class="btn ghost" data-gsheet="0">Annuler</button><button class="btn" style="flex:1">🎮 C’est parti</button></div></form>`;
+}
+async function gStart(){
+  const n=me.member,st=gState(n),g=GS();if(!st.ok){toast(st.why);gSheet=false;render();return}
+  const room=g.checks.room?!!($("groom")&&$("groom").checked):null,rou=g.checks.routines?!!($("grout")&&$("grout").checked):null;
+  if(room===false||rou===false){toast("Coche d’abord ce qui est fait 😉");return}
+  await db(sb.from("game_sessions").insert({member:n,planned_end:gIso(st.end),room,routines:rou}));
+  gSheet=false;toast(`🎮 Bon jeu ! Fin à ${gT(st.end)}`);gTimer(st.len);load();
+}
+function gTimer(min){if(!GS().timer||!(min>0))return;try{location.href=`shortcuts://run-shortcut?name=${encodeURIComponent("Jeu "+me.member)}&input=text&text=${Math.round(min)}`}catch(_){}}
+async function gStopS(id){await db(sb.from("game_sessions").update({end_at:now(),stopped_by:me.member}).eq("id",id));toast("⏹️ Jeu arrêté");load()}
+async function gBuy(n){
+  const g=GS(),k=today(),p=+g.rate.pts||10,mn=+g.rate.min||15,cap=+g.cap||90,b=gBonus(n,k);
+  if(!gCanBonus(k)){toast("Pas d’échange aujourd’hui");return}
+  if(b+mn>cap){toast(`Maximum ${durTxt(cap)} de bonus par jour`);return}
+  if(bal(n)<p){toast(`Il faut ${fp(p)}`);return}
+  if(!confirm(`Échanger ${fp(p)} contre ${mn} min de jeu ?`))return;
+  await db(sb.from("redemptions").insert({member:n,reward:`🎮 +${mn} min de jeu`,cost:p,status:"ok",decided_by:n}));
+  D.gred=[...(D.gred||[]),{member:n,reward:`🎮 +${mn} min`,created_at:now()}];
+  const r=gRun(n);if(r){const st=gState(n);await db(sb.from("game_sessions").update({planned_end:gIso(Math.max(st.end,nowMin()+1))}).eq("id",r.id))}
+  toast(`⭐ +${mn} min de jeu`);load();
+}
+async function gPlus15(n){
+  await db(sb.from("game_blocks").insert({member:n,kind:"plus",day:today(),minutes:15,label:`＋15 min (${dn(me.member)})`,created_by:me.member}));
+  const r=gRun(n);if(r)await db(sb.from("game_sessions").update({planned_end:new Date(+new Date(r.planned_end)+15*60000).toISOString()}).eq("id",r.id));
+  toast(`➕ 15 min pour ${dn(n)}`);load();
+}
+function gWeek(n){
+  const t=today(),mon=dPlus(t,-gWd(t));let tot=0,days=0,over=0,rows="";
+  for(let i=0;i<7;i++){const k=dPlus(mon,i);if(k>t)break;const pl=gPlayed(n,k),al=gAllowed(n,k);tot+=pl;days++;if(pl>al+2)over++;
+    rows+=`<div class="gwk"><span>${GWD[i].slice(0,3)}${k===t?" •":""}</span>${gBar(pl,al)}<span>${durTxt(pl)}<small class="mute"> / ${durTxt(al)}</small></span></div>`}
+  let prev=0;for(let i=1;i<=7;i++)prev+=gPlayed(n,dPlus(mon,-i));
+  const S=(D.gsess||[]).filter(s=>s.member===n&&dayKey(s.start_at)>=mon),auto=S.filter(s=>s.auto).length,ref=S.filter(s=>s.check_status==="refus").length;
+  let streak=0;for(let i=1;i<=30;i++){const k=dPlus(t,-i);if(gPlayed(n,k)>gAllowed(n,k)+2||(D.gsess||[]).some(s=>s.member===n&&dayKey(s.start_at)===k&&s.check_status==="refus"))break;streak++}
+  return`${rows}<p class="mute" style="margin:8px 0 0">Semaine : <b>${durTxt(tot)}</b> · moyenne ${durTxt(days?tot/days:0)}/jour · semaine dernière ${durTxt(prev)}<br>${over?`⚠️ ${over} jour${over>1?"s":""} dépassé${over>1?"s":""} · `:""}⏰ ${auto} arrêt${auto>1?"s":""} auto · ❌ ${ref} refus${streak?` · 🏆 ${streak} jour${streak>1?"s":""} de suite sans dépasser`:""}</p>`;
+}
+function gToday(n){
+  const st=gState(n),r=gRun(n);
+  return`<div class="gday">${gBar(st.pl,st.al)}<span>${durTxt(st.pl)} joué / ${durTxt(st.al)}${gBonus(n,today())?` <small class="mute">(dont ⭐ ${durTxt(gBonus(n,today()))} bonus)</small>`:""}</span></div>${r?"":`<p class="mute" style="margin:2px 0">${st.ok?`✅ Peut jouer ${durTxt(st.len)} (jusqu’à ${gT(st.end)})`:st.why}</p>`}`;
+}
+function gKidBox(m){
+  if(!gKid(m))return"";const g=GS(),k=today(),r=gRun(m);
+  let v=gToday(m);
+  if(r)v+=`<div class="row kt"><span class="ic">🎮</span><div class="t"><b>En train de jouer</b><span class="mute">reste <span data-gcd="${r.planned_end}">${durTxt(gLeft(r))}</span> · fin à ${hhmm(r.planned_end)}</span></div>${g.timer?`<button class="btn ghost sm" data-gtimer="${gLeft(r)}" aria-label="Relancer le minuteur">⏱️</button>`:""}</div>`;
+  if(gCanBonus(k)&&!gBan(m,k))v+=`<button class="btn ghost" data-gbuy="${esc(m)}" style="width:100%;margin-top:6px">⭐ Échanger ${fp(+g.rate.pts||10)} → +${+g.rate.min||15} min${gBonus(m,k)?` (déjà ${durTxt(gBonus(m,k))} / ${durTxt(+g.cap||90)})`:""}</button>`;
+  v+=`<details class="more"><summary>📊 Ma semaine</summary>${gWeek(m)}</details>`;
+  return sec("game","🎮 Mon temps de jeu",v);
+}
+function gParentBox(){
+  if(!gOn()||!me.is_parent)return"";const g=GS();let v="";
+  g.kids.forEach(n=>{const r=gRun(n);
+    v+=`<div class="gkid"><b>${avatarOf(n)} ${nm(n)}</b>`;
+    if(r){v+=`<div class="row kt${r.check_status==="attente"?" val":""}"><span class="ic">🎮</span><div class="t"><b>Joue · reste <span data-gcd="${r.planned_end}">${durTxt(gLeft(r))}</span></b><span class="mute">depuis ${hhmm(r.start_at)} · fin ${hhmm(r.planned_end)}<br>🛏️ chambre ${r.room?"✓":r.room===false?"✗":"—"} · 🔁 routines ${r.routines?"✓":r.routines===false?"✗":"—"}${r.check_status==="ok"?" · ✅ vérifié":""}</span></div></div>`;
+      v+=`<div class="line acts2">${r.check_status==="attente"?`<button class="btn" data-gok="${r.id}">✅ OK</button><button class="btn red" data-gko="${r.id}">❌ Pas rangé</button>`:""}<button class="btn ghost" data-gplus="${esc(n)}">＋15 min</button><button class="btn ghost" data-gstop="${r.id}">⏹️ Stop</button></div>`}
+    v+=gToday(n);
+    if(!r)v+=`<button class="btn ghost sm" data-gplus="${esc(n)}">＋15 min aujourd’hui</button>`;
+    v+=`<details class="more"><summary>📊 Suivi de la semaine</summary>${gWeek(n)}</details></div>`});
+  v+=`<details class="more"${openT.has("gset")?" open":""} data-todo="gset"><summary>⚙️ Réglages du jeu</summary>${gSetForm()}</details>`;
+  const n=g.kids.filter(k=>gRun(k)).length;
+  return sec("game","🎮 Temps de jeu",v,n);
+}
+const gH=q=>String(Math.round((+q||0)/60*100)/100).replace(".",",");
+const gTi=t=>t==="24:00"?"00:00":(t||"");
+function gSetForm(){
+  const g=GS(),row=(lab,key,c)=>`<tr><td>${lab}</td><td><input class="inp sm" data-gq="${key}" value="${gH(c.q)}" inputmode="decimal" aria-label="Heures ${lab}"></td><td><input class="inp sm" type="time" data-gs="${key}" value="${gTi(c.s)}" aria-label="Début ${lab}"></td><td><input class="inp sm" type="time" data-ge="${key}" value="${gTi(c.e)}" aria-label="Fin ${lab}"></td></tr>`;
+  const cb=(id,on,l)=>`<label class="gchk"><input type="checkbox" id="${id}"${on?" checked":""}> ${l}</label>`;
+  return`<form id="fgset">${cb("gon",g.on!==false,"🎮 Contrôle du jeu activé")}
+  <label class="mute">Joueurs (séparés par des virgules)<input class="inp" id="gkids" value="${esc(g.kids.join(", "))}"></label>
+  <table class="gtab"><tr><th></th><th>Heures</th><th>Début</th><th>Fin</th></tr>${GWD.map((l,i)=>row(l,String(i),g.days[String(i)]||{q:0,s:"09:00",e:"20:00"})).join("")}${row("🏖️ Vacances","vac",g.vac)}</table>
+  <p class="mute" style="margin:2px 0 8px">Fin 00:00 = minuit · 1,5 = 1 h 30</p>
+  <label class="mute">Pauses sans jeu (tous les jours)<input class="inp" id="gpause" value="${esc(g.pauses.map(p=>p.join("-")).join(", "))}" placeholder="12:00-13:00, 19:30-20:30"></label>
+  <div class="line"><label class="mute" style="flex:1">Points<input class="inp" id="grp" type="number" min="1" value="${+g.rate.pts||10}"></label><label class="mute" style="flex:1">= minutes<input class="inp" id="grm" type="number" min="1" value="${+g.rate.min||15}"></label><label class="mute" style="flex:1">Bonus max/jour (min)<input class="inp" id="gcap" type="number" min="0" value="${+g.cap||0}"></label></div>
+  ${cb("gb0",g.bonus0,"⭐ Bonus utilisable les jours sans jeu")}
+  ${cb("gct",g.checks.tasks,"📋 Bloquer si tâches assignées pas faites")}
+  ${cb("gcr",g.checks.routines,"🔁 Bloquer si routines pas faites")}
+  ${cb("gcc",g.checks.room,"🛏️ Demander « chambre rangée »")}
+  ${cb("gtim",g.timer,"⏱️ Lancer le minuteur de l’iPhone")}
+  <button class="btn" style="width:100%">Enregistrer</button></form>
+  <details class="more"><summary>📱 Créer le minuteur sur l’iPhone (une fois)</summary><ol class="mute" style="padding-left:18px;margin:6px 0">
+  <li>Sur l’iPhone du joueur, ouvrir l’app <b>Raccourcis</b> → <b>＋</b>.</li>
+  <li>Ajouter l’action <b>Démarrer le minuteur</b>.</li>
+  <li>Toucher la durée → <b>Entrée du raccourci</b> ; unité : <b>minutes</b>.</li>
+  <li>Si l’app demande d’où vient l’entrée : <b>Texte</b>.</li>
+  <li>Nommer le raccourci exactement : <b>Jeu ${esc(g.kids[0]||"Dalys")}</b>.</li>
+  <li>Au 1er « Je joue », accepter « Ouvrir dans Raccourcis » et « Toujours autoriser ».</li></ol></details>`;
+}
+async function gSetSave(){
+  const g=GS(),num=x=>{const n=parseFloat(String(x||"0").replace(",","."));return n>0?Math.round(n*60):0},tv=x=>!x||x==="00:00"?"24:00":x;
+  const days={};for(let i=0;i<7;i++){const k=String(i);days[k]={q:num(document.querySelector(`[data-gq="${k}"]`).value),s:document.querySelector(`[data-gs="${k}"]`).value||"09:00",e:tv(document.querySelector(`[data-ge="${k}"]`).value)}}
+  const vac={q:num(document.querySelector(`[data-gq="vac"]`).value),s:document.querySelector(`[data-gs="vac"]`).value||"09:00",e:tv(document.querySelector(`[data-ge="vac"]`).value)};
+  const pauses=$("gpause").value.split(/[,;]/).map(x=>x.trim().match(/^(\d{1,2}[:h]\d{2})\s*[-–à]\s*(\d{1,2}[:h]\d{2})$/)).filter(Boolean).map(a=>[a[1],a[2]].map(t=>t.replace("h",":").padStart(5,"0")));
+  const kids=$("gkids").value.split(",").map(x=>x.trim()).filter(Boolean).map(x=>(ALLM().find(n=>n.toLowerCase()===x.toLowerCase())||x));
+  await saveSet({game:{...g,on:$("gon").checked,kids,days,vac,pauses,rate:{pts:Math.max(1,+$("grp").value||10),min:Math.max(1,+$("grm").value||15)},cap:Math.max(0,+$("gcap").value||0),bonus0:$("gb0").checked,checks:{tasks:$("gct").checked,routines:$("gcr").checked,room:$("gcc").checked},timer:$("gtim").checked}});
+  toast("🎮 Réglages enregistrés");
+}
+// 📅 Planning : blocages, temps en plus, privé de jeu
+function gPlanBox(){
+  if(D.gameErr||!gOn())return"";const g=GS(),t=today();
+  const L=(D.gblk||[]).filter(b=>b.weekly||(b.day_end||b.day)>=t).sort((a,b)=>(a.day<b.day?-1:1));
+  const who=b=>b.member?dn(b.member):g.kids.map(dn).join(", ");
+  const txt=b=>b.kind==="ban"?`🔒 Privé de jeu ${b.day_end&&b.day_end!==b.day?`du ${fmtShort(b.day)} au ${fmtShort(b.day_end)}`:`le ${fmtShort(b.day)}`}`:b.kind==="plus"?`➕ ${durTxt(b.minutes)} en plus le ${fmtShort(b.day)}`:`🚫 ${b.weekly?`Chaque ${GWD[gWd(b.day)].toLowerCase()}`:`Le ${fmtShort(b.day)}`} ${b.start_t?`${b.start_t}-${b.end_t==="24:00"?"minuit":b.end_t}`:"toute la journée"}`;
+  let v=L.map(b=>R("",txt(b),`${esc(b.label||"")}${b.label?" · ":""}${esc(who(b))}`,me.is_parent?`<button class="btn ghost sm" data-gbdel="${b.id}" aria-label="Supprimer">🗑️</button>`:"")).join("")||`<p class="mute">Aucun blocage prévu.</p>`;
+  if(me.is_parent){const ws=g.kids.length>1?`<select class="inp" id="gbw"><option value="">Tous</option>${g.kids.map(k=>`<option value="${esc(k)}">${esc(dn(k))}</option>`).join("")}</select>`:"";
+    v+=`<details class="more"><summary>🚫 Bloquer le jeu</summary><form id="fgblk">${ws}<label class="mute">Date${dpField("gbd",t)}</label><div class="line"><label class="mute" style="flex:1">De<input class="inp" type="time" id="gbs"></label><label class="mute" style="flex:1">À<input class="inp" type="time" id="gbe"></label></div><p class="mute" style="margin:0">Heures vides = toute la journée</p><input class="inp" id="gbl" placeholder="Motif : devoirs, sortie…" autocomplete="off"><label class="gchk"><input type="checkbox" id="gbwk"> 🔁 Chaque semaine</label><button class="btn" style="width:100%">Bloquer</button></form></details>
+    <details class="more"><summary>➕ Temps en plus</summary><form id="fgplus">${ws.replace('id="gbw"','id="gpw"')}<label class="mute">Date${dpField("gpd",t)}</label><div class="line"><label class="mute" style="flex:1">Minutes<input class="inp" type="number" id="gpm" min="5" step="5" value="60"></label><input class="inp" id="gpl" placeholder="Motif : anniversaire…" autocomplete="off" style="flex:2"></div><button class="btn" style="width:100%">Ajouter</button></form></details>
+    <details class="more"><summary>🔒 Privé de jeu</summary><form id="fgban">${ws.replace('id="gbw"','id="gnw"')}<div class="line"><label class="mute" style="flex:1">Jours<input class="inp" type="number" id="gnd" min="1" value="1"></label><input class="inp" id="gnl" placeholder="Motif" autocomplete="off" style="flex:2"></div><p class="mute" style="margin:0">À partir d’aujourd’hui</p><button class="btn red" style="width:100%">Priver de jeu</button></form></details>`}
+  return`<h2>🎮 Jeu : blocages</h2>`+v;
+}
 // ---------- Lot 10 : vacances scolaires, jours fériés, pauses
 const dPlus=(k,n)=>{const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return dayKey(d)};
 const vacOf=k=>(D.vac||[]).filter(v=>k>=v.start_day&&k<=v.end_day).sort((a,b)=>(a.kind==="ferie")-(b.kind==="ferie"))[0]||null;
@@ -1900,6 +2060,7 @@ function render(){
     v+=approvals(m);
     v+=vacBanner();
     v+=whoBox(m);
+    v+=me.is_parent?gParentBox():gKidBox(m);
     v+=alertsBox(m);
     v+=msgBox(m);
     v+=routinesBox(m);
@@ -2053,6 +2214,15 @@ document.addEventListener("click",async e=>{
     else if(d.loanback){await db(sb.from("loans").update({back_at:now()}).eq("id",d.loanback));toast("Noté comme rendu ✓");load()}
     else if(d.mfill){await menuFill()}
     // Lot 15
+    // Lot 16
+    else if(d.gsheet!==undefined){if(d.gsheet==="1"){const st=gState(m);if(!st.ok){toast(st.why);return}gSheet=true;outSheet=false}else gSheet=false;render()}
+    else if(d.gstop){b.disabled=true;await gStopS(d.gstop)}
+    else if(d.gok){await db(sb.from("game_sessions").update({check_status:"ok"}).eq("id",d.gok));toast("✅ Vérifié");load()}
+    else if(d.gko){if(confirm("Arrêter le jeu : chambre ou routines pas faites ?")){await db(sb.from("game_sessions").update({check_status:"refus",end_at:now(),stopped_by:m}).eq("id",d.gko));toast("❌ Jeu arrêté, il est prévenu");load()}}
+    else if(d.gplus){b.disabled=true;await gPlus15(d.gplus)}
+    else if(d.gbuy){b.disabled=true;await gBuy(d.gbuy)}
+    else if(d.gtimer){gTimer(+d.gtimer)}
+    else if(d.gbdel){if(confirm("Supprimer ce blocage ?")){await db(sb.from("game_blocks").delete().eq("id",d.gbdel));load()}}
     else if(d.whotip){whoTip=whoTip===d.whotip?null:d.whotip;render()}
     else if(d.outsheet!==undefined){outSheet=d.outsheet==="1";outWith=new Set();render()}
     else if(d.outw){outWith.has(d.outw)?outWith.delete(d.outw):outWith.add(d.outw);render()}
@@ -2219,6 +2389,11 @@ document.addEventListener("submit",async e=>{
     else if(id==="fteam"&&me){const g=parseInt($("tgoal").value,10)||null;await db(sb.from("settings").update({team_goal:g,team_reward:$("treward").value.trim()||null}).eq("id",1));toast(g?"Défi enregistré 🤝":"Défi retiré");document.activeElement.blur();load()}
     else if(id==="froutine"&&me){await routineAdd()}
     else if(id==="fout2"&&me){await outGo()}
+    else if(id==="fgame"&&me){await gStart()}
+    else if(id==="fgset"&&me){await gSetSave()}
+    else if(id==="fgblk"&&me){const a=$("gbs").value,z=$("gbe").value;await db(sb.from("game_blocks").insert({member:($("gbw")&&$("gbw").value)||null,kind:"block",day:$("gbd").value||today(),weekly:$("gbwk").checked,start_t:a||null,end_t:a?(z||"24:00"):null,label:$("gbl").value.trim()||null,created_by:me.member}));toast("🚫 Jeu bloqué");load()}
+    else if(id==="fgplus"&&me){const n=parseInt($("gpm").value,10);if(n>0){await db(sb.from("game_blocks").insert({member:($("gpw")&&$("gpw").value)||null,kind:"plus",day:$("gpd").value||today(),minutes:n,label:$("gpl").value.trim()||null,created_by:me.member}));toast("➕ Temps ajouté");load()}}
+    else if(id==="fgban"&&me){const n=Math.max(1,parseInt($("gnd").value,10)||1),w=($("gnw")&&$("gnw").value)||null,t=today();await db(sb.from("game_blocks").insert({member:w,kind:"ban",day:t,day_end:dPlus(t,n-1),label:$("gnl").value.trim()||null,created_by:me.member}));const L=(w?[w]:GS().kids).map(gRun).filter(Boolean);for(const r of L)await db(sb.from("game_sessions").update({end_at:now(),stopped_by:me.member}).eq("id",r.id));toast("🔒 Privé de jeu");load()}
     else if(id==="fpick"&&me){const t=$("pkt").value.trim();if(t){await db(sb.from("picks").insert({title:t,icon:$("pkic").value.trim()||"🙋",points:Math.max(0,parseInt($("pkp").value,10)||0),due:$("pkd").value||null,created_by:me.member}));toast("🙋 Tâche publiée");load()}}
     else if(id==="ftcat"&&me){const n=$("tcatname").value.trim();if(n){await saveSet({task_cats:[...taskCats(),{id:"c"+Date.now().toString(36),icon:$("tcaticon").value.trim()||"📁",name:n}]});toast("Catégorie ajoutée ✓")}}
     else if(id==="fmach"&&me){const n=$("mname").value.trim();if(n){const idm="mx"+Date.now().toString(36);await saveSet({machines_add:[...(D.set.machines_add||[]),{id:idm,n,ic:$("mic").value.trim()||"🧺",end:$("mend").value.trim()||"J’ai rangé",s:1,e:3}],machines_cat:{...(D.set.machines_cat||{}),[idm]:$("mcat0").value}});toast(`Machine ajoutée : ${n}`)}}
@@ -2261,6 +2436,7 @@ async function start(){
     render();if(f)setTimeout(()=>favRun(f,true),400)}catch(e){console.warn("lien",e);render()}
   await pushCheck();render();
 }
+setInterval(()=>{document.querySelectorAll("[data-gcd]").forEach(e=>{const x=Math.max(0,Math.ceil((+new Date(e.dataset.gcd)-Date.now())/60000));e.textContent=durTxt(x)})},10000);
 setInterval(()=>{if(!me)return;D.outs.forEach(o=>{if(!seen.has(o.id)&&new Date(o.leave_at)<=Date.now()){seen.add(o.id);toast(`${dn(o.member)} sort maintenant : ${o.what}`)}});if((tab==="plan"||tab==="lists"||tab==="do")&&!busy())render()},20000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 if(READY||window.DEMO)start();else $("app").innerHTML=`<h1>${APP}</h1><div class="goal"><b>Encore une étape</b><p class="mute">Colle l’adresse et la clé publique de ton projet Supabase en haut du fichier index.html (guide, étape 4), puis remets le fichier en ligne.</p></div>`;
