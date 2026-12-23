@@ -1596,7 +1596,16 @@ function catSections(m,W){
   return v+`<p class="mute">👉 = demander à quelqu’un de la faire. Les courses se font dans l’onglet « Listes »${PM()?` : +${fs(SHOP_PTS)} pour celui qui les fait`:""}.</p>`;
 }
 // Gestion (espace parents)
-const catOpts=sel=>taskCats().map(c=>`<option value="${esc(c.id)}"${c.id===sel?" selected":""}>${c.icon} ${esc(c.name)}</option>`).join("");
+const catOpts=sel=>taskCats().map(c=>`<option value="${esc(c.id)}"${c.id===sel?" selected":""}>${c.icon} ${esc(c.name)}</option>`).join("")+`<option value="__new">＋ Nouvelle catégorie…</option>`;
+// Nouvelle catégorie sans quitter le formulaire (emoji facultatif au début du nom)
+async function catNew(el,back){
+  const t=(prompt("🗂️ Nom de la catégorie\n(tu peux commencer par un emoji, ex. : 🚗 Garage)")||"").trim(),k=t.match(/^(\p{Extended_Pictographic}[\u200d\ufe0f\p{Extended_Pictographic}\p{Emoji_Modifier}]*)\s*(.*)$/u),name=(k?k[2]:t).trim();
+  if(!name){el.value=back;return false}
+  let c=taskCats().find(x=>norm(x.name)===norm(name));
+  if(!c){c={id:"c"+Date.now().toString(36),icon:k?k[1]:"📁",name};const f=$("ftask");if(f)f.classList.add("keep");const L=taskCats(),i=L.findIndex(x=>x.id==="maison");L.splice(i<0?L.length:i,0,c);await db(sb.from("settings").update({task_cats:L}).eq("id",1));D.set.task_cats=L;toast(`Catégorie ajoutée : ${c.icon} ${c.name}`)}
+  if(![...el.options].some(o=>o.value===c.id)){const o=document.createElement("option");o.value=c.id;o.textContent=`${c.icon} ${c.name}`;el.insertBefore(o,el.lastElementChild)}
+  el.value=c.id;return true;
+}
 function catManage(){
   const C=taskCats();
   return`<h2>🗂️ Catégories</h2>${C.map((c,i)=>R(esc(c.icon),esc(c.name),c.id==="perso"?"chacun les coche pour soi":c.id==="mach"?"machines : « Lancée » puis « Rangée »":"",`<div class="acts"><button class="btn ghost sm" data-catren="${esc(c.id)}" aria-label="Renommer ${esc(c.name)}">✏️</button>${i?`<button class="btn ghost sm" data-catup="${esc(c.id)}" aria-label="Monter">⬆️</button>`:""}${DEF_CATS.some(d=>d.id===c.id)?"":`<button class="btn ghost sm" data-catdel="${esc(c.id)}" aria-label="Supprimer ${esc(c.name)}">🗑️</button>`}</div>`)).join("")}
@@ -2006,7 +2015,7 @@ const HELP=[
 ["messages","💬","Envoyer un message","a","message vocal ecrire parler mot","Maison → 💬 Messages",["Touche ＋ pour écrire, ou 🎤 pour un vocal","Choisis pour qui (ou tout le monde)","Quand tu as lu un message : touche OK"],"do||[data-sec=msg]"],
 ["routines","🔁","Mes routines (matin, retour, coucher)","a","routine matin lever coucher dents habiller cartable","Maison → 🔁 Mes routines",["Coche chaque étape quand c’est fait","Les parents valident"],"do||[data-sec=rout]"],
 ["taches","🧹","Faire une tâche et gagner des points","a","points menage corvee aider maison","Onglet 🧹 Tâches",["Fais la tâche","Touche « Fait » à côté","Les points s’ajoutent (parfois avec une photo à valider)"],"taches||"],
-["machines","🧺","Lave-linge, sèche-linge, lave-vaisselle","a","machine lave linge seche vaisselle lancer","Tâches → 🧺 Machines",["Touche la machine quand tu la lances","Quand elle est finie, elle passe dans ⏳ À finir"],"taches||"],
+["machines","🧺","Lave-linge, sèche-linge, lave-vaisselle","a","machine lave linge seche vaisselle lancer","Tâches → 🧺 Linge ou 🍳 Cuisine",["Touche la machine quand tu la lances","Quand elle est finie, elle passe dans ⏳ À finir"],"taches||"],
 ["finir","⏳","À finir : étendre le linge, ranger la vaisselle","a","etendre plier ranger vaisselle linge finir","Tâches → ⏳ À finir",["Une machine est terminée","Touche ✋ (ex. « Linge à étendre »)","Tu gagnes les points"],"taches||[data-sec=wait]"],
 ["prendre","🙋","Tâches à prendre (bonus)","a","bonus points volontaire prendre","Tâches → 🙋 Tâches à prendre",["Enfants : ✋ Je la prends, puis ✓ Fait","Le premier qui la prend l’a","Parents : « ＋ Publier une tâche à prendre »"],"taches||[data-sec=picks]"],
 ["assign","👉","Demander une tâche à quelqu’un","p","assigner demander confier enfant","Tâches → bouton 👉 à côté d’une tâche",["Touche 👉 à côté de la tâche","Choisis qui et pour quand","L’enfant la voit dans « À faire pour toi »"],"taches||"],
@@ -2345,14 +2354,14 @@ function parentPanel(m){
   let v=`<h2 style="margin-top:34px;padding-top:18px;border-top:2px solid var(--line)">👨‍👩‍👧 Espace parents</h2>${parentExtras()}${l20Panel()}${vacManage()}${routinesManage()}${eurSettings()}${D.famErr?"":`<h2>📅 Agenda Google</h2>`+agendaView(m).rest}${PM()?`<h2>Donner ou retirer des points</h2><form id="fbonus"><select class="inp" id="bwho" aria-label="À qui">${MEMBERS.map(x=>opt(x)).join("")}</select><div class="line"><input class="inp" id="bpts" type="number" inputmode="numeric" placeholder="2 ou -2" aria-label="Points (négatif pour retirer)" style="max-width:110px" required><input class="inp" id="bwhy" placeholder="Pourquoi ?" autocomplete="off" required></div><button class="btn" style="width:100%">Valider</button></form>`:""}`;
   if(D.tasksErr)return v+`<h2>Les tâches</h2><div class="row wait"><div class="t">Pour modifier les tâches, lance d’abord le fichier <b>4_taches.sql</b> dans Supabase (SQL Editor).</div></div><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   v+=catManage()+taskManage();
-  v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Catégorie">${catOpts("maison").replace(/<option value="mach"[^<]*<\/option>/,"")}</select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label>${D.lot4Err?"":`<br><label class="mute"><input type="checkbox" id="tval"> 📷 Validation par un parent (photo)</label>`}<button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
+  v+=`<h2>Ajouter une tâche</h2><form id="ftask"><div class="line"><input class="inp" id="ticon" placeholder="🙂" maxlength="4" aria-label="Icône" style="max-width:64px;text-align:center"><input class="inp" id="tname" placeholder="Nom (ex. : Étendre le linge)" autocomplete="off" required></div><div class="line"><input class="inp" id="tpts" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Points" style="max-width:90px"><select class="inp" id="tkind" aria-label="Catégorie" title="Catégorie">${catOpts("maison").replace(/<option value="mach"[^<]*<\/option>/,"")}</select></div><label class="mute"><input type="checkbox" id="tpar"> Réservée aux parents</label>${D.lot4Err?"":`<br><label class="mute"><input type="checkbox" id="tval"> 📷 Validation par un parent (photo)</label>`}<button class="btn" style="width:100%;margin-top:10px">Ajouter la tâche</button></form><button class="btn ghost" data-tedit="1" style="width:100%;margin-top:12px">Terminé</button>`;
   return v;
 }
 async function taskAdd(){
   const name=$("tname").value.trim(),points=parseInt($("tpts").value,10);
   if(!name)return;if(!(points>=1&&points<=50)){toast("Points : entre 1 et 50");return}
   await db(sb.from("tasks").insert({name,icon:$("ticon").value.trim()||"✅",points,kind:$("tkind").value==="perso"?"perso":"maison",cat:$("tkind").value,parent_only:$("tpar").checked,...($("tval")?{validate:$("tval").checked}:{})}));
-  toast(`Tâche ajoutée : ${name}`);document.activeElement.blur();load();
+  toast(`Tâche ajoutée : ${name}`);document.activeElement.blur();$("ftask").classList.remove("keep");load();
 }
 async function bonus(){
   const who=$("bwho").value,n=parseInt($("bpts").value,10),why=$("bwhy").value.trim();
@@ -2848,6 +2857,7 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="helpq"){helpQ=
 document.addEventListener("change",async e=>{const el=e.target;const ds=el.dataset||{};if(el.classList.contains("placesel")&&el.value==="__add"){await placeAdd(el);return}if(el.id==="fitask"){const x=$("fitxt"),q=$("fipts"),o=el.selectedOptions[0];if(x)x.hidden=el.value!=="x";if(q&&o)q.value=o.dataset.pts||1;return}if(ds.hidt){const H=hidden();el.checked?H.delete(ds.hidt):H.add(ds.hidt);lsSave(hideKey(),H);render();return}
   if(el.dataset&&el.dataset.rphoto){const f=el.files&&el.files[0];if(f)await routinePhoto(el.dataset.rphoto,f);return}
   if(el.id==="bshop"&&el.value==="__add"){const n=prompt("🏪 Nom du magasin ou du resto");if(n&&n.trim()){const L=[...shopList().filter(x=>x!==n.trim()),n.trim()];await saveSet({shops:L});setTimeout(()=>{const e=$("bshop");if(e)e.value=n.trim()},80)}else el.value="";return}
+  if(el.value==="__new"&&(el.id==="tkind"||el.id==="mcat0"||ds.tcat||ds.mcat)){const T=ds.tcat?allTasks().find(x=>String(x.id)===ds.tcat):null,M=ds.mcat?TWO.find(x=>x.id===ds.mcat):null;if(!await catNew(el,T?effCat(T):M?machCat(M):el.id==="mcat0"?"mach":"maison"))return;if(T||M){const f=$("ftask");if(f)f.classList.remove("keep")}else return}
   if(el.dataset&&el.dataset.tcat){await moveTask(el.dataset.tcat,el.value,null);return}
   if(el.dataset&&el.dataset.mcat){await saveSet({machines_cat:{...(D.set.machines_cat||{}),[el.dataset.mcat]:el.value}});toast("Machine déplacée");return}
   if(el.dataset&&el.dataset.rapvac){try{await db(sb.from("rappels").update({vac:el.value}).eq("id",el.dataset.rapvac));toast("Réglage vacances enregistré");load()}catch(_){}return}
