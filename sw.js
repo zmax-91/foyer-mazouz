@@ -1,5 +1,5 @@
 // Foyer Mazouz : fonctionne aussi sans réseau (l'appli s'ouvre, la liste de courses reste utilisable)
-const C="foyer-mazouz-v7";
+const C="foyer-mazouz-v8";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","badge-96.png","apple-touch-icon.png",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))))});

@@ -21,6 +21,7 @@ Q.prototype={
   gte(k,v){this.f.push(r=>r[k]>=v);return this},lte(k,v){this.f.push(r=>r[k]<=v);return this},
   eq(k,v){this.f.push(r=>String(r[k])===String(v));return this},neq(k,v){this.f.push(r=>String(r[k])!==String(v));return this},
   is(k,v){this.f.push(r=>(r[k]??null)===v);return this},in(k,L){this.f.push(r=>L.map(String).includes(String(r[k])));return this},
+  like(k,v){const x=String(v).replace(/%$/,"");this.f.push(r=>String(r[k]||"").startsWith(x));return this},
   order(k,o){this.ord.push([k,!o||o.ascending!==false]);return this},limit(n){this.lim=n;return this},
   insert(o){this.op="insert";this.o=o;return this},update(o){this.op="update";this.o=o;return this},delete(){this.op="delete";return this},
   upsert(o,opt){this.op="upsert";this.o=o;this.keys=((opt&&opt.onConflict)||"id").split(",");return this},
@@ -66,6 +67,9 @@ window.demoClient=function(){return{
       if(a.quoi==="seen"&&!c.seen)c.seen=t;if(a.quoi==="ok"){c.ok=t;c.seen=c.seen||t;if(a.mot)c.note=a.mot}al.acks[meM]=c;
       if(al.kind==="info"&&a.quoi==="ok"){const att=al.targets.length?al.targets:T.profiles.filter(p=>p.member!==al.author&&p.mode!=="simple").map(p=>p.member);if(att.every(x=>(al.acks[x]||{}).ok)){al.done_at=t;al.done_by=meM}}
       saveDb();setTimeout(()=>{if(typeof load==="function")load()},30);return{data:null,error:null}}
+    if(n==="set_photo"){const p=T.profiles.find(x=>x.member===a.p_member);if(p)p.photo=a.p_path;saveDb();return{data:null,error:null}}
+    if(n==="out_oops"){T.outings=T.outings.filter(x=>String(x.id)!==String(a.oid));saveDb();return{data:null,error:null}}
+    if(n==="game_undo"){T.game_sessions=(T.game_sessions||[]).filter(x=>String(x.id)!==String(a.sid));saveDb();return{data:true,error:null}}
     return{data:null,error:null}},
   functions:{invoke:async()=>({data:null,error:{message:"Indisponible en démo"}})},
   storage:{from:()=>({upload:async(k,b)=>{BLOB[k]=URL.createObjectURL(b);return{error:null}},createSignedUrl:async k=>({data:{signedUrl:BLOB[k]||null}}),remove:async()=>({error:null})})}
