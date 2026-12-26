@@ -197,7 +197,7 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .ec-how{font-size:21px;font-weight:700;margin:6px 0 12px}.ec-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}.ec-ear{border:0;background:var(--card);border-radius:16px;font-size:30px;padding:12px;cursor:pointer}
 .ec-st{border:3px solid var(--line);background:var(--card);border-radius:26px;padding:26px 14px;font-size:80px;line-height:1.1;margin:10px 0}.ec-st b{display:block;font-size:34px;margin-top:8px}.ec-st.say{border-color:var(--teal);animation:pul2 1.6s infinite}.ec-st u{display:block;height:12px;border-radius:8px;background:var(--line);margin-top:16px;overflow:hidden}.ec-st u i{display:block;height:100%;background:#46a758;animation:ecw linear both}@keyframes ecw{from{width:0}to{width:100%}}
 .ec-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.ec-ctl button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:12px 6px;font:inherit;font-size:19px;font-weight:800;cursor:pointer}.ec-ctl span{display:block;font-size:40px;line-height:1.2}.ec-ctl small{display:block;color:var(--mute);font-size:14px}.ec-ctl button:disabled{opacity:.4}
-.ec-nav{display:flex;gap:10px;margin-top:14px}.ec-nav .btn{flex:1;font-size:18px;padding:14px 8px}.ec-nav .btn:disabled{opacity:.35}.sm-send.soft{opacity:.55}.ec-pic{max-width:100%;max-height:260px;border-radius:16px;margin-top:12px}.sm-tile.ecr{border-color:#8b5cf6}
+.ec-nav{display:flex;gap:10px;margin-top:14px}.ec-nav .btn{flex:1;font-size:18px;padding:14px 8px}.ec-nav .btn:disabled{opacity:.35}.sm-send.soft{opacity:.55}.ec-pic{max-width:100%;max-height:260px;border-radius:16px;margin-top:12px}.ec-redo{display:block;margin:70px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.ec-askb{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}.ec-askb button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:16px 8px;font:inherit;font-size:19px;font-weight:700;cursor:pointer}.ec-askb span{display:block;font-size:40px}.sm-tile.ecr{border-color:#8b5cf6}
 .rvrun{border:2px solid var(--teal)}.rvclk{font-size:26px;font-variant-numeric:tabular-nums}.rvex span{background:color-mix(in srgb,var(--sun) 20%,var(--card));border-radius:999px;padding:4px 10px;font-size:13px}
 .smode{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
 .sm-quit.hold{background:#fde8e8;color:#c62828;transition:background 3s}.sm-msg.sent{border-style:dashed}
@@ -3271,7 +3271,7 @@ function ecNew(m,other){
 }
 // --- Voix
 function ecVoice(){try{const V=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));return V.find(v=>/fr.FR/i.test(v.lang)&&v.localService)||V.find(v=>/fr.FR/i.test(v.lang))||V[0]||null}catch(_){return null}}
-function ecStop(){ER.tok++;clearTimeout(ER.t);if(ER.au){try{ER.au.pause()}catch(_){}ER.au=null}try{speechSynthesis.cancel()}catch(_){}}
+function ecStop(){ER.tok++;ER.full=false;clearTimeout(ER.t);if(ER.au){try{ER.au.pause()}catch(_){}ER.au=null}try{speechSynthesis.cancel()}catch(_){}}
 function ecSay(t,rate,cb){
   const tok=ER.tok;let end=false;const fin=()=>{if(end)return;end=true;if(tok===ER.tok){clearTimeout(ER.t);cb&&cb()}};
   if(!("speechSynthesis" in window)){toast("Cette tablette ne sait pas lire à voix haute",4000);ER.t=setTimeout(fin,1500);return}
@@ -3306,6 +3306,11 @@ function ecGo(k){
   ecDraw();
 }
 const ecPhrase=i=>{EC.i=i;ecSave();ER.steps=ecSteps(i);ecGo(0)};
+// relire la phrase entière sans la montrer, puis reprendre au même morceau
+function ecFull(){
+  const p=EC.ph[EC.i],t=ecTxt(p.b),run=!ER.pause&&!ER.fin,k=ER.k;ecStop();ER.full=true;
+  const cb=()=>{ER.full=false;run?ecGo(k):ecDraw()};p.au?ecAudio(p.au,t,cb):ecSay(t,.65,cb);ecDraw();
+}
 const ecPause=()=>{ecStop();ER.pause=true;ecDraw()};
 async function ecAwake(on){try{if(on){if(!ecLock&&navigator.wakeLock){ecLock=await navigator.wakeLock.request("screen");ecLock.addEventListener("release",()=>{ecLock=null})}}else if(ecLock){await ecLock.release();ecLock=null}}catch(_){ecLock=null}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&EC&&EC.step==="dict"&&!ER.pause&&smView==="ecr"){ecStop();ER.pause=true;ecDraw()}});
@@ -3324,19 +3329,21 @@ function ecView(m){
   const bar=(t,c)=>`<div class="sm-bar"><button class="sm-back" data-ec="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
   if(!EC||!EC.ph.length)return bar("✏️ J’écris")+`<p class="sm-h">Pas de phrase pour l’instant</p>`;
   const N=EC.ph.length;
+  if(ER.ask)return bar("↩️ Recommencer ?")+`<div class="sm-bravo">Tu veux recommencer ?</div><button class="sm-send" data-ec="askno" style="padding:28px">▶️ Non, je continue</button><div class="ec-askb"><button data-ec="redo"><span>🎧</span>Refaire la dictée</button><button data-ec="redoall"><span>✏️</span>Tout recommencer</button></div>`;
+  const redo=`<button class="ec-redo" data-ec="ask">↩️ Recommencer</button>`;
   if(EC.step==="copy")return bar("✏️ Je copie")+`<p class="ec-how">📓 Recopie dans ton cahier. Regarde bien les mots en couleur !</p>`+
     EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecShow(p)}</div></div>`).join("")+
     `<button class="sm-send" data-ec="ready">✅ J’ai fini de copier</button><button class="btn ghost" data-ec="other" style="margin-top:14px;font-size:18px">🎲 D’autres phrases</button>`;
   if(EC.step==="ready")return bar("🎧 La dictée")+`<div class="sm-bravo">📓<br>Tourne la page<br><small>Prends ton crayon. Les phrases vont se cacher.</small></div><button class="sm-send" data-ec="start">▶️ Je suis prête</button><button class="btn ghost" data-ec="back" style="margin-top:14px;font-size:18px">👀 Revoir les phrases</button>`;
   if(EC.step==="dict"){
     const s=ER.steps[ER.k]||{},left=Math.max(0,(+EC_S().peek||0)-EC.peeks),pk=ER.peek>Date.now(),last=EC.i>=N-1;
-    const box=pk?`<div class="seyes">${ecShow(EC.ph[EC.i])}</div>`:ER.fin?`<div class="ec-st">🎉<b>Phrase finie !</b></div>`:ER.pause?`<div class="ec-st">⏸️<b>En pause</b></div>`:s.wait&&!s.all?`<div class="ec-st">✍️<b>Écris…</b><u><i style="animation-duration:${ER.w1}ms;animation-delay:-${Math.min(ER.w1,Date.now()-ER.w0)}ms"></i></u></div>`:`<div class="ec-st say">🔊<b>Écoute…</b></div>`;
+    const box=pk?`<div class="seyes">${ecShow(EC.ph[EC.i])}</div>`:ER.full?`<div class="ec-st say">🔊<b>Toute la phrase…</b></div>`:ER.fin?`<div class="ec-st">🎉<b>Phrase finie !</b></div>`:ER.pause?`<div class="ec-st">⏸️<b>En pause</b></div>`:s.wait&&!s.all?`<div class="ec-st">✍️<b>Écris…</b><u><i style="animation-duration:${ER.w1}ms;animation-delay:-${Math.min(ER.w1,Date.now()-ER.w0)}ms"></i></u></div>`:`<div class="ec-st say">🔊<b>Écoute…</b></div>`;
     return bar("🎧 Dictée",`${EC.i+1}/${N}`)+box+
-     `<div class="ec-ctl">${ER.fin||pk?"":`<button data-ec="${ER.pause?"play":"pause"}"><span>${ER.pause?"▶️":"⏸️"}</span>${ER.pause?(ER.steps.length?"Continuer":"Commencer"):"Pause"}</button>`}${pk||!ER.steps.length?"":`<button data-ec="again"><span>🔁</span>Répéter</button>`}${ER.fin||pk||!ER.steps.length?"":`<button data-ec="skip"><span>⏩</span>J’ai écrit, la suite</button>`}${pk?"":`<button data-ec="peek"${left?"":" disabled"}><span>👀</span>Voir 4 secondes<small>${left?`encore ${left}`:"fini"}</small></button>`}</div>
-     <div class="ec-nav"><button class="btn ghost" data-ec="prev"${EC.i?"":" disabled"}>⬅️ Phrase d’avant</button>${last?"":`<button class="btn${ER.fin?"":" ghost"}" data-ec="next">Phrase suivante ➡️</button>`}</div>${last?`<button class="sm-send${ER.fin?"":" soft"}" data-ec="check">✅ J’ai fini la dictée</button>`:""}`;
+     `<div class="ec-ctl">${ER.fin||pk?"":`<button data-ec="${ER.pause?"play":"pause"}"><span>${ER.pause?"▶️":"⏸️"}</span>${ER.pause?(ER.steps.length?"Continuer":"Commencer"):"Pause"}</button>`}${pk||!ER.steps.length?"":`<button data-ec="again"><span>🔁</span>Le morceau</button>`}${pk?"":`<button data-ec="full"><span>🔊</span>Toute la phrase</button>`}${ER.fin||pk||!ER.steps.length?"":`<button data-ec="skip"><span>⏩</span>J’ai écrit, la suite</button>`}${pk?"":`<button data-ec="peek"${left?"":" disabled"}><span>👀</span>Voir 4 secondes<small>${left?`encore ${left}`:"fini"}</small></button>`}</div>
+     <div class="ec-nav"><button class="btn ghost" data-ec="prev"${EC.i?"":" disabled"}>⬅️ Phrase d’avant</button>${last?"":`<button class="btn${ER.fin?"":" ghost"}" data-ec="next">Phrase suivante ➡️</button>`}</div>${last?`<button class="sm-send${ER.fin?"":" soft"}" data-ec="check">✅ J’ai fini la dictée</button>`:""}${redo}`;
   }
   if(EC.step==="corr")return bar("🔍 Je corrige")+`<p class="ec-how">Compare avec ton cahier. Touche les mots où tu t’es trompée.</p>`+
-    EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecTok(p.b).map((w,x)=>`<button data-ec="w|${i}|${x}" aria-pressed="${(EC.miss[i]||[]).includes(x)}">${esc(w)}</button>`).join(" ")}</div></div>`).join("")+`<button class="sm-send" data-ec="done">✅ J’ai tout vérifié</button>`;
+    EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecTok(p.b).map((w,x)=>`<button data-ec="w|${i}|${x}" aria-pressed="${(EC.miss[i]||[]).includes(x)}">${esc(w)}</button>`).join(" ")}</div></div>`).join("")+`<button class="sm-send" data-ec="done">✅ J’ai tout vérifié</button>`+redo;
   const bad=[...new Set(EC.bad||[])];
   return bar("✏️ Bravo !")+`<div class="sm-bravo">${"⭐".repeat(EC.stars||1)}<br>Bravo ${esc(m)} !<br><small>${bad.length?"Tu vas revoir ces mots un autre jour":"Zéro faute, magnifique !"}</small></div>${bad.length?`<div class="seyes">${bad.map(w=>`<em>${esc(w)}</em>`).join(" &nbsp; ")}</div>`:""}`+
     (EC.sent?`<p class="sm-h">📩 Papa et Maman sont prévenus !</p>`:`${ecPic?`<img class="ec-pic" src="${ecPic.url}" alt="Photo du cahier">`:""}<button class="btn ghost" data-ec="photo" style="font-size:22px;padding:16px;margin-top:14px;width:100%">📷 ${ecPic?"Refaire la photo":"Photo de mon cahier"}</button><button class="sm-send" data-ec="send">📩 Envoyer à Papa et Maman</button>`)+
@@ -3359,8 +3366,8 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest&&e.target.closest("[data-ec]");if(!b||!me||b.disabled)return;
   const [c,x,y]=b.dataset.ec.split("|"),m=me.member,top=()=>{render();window.scrollTo(0,0)};
   try{
-    if(c==="open"){if(!EC||EC.day!==today()||EC.step==="end")ecNew(m);smView="ecr";ER.pause=true;if(!EC.ph[EC.i])EC.i=0;top();if(EC.step==="copy"){ecStop();ecSay("Recopie les phrases dans ton cahier. Regarde bien les mots en couleur.",.85)}}
-    else if(c==="home"){ecStop();ER.pause=true;ecAwake(false);smView="home";top()}
+    if(c==="open"){if(!EC||EC.day!==today()||EC.step==="end")ecNew(m);smView="ecr";ER.ask=false;ER.pause=true;if(!EC.ph[EC.i])EC.i=0;top();if(EC.step==="copy"){ecStop();ecSay("Recopie les phrases dans ton cahier. Regarde bien les mots en couleur.",.85)}}
+    else if(c==="home"){ecStop();ER.ask=false;ER.pause=true;ecAwake(false);smView="home";top()}
     else if(c==="say"){ecStop();const p=EC.ph[+x];p.au?ecAudio(p.au,ecTxt(p.b)):ecSay(ecTxt(p.b),.7)}
     else if(c==="other"||c==="new"){ecNew(m,true);top()}
     else if(c==="ready"){ecStop();EC.step="ready";ecSave();top();ecSay("Tourne la page de ton cahier, et prends ton crayon.",.85)}
@@ -3369,6 +3376,10 @@ document.addEventListener("click",async e=>{
     else if(c==="pause")ecPause();
     else if(c==="play"){ecAwake(true);ER.steps.length?ecGo(ER.k):ecPhrase(EC.i)}
     else if(c==="again"){const S=ER.steps,s=S[ER.k];let k=!s||s.re?S.findIndex(z=>z.re):s.g!==undefined?S.findIndex(z=>z.g===s.g):0;ecGo(Math.max(0,k))}
+    else if(c==="full")ecFull();
+    else if(c==="ask"){ER.askRun=EC.step==="dict"&&!ER.pause&&!ER.fin;ecStop();ER.peek=0;if(ER.askRun)ER.pause=true;ER.ask=true;top();ecSay("Tu veux recommencer ? Si tu as touché sans faire exprès, appuie sur le gros bouton vert.",.85)}
+    else if(c==="askno"){ER.ask=false;ecStop();window.scrollTo(0,0);ER.askRun&&ER.steps.length?ecGo(ER.k):render()}
+    else if(c==="redo"||c==="redoall"){ER.ask=false;ecStop();EC.miss={};EC.peeks=0;EC.i=0;ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;EC.step=c==="redo"?"dict":"copy";ecSave();top();if(c==="redo"){ecAwake(true);ecPhrase(0)}}
     else if(c==="skip"){const S=ER.steps,s=S[ER.k]||{},g=s.g===undefined?-1:s.g;let k=s.re?S.length:S.findIndex(z=>z.g>g);if(k<0)k=S.findIndex(z=>z.re);ecGo(k<0?S.length:k)}
     else if(c==="peek"){const run=!ER.pause&&!ER.fin;if(EC.peeks>=(+EC_S().peek||0))return;ecStop();EC.peeks++;ecSave();ER.peek=Date.now()+4000;render();const i=EC.i;setTimeout(()=>{ER.peek=0;if(run&&EC&&EC.step==="dict"&&EC.i===i&&!ER.pause)ecGo(ER.k);else ecDraw()},4050)}
     else if(c==="prev"&&EC.i>0){ER.peek=0;ecPhrase(EC.i-1)}
