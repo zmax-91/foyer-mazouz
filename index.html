@@ -198,6 +198,7 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .ec-st{border:3px solid var(--line);background:var(--card);border-radius:26px;padding:26px 14px;font-size:80px;line-height:1.1;margin:10px 0}.ec-st b{display:block;font-size:34px;margin-top:8px}.ec-st.say{border-color:var(--teal);animation:pul2 1.6s infinite}.ec-st u{display:block;height:12px;border-radius:8px;background:var(--line);margin-top:16px;overflow:hidden}.ec-st u i{display:block;height:100%;background:#46a758;animation:ecw linear both}@keyframes ecw{from{width:0}to{width:100%}}
 .ec-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.ec-ctl button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:12px 6px;font:inherit;font-size:19px;font-weight:800;cursor:pointer}.ec-ctl span{display:block;font-size:40px;line-height:1.2}.ec-ctl small{display:block;color:var(--mute);font-size:14px}.ec-ctl button:disabled{opacity:.4}
 .ec-nav{display:flex;gap:10px;margin-top:14px}.ec-nav .btn{flex:1;font-size:18px;padding:14px 8px}.ec-nav .btn:disabled{opacity:.35}.sm-send.soft{opacity:.55}.ec-pic{max-width:100%;max-height:260px;border-radius:16px;margin-top:12px}.sm-tile.ecr{border-color:#8b5cf6}
+.rvrun{border:2px solid var(--teal)}.rvclk{font-size:26px;font-variant-numeric:tabular-nums}.rvex span{background:color-mix(in srgb,var(--sun) 20%,var(--card));border-radius:999px;padding:4px 10px;font-size:13px}
 .smode{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
 .sm-quit.hold{background:#fde8e8;color:#c62828;transition:background 3s}.sm-msg.sent{border-style:dashed}
 .demobar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#2b2140;color:#fff;border-radius:12px;padding:6px 8px;margin-bottom:8px;font-size:13px;font-weight:700}.demobar span{opacity:.75;font-weight:500}
@@ -284,7 +285,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${fs(f)} / ${fp(G)}</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${fs(G-f)}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false,rsl:[],rse:[],rte:[],rfr:[],revErr:false};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -304,10 +305,10 @@ async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
   const NUL=Promise.resolve({data:[]}); // budget : retiré de l’appli (lot 22), données gardées en base
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10))])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("rev_slots").order("id"),q("rev_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)).order("id"),q("rev_tests").gte("day",today()),q("rev_free").gte("day",today())])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss"].forEach((n,i)=>D[n]=r[i].data||[]);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss","rsl","rse","rte","rfr"].forEach((n,i)=>D[n]=r[i].data||[]);D.revErr=[50,51,52,53].some(i=>r[i].error);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
@@ -1388,12 +1389,14 @@ function simpleView(){
       const lab=k==="retour"?"École finie":MOM[k][1];
       if(val)return`<button class="sm-tile valid" disabled><span>${MOM[k][0]}</span>${lab}<i>✅ Validé par ${esc(dn(val.by_member))}</i></button>`;
       if(off)return`<button class="sm-tile off" disabled><span>${MOM[k][0]}</span>${lab}<i>${k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances":"😴 Pas aujourd’hui"}</i></button>`;
-      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}${ecTile(m)}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
+      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}${ecTile(m)}${rvSmTile(m)}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
   }else if(MOM[smView]){
     const L=rDueL(m,smView),[a,b]=rProg(m,smView);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
     v+=celebOn===smView?`<div class="sm-bravo">🎉<br>Bravo ${esc(m)} !<br><small>Tout est fait</small></div>`:"";
     v+=`<div class="sm-cards">${L.map(r=>{const d=rDoneT(r);return`<button class="sm-card${d?" ok":""}" data-rtick="${r.id}" aria-pressed="${!!d}">${r.photo?`<img data-photo="${esc(r.photo)}" alt="">`:`<span>${esc(r.icon)}</span>`}<b>${esc(r.label)}</b>${d?`<i>✅</i>`:""}</button>`}).join("")||`<p class="sm-h">Rien à faire 😊</p>`}</div>`;
+  }else if(smView==="lire"){
+    v=rvSmView(m);
   }else if(smView==="ecr"){
     v=ecView(m);
   }else if(smView==="inbox"){
@@ -1782,6 +1785,8 @@ function gState(n){
   else{const st=St.find(([a,b])=>t>=a&&t<b);if(st)why=`${st[2]} jusqu’à ${gT(st[1])}`}
   if(!why&&g.checks.tasks&&!D.lot5Err){const A=D.assigns.filter(a=>a.to_member===n&&(!a.due||a.due<=k));if(A.length)why=`📋 Finis d’abord : ${A.slice(0,2).map(a=>a.task_name).join(", ")}${A.length>2?"…":""}`}
   if(!why&&g.checks.routines&&!D.routErr){const mo=["lever"];if(!vacOf(k)&&t>=17*60)mo.push("retour");const L=rList(n).filter(r=>mo.includes(r.moment)&&rDue(r)&&!rDoneT(r));if(L.length)why=`🔁 Coche d’abord ta routine ${MOM[L[0].moment][1].toLowerCase()} : ${L.slice(0,3).map(r=>r.label).join(", ")}${L.length>3?"…":""}`;st_go="do||[data-sec=rout]"}
+  if(!why&&!D.revErr&&rvRun(n)&&!isScr(n))why="📚 Termine d’abord ta séance en cours";
+  if(!why&&rvLocked(n)){const V=rvDay(n);why=`📚 Révise d’abord : ${V.S.filter(x=>!x.ok).map(x=>x.sj).join(", ")||"ta séance"} (encore ${durTxt(V.miss)})`;st_go="do||[data-sec=rev]"}
   const nx=Math.min(t+Math.max(rem,0),e,...St.map(x=>x[0]).filter(a=>a>t));
   return{ok:!why,why,go:why?st_go:"",al,pl,rem,end:nx,len:nx-t,c};
 }
@@ -1980,6 +1985,7 @@ function qdfItems(m){
     const U=D.alerts.filter(x=>msgUnread(x,m));if(U.length)add(1,"💬",`${U.length} message${U.length>1?"s":""} pas encore lu${U.length>1?"s":""}`,"Touche OK une fois lu","do||[data-sec=msg]")}
   // routines
   if(!D.routErr&&rList(m).length){const mo=momNow(m),[x,y]=rProg(m,mo);if(y&&x<y)add(2,MOM[mo][0],`Routine ${MOM[mo][1].toLowerCase()}`,`${x} / ${y} faites`,"do||[data-sec=rout]")}
+  if(rvOn()&&!me.is_parent&&!rvRun(m)){const V=rvDay(m);if(V.miss)add(2,"📚",`Réviser : ${V.S.filter(x=>!x.ok).map(x=>esc(x.sj)).join(", ")}`,`Encore ${durTxt(V.miss)}${RV().lock.includes(m)&&!rvFree(m)?" · le jeu est bloqué avant":""}`,"do||[data-sec=rev]");rvTests(m).filter(t=>{const d=dayDiff(String(t.day));return d>0&&d<=3}).forEach(t=>add(3,"📝",`Contrôle : ${esc(t.subject)}`,`${fmtShort(String(t.day))} · 20 min de révision`,"do||[data-sec=rev]"))}
   // tâches
   if(!D.lot5Err)D.assigns.filter(x=>x.to_member===m).slice(0,4).forEach(x=>add(x.due&&x.due<td?1:3,esc(x.icon||"📋"),esc(x.task_name),`Demandé par ${dn(x.by_member)}${x.due?` · ${x.due<td?"⚠️ en retard":"pour "+fmtShort(x.due)}`:""}`,k?"do||.todokid":"do||[data-sec=asgall]"));
   if(!D.pickErr)(D.picks||[]).filter(p=>!p.done_at&&p.taken_by===m).forEach(p=>add(3,"🙋",`Finir : ${esc(p.title)}`,"Tâche que tu as prise","taches||[data-sec=picks]"));
@@ -2011,7 +2017,7 @@ function qdfBox(m){
 function goTo(spec){
   const [t,sub,sel]=String(spec).split("|");
   if(t){tab=t;edit=false;tedit=false;schEdit=false}if(t==="lists"&&sub){listView=sub;try{localStorage.setItem("fm_lv",sub)}catch(_){}}if(t==="plan"&&sub)famView=sub;
-  if(TSEL[sel])hTile=TSEL[sel];if(sel==="[data-todo=ecr]"){tedit=true;openT.add("ecr")}
+  if(TSEL[sel])hTile=TSEL[sel];if(/^\[data-todo=(ecr|rvset)\]$/.test(sel||"")){tedit=true;openT.add(sel.slice(11,-1))}
   helpOpen=false;render();window.scrollTo(0,0);
   if(sel)setTimeout(()=>{const el=document.querySelector(sel);if(!el)return;const dd=el.tagName==="DETAILS"?el:el.closest("details");if(dd){dd.open=true;if(dd.dataset.sec)secClosed.delete(dd.dataset.sec)}el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2600)},90);
 }
@@ -2046,6 +2052,8 @@ const HELP=[
 ["espace","⚙️","Espace parents (vacances, routines, points)","p","reglage parametre vacances routines euros points donner","Tâches → ✏️ Gérer les tâches",["Vacances et jours sans école","Routines des enfants, euros, donner des points"],"taches||"],
 ["mellina","👧","La tablette de Mellina","p","tablette mellina simple","Sur sa tablette",["Grosses cases : Lever, École finie, Coucher","« Parler à… » pour un message vocal","📺 compte à rebours et 🙋 « J’ai besoin d’aide »"],""],
 ["ecriture","✏️","Écriture et dictée de Mellina","p","ecriture dictee orthographe phrase copier cahier ecole mellina voix","Tâches → ✏️ Gérer les tâches → ✏️ Écriture",["Ajoute tes phrases, une par ligne : elles passent en premier","🎤 : enregistre ta voix à la place de celle de la tablette","Réglages : nombre de phrases, niveau, coups d’œil, temps pour écrire","Sur sa tablette : case ✏️ J’écris"],"taches||[data-todo=ecr]"],
+["reviser","📚","Réviser, contrôles, lecture","a","reviser revision devoirs bac brevet controle lecture lire livre planning culture","Maison → 📚 Révisions",["▶️ Je révise : le minuteur démarre (⏸️ pause possible)","⏹️ J’ai fini : écris en quelques mots ce que tu as travaillé","＋ J’ai un contrôle : l’appli te propose 20 min par jour avant","📖 Je lis : livre, page et minutes"],"do||[data-sec=rev]"],
+["revparent","🔒","Créneaux de révision et jeu bloqué","p","reviser revision creneau bloquer jeu debloquer examen bac brevet alerte","Tâches → ✏️ Gérer les tâches → 📚 Révisions",["✏️ change un créneau, ＋ en ajoute un","Maison → 📚 Révisions : 🔓 débloquer le jeu pour aujourd’hui","Règles : bloquer ou non le jeu, alerte aux parents, points"],"taches||[data-todo=rvset]"],
 ["notifs","🔔","Notifications : activer, son, tester","a","notification alerte son sonnerie recois pas test bruit","❓ Aide → 🔔 Tester mes notifications",["Sur iPhone : installe d’abord l’appli (Safari → Partager → Sur l’écran d’accueil)","Touche « 🔔 Activer les notifications » en haut de l’écran","iPhone : Réglages → Notifications → Foyer Mazouz → Sons ✓ et Bannières « Persistant »","Android : appui long sur l’icône → ⓘ → Notifications → choisis « Alerte » avec le son","Touche « 🔔 Tester mes notifications » : l’appli te dit ce qui bloque"],""],
 ["masquer","🙈","Masquer des rubriques","a","masquer cacher simplifier trop","❓ Aide → Rubriques affichées",["Décoche ce que tu n’utilises pas","Tu peux les remettre quand tu veux"],""],
 ["prevoir","🗓️","Prévoir une sortie","a","planifier prevoir sortie cinema demain ce soir avance","Maison → 🚪 Je sors → 🗓️ Prévoir",["Choisis le jour, l’heure, le lieu et avec qui","La famille est prévenue et le voit sur l’accueil","À l’heure prévue : ✓ Parti, +30 min ou ✕ Annulé"],"do||.whobox"],
@@ -2056,8 +2064,8 @@ const HELP=[
 ["visite","🎓","Revoir la visite guidée","a","tuto tutoriel visite guide debut","❓ Aide",["Touche « 🎓 Revoir la visite »"],""],
 ["sauvegarde","💾","Sauvegarde","p","sauvegarde backup copie","Score, tout en bas",["« 💾 Télécharger une sauvegarde »","Copie automatique chaque dimanche"],"rank||"]
 ].map(([k,ic,t,who,kw,w,s,go])=>({k,ic,t,who,kw,w,s,go}));
-const HELPSEC={wait:"finir",picks:"prendre",game:"jeuparent",rout:"routines",routp:"valider",msg:"messages",msgh:"messages",feed:"signaler",need:"courses",rap:"dates",asgall:"assign",watch:"garde",act:"taches",home:"courses"};
-const SECL={msg:"💬 Messages",msgh:"📜 Historique des messages",rout:"🔁 Mes routines",routp:"🔁 Routines du jour",rap:"⏰ Rappels du jour",asgall:"📋 Tâches assignées",feed:"🛠️ Signalements",game:"🎮 Jeu",watch:"👀 Garde",picks:"🙋 Tâches à prendre",act:"🕘 Mes actions",need:"🛒 À racheter",home:"🏠 À la maison"};
+const HELPSEC={wait:"finir",picks:"prendre",game:"jeuparent",rev:"reviser",rout:"routines",routp:"valider",msg:"messages",msgh:"messages",feed:"signaler",need:"courses",rap:"dates",asgall:"assign",watch:"garde",act:"taches",home:"courses"};
+const SECL={msg:"💬 Messages",msgh:"📜 Historique des messages",rev:"📚 Révisions",rout:"🔁 Mes routines",routp:"🔁 Routines du jour",rap:"⏰ Rappels du jour",asgall:"📋 Tâches assignées",feed:"🛠️ Signalements",game:"🎮 Jeu",watch:"👀 Garde",picks:"🙋 Tâches à prendre",act:"🕘 Mes actions",need:"🛒 À racheter",home:"🏠 À la maison"};
 const fold=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 let helpOpen=false,helpQ="",helpK=null,tourStep=-1;
 const hideKey=()=>"fm_hide_"+(me?me.member:"");
@@ -2271,12 +2279,13 @@ const otherBox=()=>me.is_parent||D.l20Err||isSimple(me.member)?"":`<form id="fot
 
 // Accueil : tuiles avec compteur, une seule ouverte à la fois
 let hTile=null;
-const TSEL={"[data-sec=game]":"game","[data-sec=watch]":"watch","[data-sec=rout]":"rout","[data-sec=routp]":"rout","[data-sec=asgall]":"asg","[data-sec=rap]":"rap",".row.val":"done","[data-sec=msgh]":"hist"};
+const TSEL={"[data-sec=game]":"game","[data-sec=watch]":"watch","[data-sec=rout]":"rout","[data-sec=routp]":"rout","[data-sec=asgall]":"asg","[data-sec=rap]":"rap",".row.val":"done","[data-sec=msgh]":"hist","[data-sec=rev]":"rev"};
 function homeTiles(m){
   const L=[],P=me.is_parent,add=(k,ic,l,h)=>{if(!h)return;const c=(h.match(/<span class="cnt">(\d+)<\/span>/)||[])[1];L.push({k,ic,l,h,c})};
   if(P)add("done","✅","Fait par les enfants",doneByKids());
   add("rap","⏰","Rappels du jour",rappelsToday(m));
   add("game","🎮",P?"Jeu et écrans":"Mon temps de jeu",P?gParentBox():gKidBox(m));
+  add("rev","📚",P?"Révisions":"Mes révisions",P?rvParBox():rvKidBox(m));
   if(P&&!wAct())add("watch","👀",`Garde`,wBox(m));
   add("rout","🔁",P?"Routines du jour":"Mes routines",P?routinesBox(m)+routinesParentSummary():routinesBox(m));
   if(P)add("asg","📋","Tâches assignées",asgOverview());
@@ -2293,6 +2302,7 @@ function l20Panel(){
   let v=`<h2>🎮 Jeu, écrans et garde</h2>`;
   if(!D.gameErr)v+=o("gset",`⚙️ Réglages du jeu (${esc(mkGS("game").kids.join(", "))})`,gSetForm("game"))+o("sset",`⚙️ Réglages écran (${esc(mkGS("screen").kids.join(", "))})`,gSetForm("screen"));
   if(!D.watchErr)v+=wSetHtml();
+  v+=`<h2>📚 Révisions</h2>`+o("rvset","⚙️ Créneaux, examens et règles",rvSetHtml());
   if(SIMPLE().length)v+=`<h2>✏️ Écriture</h2>`+o("ecr",`✏️ Écriture et dictée de ${esc(SIMPLE().join(", "))}`,ecPanel());
   if(D.l20Err)return v+needSql("25_lot20.sql");
   v+=`<h2>⭐ Tâches spontanées, machines, sorties, photos</h2>`;
@@ -2491,6 +2501,7 @@ function render(){
   let v="",app2="";
   if(tab==="do"){
     v+=installBox();
+    v+=rvCard(m);
     v+=qdfBox(m);
     if(!D.famErr)v+=reminders(m);
     v+=approvals(m);
@@ -2940,6 +2951,145 @@ document.addEventListener("submit",async e=>{
 });
 document.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(!busy()){pend=false;render()}},80)});
 
+// ---------- Lot 23 : 📚 révisions, contrôles, lecture
+const RV=()=>({on:true,lock:["Dalys"],alert:true,pts:0,from:"",exams:[],...(D.set.revise||{})});
+const RV_WD=[...GWD,"🏖️ Vacances"];
+const RV_SUB=["Maths","Français","SES","Philo","Histoire-géo","Anglais","Espagnol","Sciences","Enseignement scientifique","Grand oral","Oral du brevet","Autre"];
+const rvOn=()=>!D.revErr&&RV().on!==false;
+const rvKids=()=>ALLM().filter(n=>(D.rsl||[]).some(s=>s.member===n));
+const rvFer=k=>(D.vac||[]).some(v=>v.kind==="ferie"&&k>=v.start_day&&k<=v.end_day);
+const rvRot=(s,k)=>{const A=String(s).split("/").map(x=>x.trim()).filter(Boolean);return A.length?A[Math.floor(Date.parse(k+"T12:00:00Z")/864e5)%A.length]:String(s)};
+function rvSlots(n,k){k=k||today();if(!rvOn()||(RV().from&&k<RV().from)||rvFer(k))return[];const h=vacOf(k),w=gWd(k);if(h&&w===6)return[];
+  return(D.rsl||[]).filter(s=>s.member===n&&s.wd===(h?7:w)).sort((a,b)=>String(a.at).localeCompare(String(b.at))).map(s=>({...s,sj:rvRot(s.subject,k)}))}
+const rvSess=(n,k)=>(D.rse||[]).filter(s=>s.member===n&&(!k||String(s.day)===k));
+const rvRun=n=>(D.rse||[]).find(s=>s.member===n&&!s.end_at);
+const rvEl=s=>(+s.acc_s||0)+(s.run_at?Math.max(0,Math.floor((Date.now()-new Date(s.run_at))/1000)):0);
+const rvDone=(n,k)=>rvSess(n,k).filter(s=>s.end_at&&(s.kind==="rev"||isSimple(n))).reduce((a,s)=>a+(+s.done_min||0),0)+(isSimple(n)&&(D.ecss||[]).some(s=>s.member===n&&String(s.day)===k)?20:0);
+function rvDay(n,k){k=k||today();const S=rvSlots(n,k),tgt=S.reduce((a,s)=>a+s.minutes,0),done=rvDone(n,k);let c=0;S.forEach(s=>{c+=s.minutes;s.ok=done>=c*.9});return{S,tgt,done,miss:Math.max(0,Math.ceil(tgt*.9)-done)}}
+const rvFree=(n,k)=>(D.rfr||[]).some(f=>f.member===n&&String(f.day)===(k||today()));
+const rvLocked=n=>rvOn()&&RV().lock.includes(n)&&!rvFree(n)&&rvDay(n).miss>0;
+const rvTests=n=>(D.rte||[]).filter(t=>t.member===n&&String(t.day)>=today()).sort((a,b)=>String(a.day).localeCompare(String(b.day)));
+const rvExams=n=>(RV().exams||[]).filter(x=>x.n===n&&x.d>=today()).sort((a,b)=>a.d.localeCompare(b.d));
+const rvSubs=n=>[...new Set([...(D.rsl||[]).filter(s=>s.member===n).flatMap(s=>s.subject.split("/").map(x=>x.trim())),...RV_SUB])];
+const rvClock=s=>{const m=Math.floor(s/60);return(m>=60?Math.floor(m/60)+":"+pad2(m%60):m)+":"+pad2(s%60)};
+let RVD={},rvEnd=false,rvEd=null; // brouillons des champs, écran de fin, créneau modifié
+const rvV=(k,d)=>esc(RVD[k]!==undefined?RVD[k]:d===undefined?"":d);
+const rvSel=(k,L,d)=>`<select class="inp" data-rvd="${k}">${L.map(x=>{const [v,l]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}"${String(RVD[k]!==undefined?RVD[k]:d)===String(v)?" selected":""}>${esc(l)}</option>`}).join("")}</select>`;
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.rvd;if(k)RVD[k]=e.target.value});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.rvd;if(k)RVD[k]=e.target.value});
+setInterval(()=>{document.querySelectorAll("[data-rvc]").forEach(e=>{const s=(D.rse||[]).find(x=>String(x.id)===e.dataset.rvc);if(!s)return;const t=rvEl(s);e.textContent=rvClock(t);const b=document.querySelector(`[data-rvb="${s.id}"]`);if(b)b.style.width=Math.min(100,t/(s.planned*60)*100)+"%";const h=document.querySelector(`[data-rvh="${s.id}"]`);if(h)h.textContent=rvHint(s)})},1000);
+const rvHint=s=>{const m=Math.floor(rvEl(s)/60);return!s.run_at?"⏸️ En pause":m>=s.planned?"🎉 Temps atteint ! Tu peux finir.":s.kind==="rev"&&m>=25&&m%30>=25?"☕ 25 min faites : petite pause de 5 min ?":`Encore ${durTxt(s.planned-m)}`};
+// carte de la séance en cours (en haut de l'accueil)
+function rvCard(m){
+  const s=!D.revErr&&rvRun(m);if(!s)return"";const L=s.kind==="lecture";
+  if(rvEnd)return`<div class="box rvrun"><b>${L?"📖 J’ai fini de lire":`📚 ${esc(s.subject)} : terminé`} · ${durTxt(Math.floor(rvEl(s)/60))}</b>${L?`<input class="inp" data-rvd="book" placeholder="Titre du livre" value="${rvV("book",s.book||rvBook(m))}" autocomplete="off"><input class="inp" data-rvd="page" type="number" inputmode="numeric" min="1" placeholder="Page atteinte (facultatif)" value="${rvV("page")}">`:`<textarea class="inp" data-rvd="note" rows="2" placeholder="Qu’as-tu travaillé ? Ex. : exercices sur les suites">${rvV("note")}</textarea>`}<div class="line"><button type="button" class="btn ghost" data-rv="cont">↩️ Continuer</button><button type="button" class="btn" data-rv="save" style="flex:1">✓ Enregistrer</button></div></div>`;
+  return`<div class="box rvrun"><div class="hd2"><span class="ic">${L?"📖":"📚"}</span><div class="t"><b>${L?"Lecture":esc(s.subject)}</b><span class="mute" data-rvh="${s.id}">${rvHint(s)}</span></div><b class="rvclk" data-rvc="${s.id}">${rvClock(rvEl(s))}</b></div><div class="gbar"><i data-rvb="${s.id}" style="width:${Math.min(100,rvEl(s)/(s.planned*60)*100)}%"></i></div><div class="line" style="margin-top:8px"><button type="button" class="btn ghost" data-rv="${s.run_at?"pause":"play"}" style="flex:1">${s.run_at?"⏸️ Pause":"▶️ Reprendre"}</button><button type="button" class="btn" data-rv="fin" style="flex:1">⏹️ J’ai fini</button></div></div>`;
+}
+const rvBook=n=>{const s=(D.rse||[]).filter(x=>x.member===n&&x.kind==="lecture"&&x.book).sort((a,b)=>new Date(b.start_at)-new Date(a.start_at))[0];return s?s.book:""};
+const rvExamRow=n=>{const E=rvExams(n);return E.length?`<div class="chips wrap rvex">${E.map(x=>`<span>🎓 ${esc(x.l)} <b>J-${dayDiff(x.d)}</b></span>`).join("")}</div>`:""};
+const rvTestRow=(n,del)=>rvTests(n).map(t=>{const d=dayDiff(String(t.day)),run=rvRun(n);return`<div class="row"><span class="ic">📝</span><div class="t"><b>${esc(t.subject)}</b><span class="mute">contrôle ${d===0?"aujourd’hui":d===1?"demain":`dans ${d} jours`}${t.note?" · "+esc(t.note):""}${d>0&&d<=3?" · <b>à réviser 20 min</b>":""}</span></div>${n===me.member&&d>0&&!run?`<button type="button" class="btn sm" data-rv="test|${t.id}">▶️ 20 min</button>`:""}${del?`<button type="button" class="btn ghost sm" data-rv="tdel|${t.id}" aria-label="Supprimer ce contrôle">🗑️</button>`:""}</div>`}).join("");
+const rvWeekMin=n=>{const w=wkStart(),L=rvSess(n).filter(s=>s.end_at&&new Date(s.start_at)>=w);return{rev:L.filter(s=>s.kind==="rev").reduce((a,s)=>a+ +s.done_min,0),lec:L.filter(s=>s.kind==="lecture").reduce((a,s)=>a+ +s.done_min,0),L}};
+const rvTgtWeek=n=>{let t=0;const d=wkStart();for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()+i);t+=rvSlots(n,dayKey(x)).reduce((a,s)=>a+s.minutes,0)}return t};
+function rvLecture(m){
+  const run=rvRun(m),b=rvBook(m),L=(D.rse||[]).filter(s=>s.member===m&&s.kind==="lecture"&&s.end_at).sort((a,b)=>new Date(b.start_at)-new Date(a.start_at)),last=L[0];
+  return`<h3>📖 Lecture</h3>${last?`<p class="mute">${esc(last.book||"Livre")}${last.page?` · page ${last.page}`:""} · ${durTxt(rvWeekMin(m).lec)} cette semaine</p>`:""}${run?"":`<button type="button" class="btn ghost" data-rv="read" style="width:100%">▶️ Je lis${b?` « ${esc(b)} »`:""}</button>`}<details class="more"${openT.has("rvlec")?" open":""} data-todo="rvlec"><summary>✍️ J’ai déjà lu</summary><input class="inp" data-rvd="lb" placeholder="Titre du livre" value="${rvV("lb",b)}" autocomplete="off"><div class="line"><input class="inp" data-rvd="lm" type="number" min="1" max="300" inputmode="numeric" placeholder="Minutes" value="${rvV("lm")}"><input class="inp" data-rvd="lp" type="number" min="1" inputmode="numeric" placeholder="Page" value="${rvV("lp")}"></div><button type="button" class="btn" data-rv="readok" style="width:100%">Enregistrer</button></details>`;
+}
+// tuile de l'enfant
+function rvKidBox(m){
+  if(!rvOn()||!rvKids().includes(m))return D.revErr||me.is_parent?"":rvLecture(m);
+  const {S,tgt,done,miss}=rvDay(m),run=rvRun(m),W=rvWeekMin(m),tw=rvTgtWeek(m);
+  const body=rvExamRow(m)+`<h3>Aujourd’hui${tgt?` · ${done} / ${tgt} min`:""}</h3>${tgt?gBar(done,tgt):""}`+
+    (S.map(s=>`<div class="row${s.ok?" val":""}"><span class="ic">${s.ok?"✅":"📚"}</span><div class="t"><b>${esc(s.sj)} · ${durTxt(s.minutes)}</b><span class="mute">vers ${hm(String(s.at).slice(0,5))}${s.note?" · "+esc(s.note):""}</span></div>${s.ok||run?"":`<button type="button" class="btn" data-rv="go|${s.id}">▶️ Je révise</button>`}</div>`).join("")||`<p class="mute">${RV().from&&today()<RV().from?`Ça commence ${fmtShort(RV().from)}.`:"Rien de prévu aujourd’hui 😎"}</p>`)+
+    (RV().lock.includes(m)&&tgt?`<p class="mute">${rvFree(m)?"🔓 Jeu débloqué par un parent":miss?`🔒 Jeu bloqué : encore ${durTxt(miss)} à réviser`:"🎮 Révision faite, tu peux jouer !"}</p>`:"")+
+    (run?"":`<details class="more"${openT.has("rvfree")?" open":""} data-todo="rvfree"><summary>📚 Réviser autre chose</summary><div class="line">${rvSel("fs",rvSubs(m),rvSubs(m)[0])}${rvSel("fm",[[15,"15 min"],[20,"20 min"],[25,"25 min"],[30,"30 min"],[45,"45 min"],[60,"1 h"],[90,"1 h 30"]],25)}</div><button type="button" class="btn" data-rv="gox" style="width:100%">▶️ Je révise</button></details>`)+
+    `<h3>📝 Mes contrôles</h3>${rvTestRow(m,true)}<details class="more"${openT.has("rvtest")?" open":""} data-todo="rvtest"><summary>＋ J’ai un contrôle</summary>${rvTestForm(m)}</details>`+rvLecture(m)+
+    `<p class="mute" style="margin-top:10px">📊 Cette semaine : <b>${durTxt(W.rev)}</b>${tw?` sur ${durTxt(tw)}`:""}</p>`;
+  return sec("rev","📚 Révisions",body,miss>0?1:0);
+}
+const rvTestForm=n=>`<div class="line">${rvSel("ts",rvSubs(n),rvSubs(n)[0])}<input class="inp" type="date" data-rvd="td" min="${today()}" value="${rvV("td")}" aria-label="Date du contrôle"></div><input class="inp" data-rvd="tn" placeholder="Chapitre (facultatif)" value="${rvV("tn")}" autocomplete="off"><button type="button" class="btn" data-rv="tadd|${esc(n)}" style="width:100%">Ajouter</button><p class="mute">L’appli propose 20 min par jour les 3 jours avant.</p>`;
+// tuile des parents
+function rvParBox(){
+  if(D.revErr)return needSql("28_lot23.sql");
+  let nb=0;const K=rvOn()?rvKids():[];
+  const v=K.map(n=>{const {S,tgt,done,miss}=rvDay(n),run=rvRun(n),W=rvWeekMin(n),tw=rvTgtWeek(n),lock=RV().lock.includes(n);if(miss>0)nb++;
+    const by={};W.L.filter(s=>s.kind==="rev").forEach(s=>by[s.subject||"Autre"]=(by[s.subject||"Autre"]||0)+ +s.done_min);
+    const H=rvSess(n).filter(s=>s.end_at).sort((a,b)=>new Date(b.start_at)-new Date(a.start_at)).slice(0,8);
+    return`<div class="box"><div class="hd2"><span class="ic">${avatarOf(n)}</span><div class="t"><b>${nm(n)}</b><span class="mute">${run?`${run.run_at?"▶️":"⏸️"} ${run.kind==="lecture"?"lit":`révise ${esc(run.subject)}`} depuis ${durTxt(Math.floor(rvEl(run)/60))}`:!tgt?"rien de prévu aujourd’hui":miss?`${S.map(s=>esc(s.sj)+" "+durTxt(s.minutes)).join(", ")}`:"✅ révision faite"}</span></div>${tgt?`<b>${done}/${tgt} min</b>`:""}</div>${tgt?gBar(done,tgt):""}${rvExamRow(n)}${rvTestRow(n,true)}
+    ${lock&&tgt&&miss?(rvFree(n)?`<button type="button" class="btn ghost sm" data-rv="lock|${esc(n)}">🔓 Jeu débloqué · rebloquer</button>`:`<button type="button" class="btn sm" data-rv="free|${esc(n)}">🔒 Jeu bloqué · débloquer pour aujourd’hui</button>`):""}
+    <details class="more"${openT.has("rvh"+n)?" open":""} data-todo="rvh${esc(n)}"><summary>📊 Semaine : ${durTxt(W.rev)}${tw&&!isSimple(n)?` sur ${durTxt(tw)}`:""}${W.lec?` · 📖 ${durTxt(W.lec)}`:""}</summary>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([s,x])=>`<div class="mute pmv"><b>${esc(s)}</b> · ${durTxt(x)}</div>`).join("")}${H.length?`<h3>Dernières séances</h3>${H.map(s=>`<div class="mute pmv">${s.kind==="lecture"?"📖":"📚"} ${quand(s.start_at)} · ${s.kind==="lecture"?esc(s.book||"Lecture")+(s.page?` p. ${s.page}`:""):esc(s.subject||"")} · ${durTxt(s.done_min)}${s.note?` · « ${esc(s.note)} »`:""}${s.by_member?` · noté par ${nm(s.by_member)}`:""} <button type="button" class="btn ghost sm" data-rv="sdel|${s.id}" aria-label="Supprimer cette séance">🗑️</button></div>`).join("")}`:`<p class="mute">Pas encore de séance.</p>`}${isSimple(n)?"":`<h3>✍️ Noter une séance à sa place</h3><div class="line">${rvSel("ps"+n,rvSubs(n),rvSubs(n)[0])}<input class="inp" type="number" min="5" max="240" inputmode="numeric" data-rvd="pm${esc(n)}" placeholder="Minutes" value="${rvV("pm"+n)}"></div><button type="button" class="btn ghost" data-rv="padd|${esc(n)}" style="width:100%">Noter</button><h3>＋ Ajouter un contrôle</h3>${rvTestForm(n)}`}</details></div>`}).join("");
+  return sec("rev","📚 Révisions et lecture",v+(rvOn()?"":`<p class="mute">Révisions désactivées.</p>`)+`<div class="box">${rvLecture(me.member)}</div><button type="button" class="btn ghost" data-go="taches||[data-todo=rvset]" style="width:100%">⚙️ Changer les créneaux et réglages</button>`,nb);
+}
+// réglages (Espace parents)
+function rvSetHtml(){
+  if(D.revErr)return needSql("28_lot23.sql");const R0=RV(),kids=ALLM().filter(n=>!PARENTS().includes(n)),e=rvEd&&D.rsl.find(s=>String(s.id)===rvEd);
+  const ex=(R0.exams||[]);
+  return`${kids.map(n=>`<h3>${nm(n)}</h3>${(D.rsl||[]).filter(s=>s.member===n).sort((a,b)=>a.wd-b.wd||String(a.at).localeCompare(String(b.at))).map(s=>`<div class="row"><div class="t"><b>${RV_WD[s.wd]} ${hm(String(s.at).slice(0,5))} · ${durTxt(s.minutes)}</b><span class="mute">${esc(s.subject)}${s.note?" · "+esc(s.note):""}</span></div><button type="button" class="btn ghost sm" data-rv="edit|${s.id}" aria-label="Modifier">✏️</button><button type="button" class="btn ghost sm" data-rv="ldel|${s.id}" aria-label="Supprimer">🗑️</button></div>`).join("")||`<p class="mute">Aucun créneau.</p>`}`).join("")}
+  <div class="box" id="rvform"><b>${e?"✏️ Modifier le créneau":"＋ Nouveau créneau"}</b><div class="line">${rvSel("sn",kids,kids[0])}${rvSel("sw",RV_WD.map((l,i)=>[i,l]),0)}</div><div class="line"><input class="inp" type="time" data-rvd="sa" value="${rvV("sa","17:30")}" aria-label="Heure"><input class="inp" type="number" min="5" max="240" inputmode="numeric" data-rvd="sm" value="${rvV("sm",45)}" aria-label="Minutes"></div><input class="inp" data-rvd="ss" placeholder="Matière (Maths / SES = un jour sur deux)" value="${rvV("ss")}" autocomplete="off"><input class="inp" data-rvd="sx" placeholder="Précision (facultatif)" value="${rvV("sx")}" autocomplete="off"><div class="line">${e?`<button type="button" class="btn ghost" data-rv="ecan">Annuler</button>`:""}<button type="button" class="btn" data-rv="sadd" style="flex:1">${e?"Enregistrer":"Ajouter"}</button></div></div>
+  <h3>🎓 Examens</h3>${ex.map((x,i)=>`<div class="mute pmv">${nm(x.n)} · ${esc(x.l)} · ${fmtDate(x.d)} <button type="button" class="btn ghost sm" data-rv="xdel|${i}" aria-label="Supprimer">🗑️</button></div>`).join("")}<div class="line">${rvSel("xn",kids,kids[0])}<input class="inp" type="date" data-rvd="xd" value="${rvV("xd")}" aria-label="Date de l’examen"></div><div class="line"><input class="inp" data-rvd="xl" placeholder="Ex. : Bac blanc" value="${rvV("xl")}" autocomplete="off"><button type="button" class="btn" data-rv="xadd">Ajouter</button></div>
+  <h3>⚙️ Règles</h3>${[["on","📚 Révisions activées",R0.on!==false],["alert","🔔 Prévenir les parents si pas fait",R0.alert!==false],...mkGS("game").kids.map(n=>["L"+n,`🔒 Bloquer le jeu de ${dn(n)} tant que pas révisé`,R0.lock.includes(n)])].map(([k,l,c])=>`<label class="gchk"><input type="checkbox" data-rvk="${esc(k)}"${c?" checked":""}> ${esc(l)}</label>`).join("")}<label class="mute">Points par séance prévue faite (0 = aucun)<input class="inp" type="number" min="0" max="20" inputmode="numeric" data-rvd="pts" value="${rvV("pts",+R0.pts||0)}"></label><button type="button" class="btn" data-rv="ptsok" style="width:100%">Enregistrer les points</button><p class="mute">Pas de créneau les jours fériés ni le dimanche pendant les vacances.</p>`;
+}
+document.addEventListener("change",async e=>{const k=e.target.dataset&&e.target.dataset.rvk;if(!k||!me)return;const c=e.target.checked,o={...RV()};openT.add("rvset");
+  if(k[0]==="L"&&k.length>1){const n=k.slice(1);o.lock=c?[...new Set([...o.lock,n])]:o.lock.filter(x=>x!==n)}else o[k]=c;try{await saveSet({revise:o});toast("Réglage enregistré ✓")}catch(_){}});
+// Mellina : lecture
+function rvSmTile(m){
+  if(!rvOn())return"";const L=rvSess(m,today()).filter(s=>s.kind==="lecture"&&s.end_at),t=L.reduce((a,s)=>a+ +s.done_min,0),r=rvRun(m);
+  return`<button class="sm-tile${t?" ok":""}" data-rv="smopen"><span>📖</span>Je lis<i>${r?"▶️ Continuer":t?`✅ ${t} min`:"10 minutes"}</i></button>`;
+}
+function rvSmView(m){
+  const s=rvRun(m),b=rvBook(m),bar=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">📖 Je lis</h1></div>`;
+  if(!s)return bar+(rvEnd==="ok"?`<div class="sm-bravo">🎉<br>Bravo ${esc(m)} !<br><small>Tu as bien lu</small></div>`:`<p class="ec-how">Choisis un livre et installe-toi bien.</p>`)+`<button class="sm-send" data-rv="read">▶️ Je commence à lire</button>`;
+  if(rvEnd)return bar+`<p class="ec-how">Quel livre as-tu lu ?</p><input class="inp" data-rvd="book" style="font-size:24px;text-align:center" placeholder="Titre du livre" value="${rvV("book",b)}" autocomplete="off"><button class="sm-send" data-rv="save">✅ Enregistrer</button><button class="btn ghost" data-rv="cont" style="margin-top:14px;font-size:18px">↩️ Je lis encore</button>`;
+  return bar+`<div class="ec-st"><span data-rvc="${s.id}">${rvClock(rvEl(s))}</span><b data-rvh="${s.id}">${rvHint(s)}</b><u><i data-rvb="${s.id}" style="animation:none;width:${Math.min(100,rvEl(s)/(s.planned*60)*100)}%"></i></u></div><div class="ec-ctl"><button data-rv="${s.run_at?"pause":"play"}"><span>${s.run_at?"⏸️":"▶️"}</span>${s.run_at?"Pause":"Continuer"}</button><button data-rv="fin"><span>✅</span>J’ai fini</button></div>`;
+}
+async function rvStart(m,o){
+  if(rvRun(m)){toast("Une séance est déjà en cours");return}if(gRun(m)&&!isScr(m)){toast("⏹️ Arrête d’abord ton jeu");return}
+  const r=await db(sb.from("rev_sess").insert({member:m,day:today(),kind:"rev",run_at:now(),...o}).select());
+  if(r.data&&r.data[0])D.rse.push(r.data[0]);rvEnd=false;delete RVD.note;delete RVD.book;delete RVD.page;render();if(!isSimple(m))window.scrollTo(0,0);load();
+}
+async function rvUpd(s,o){Object.assign(s,o);render();await db(sb.from("rev_sess").update(o).eq("id",s.id))}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest("[data-rv]");if(!b||!me||b.disabled)return;
+  const i=b.dataset.rv.indexOf("|"),c=i<0?b.dataset.rv:b.dataset.rv.slice(0,i),x=i<0?"":b.dataset.rv.slice(i+1),m=me.member,run=rvRun(m),V=k=>{const el=[...document.querySelectorAll("[data-rvd]")].find(z=>z.dataset.rvd===k);return el?el.value.trim():""};
+  const near=k=>{const w=b.closest("details,.box")||document,el=[...w.querySelectorAll("[data-rvd]")].find(z=>z.dataset.rvd===k);return el?el.value.trim():V(k)},clr=(...K)=>K.forEach(k=>delete RVD[k]);
+  b.disabled=true;
+  try{
+    if(c==="go"){const s=rvSlots(m).find(z=>String(z.id)===x);if(s)await rvStart(m,{subject:s.sj,slot_id:s.id,planned:s.minutes})}
+    else if(c==="gox")await rvStart(m,{subject:near("fs"),planned:+near("fm")||25});
+    else if(c==="test"){const t=D.rte.find(z=>String(z.id)===x);if(t)await rvStart(m,{subject:t.subject,planned:20})}
+    else if(c==="read")await rvStart(m,{kind:"lecture",planned:isSimple(m)?10:20,book:rvBook(m)||null});
+    else if(c==="smopen"){smView="lire";rvEnd=false;render();window.scrollTo(0,0)}
+    else if(c==="pause"&&run)await rvUpd(run,{acc_s:rvEl(run),run_at:null});
+    else if(c==="play"&&run)await rvUpd(run,{run_at:now()});
+    else if(c==="fin"&&run){rvEnd=true;run.run_at?await rvUpd(run,{acc_s:rvEl(run),run_at:null}):render()}
+    else if(c==="cont"&&run){rvEnd=false;await rvUpd(run,{run_at:now()})}
+    else if(c==="save"&&run){
+      const L=run.kind==="lecture",note=V("note"),mn=Math.min(Math.floor(rvEl(run)/60),run.planned+60);
+      if(!L&&note.length<3){toast("Écris en quelques mots ce que tu as travaillé ✍️");return}
+      if(mn<1){if(confirm("Moins d’une minute : effacer cette séance ?")){await db(sb.from("rev_sess").update({end_at:now(),run_at:null,done_min:0,note:"(annulée)"}).eq("id",run.id));rvEnd=false;load()}return}
+      const was=rvDay(m).miss;
+      await db(sb.from("rev_sess").update({end_at:now(),run_at:null,done_min:mn,note:note||null,...(L?{book:V("book")||null,page:+V("page")||null}:{})}).eq("id",run.id));
+      Object.assign(run,{end_at:now(),run_at:null,done_min:mn});const r=rvDay(m),p=+RV().pts||0;clr("note","book","page");document.activeElement.blur();
+      if(!L&&p>0&&was>0&&!r.miss&&PM()&&!isSimple(m))await db(sb.from("log").insert({member:m,label:"📚 Révision du jour",points:p,kind:"p"}));
+      if(isSimple(m)){rvEnd="ok";speak(`Bravo ${m}, tu as bien lu !`)}else{rvEnd=false;toast(L?`📖 ${durTxt(mn)} de lecture`:r.tgt&&!r.miss?`🎉 Révision du jour faite !${RV().lock.includes(m)?" Jeu débloqué 🎮":""}`:`📚 ${durTxt(mn)} enregistrées${r.miss?` · encore ${durTxt(r.miss)}`:""}`,4000)}
+      render();load()}
+    else if(c==="readok"){const mn=Math.round(+near("lm"));if(!(mn>0)){toast("Indique les minutes");return}await db(sb.from("rev_sess").insert({member:m,day:today(),kind:"lecture",planned:mn,end_at:now(),done_min:Math.min(mn,300),book:near("lb")||null,page:+near("lp")||null}));clr("lm","lp","lb");openT.delete("rvlec");toast("📖 Lecture notée");load()}
+    else if(c==="tadd"){const d=near("td");if(!d||d<today()){toast("Choisis la date du contrôle");return}await db(sb.from("rev_tests").insert({member:x,subject:near("ts"),day:d,note:near("tn")||null}));clr("td","tn");openT.delete("rvtest");toast("📝 Contrôle ajouté");load()}
+    else if(c==="tdel"){if(confirm("Supprimer ce contrôle ?")){await db(sb.from("rev_tests").delete().eq("id",x));load()}}
+    else if(c==="free"){await db(sb.from("rev_free").upsert({member:x,day:today(),by_member:m},{onConflict:"member,day"}));toast(`🔓 Jeu débloqué pour ${dn(x)} aujourd’hui`);load()}
+    else if(c==="lock"){await db(sb.from("rev_free").delete().eq("member",x).eq("day",today()));toast("🔒 Jeu rebloqué");load()}
+    else if(c==="padd"){const mn=Math.round(+near("pm"+x));if(!(mn>=5)){toast("Indique les minutes (5 minimum)");return}await db(sb.from("rev_sess").insert({member:x,day:today(),kind:"rev",subject:near("ps"+x),planned:mn,end_at:now(),done_min:Math.min(mn,240),by_member:m}));clr("pm"+x);toast(`✍️ Noté pour ${dn(x)}`);load()}
+    else if(c==="sdel"){if(confirm("Supprimer cette séance ?")){await db(sb.from("rev_sess").delete().eq("id",x));load()}}
+    // réglages
+    else if(c==="edit"){const s=D.rsl.find(z=>String(z.id)===x);if(s){rvEd=x;Object.assign(RVD,{sn:s.member,sw:s.wd,sa:String(s.at).slice(0,5),sm:s.minutes,ss:s.subject,sx:s.note||""});openT.add("rvset");render();const f=$("rvform");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})}}
+    else if(c==="ecan"){rvEd=null;clr("sn","sw","sa","sm","ss","sx");render()}
+    else if(c==="ldel"){if(confirm("Supprimer ce créneau ?")){await db(sb.from("rev_slots").delete().eq("id",x));if(rvEd===x)rvEd=null;load()}}
+    else if(c==="sadd"){const o={member:near("sn"),wd:+near("sw"),at:near("sa"),minutes:Math.round(+near("sm")),subject:near("ss"),note:near("sx")||null};if(!o.at||!(o.minutes>=5&&o.minutes<=240)||!o.subject){toast("Il manque l’heure, les minutes ou la matière");return}openT.add("rvset");
+      if(rvEd)await db(sb.from("rev_slots").update({...o,reminded_on:null,missed_on:null}).eq("id",rvEd));else await db(sb.from("rev_slots").insert(o));toast(rvEd?"Créneau modifié ✓":"Créneau ajouté ✓");rvEd=null;clr("sa","sm","ss","sx");document.activeElement.blur();load()}
+    else if(c==="xadd"){const d=near("xd"),l=near("xl");if(!d||!l){toast("Indique le nom et la date");return}openT.add("rvset");const o={...RV()};o.exams=[...(o.exams||[]),{n:near("xn"),l,d}];clr("xd","xl");document.activeElement.blur();await saveSet({revise:o});toast("🎓 Examen ajouté")}
+    else if(c==="xdel"){if(confirm("Supprimer cet examen ?")){openT.add("rvset");const o={...RV()};o.exams=(o.exams||[]).filter((_,j)=>j!==+x);await saveSet({revise:o})}}
+    else if(c==="ptsok"){openT.add("rvset");const p=Math.min(20,Math.max(0,Math.round(+near("pts")||0)));clr("pts");document.activeElement.blur();await saveSet({revise:{...RV(),pts:p}});toast("Points enregistrés ✓")}
+  }catch(_){}finally{b.disabled=false}
+});
 // ---------- Lot 22 : écriture et dictée (Mellina)
 // Phrases de tous les jours (CE1), 3 niveaux. *mot* = mot à bien regarder.
 const EC_BANK=[
