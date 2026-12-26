@@ -191,6 +191,13 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .sm-msg{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:10px 14px;font:inherit;font-size:20px;color:var(--ink);margin-bottom:8px;cursor:pointer}.sm-msg span{font-size:30px}.sm-msg i{margin-left:auto;font-size:15px;color:var(--mute);font-style:normal}.sm-msg.new{border-color:#f5a623;background:color-mix(in srgb,var(--sun) 14%,var(--card))}
 .vacban{background:color-mix(in srgb,#3b82f6 14%,var(--card));border-radius:12px;padding:8px 12px;margin:8px 0}.vacban.soon{background:color-mix(in srgb,var(--sun) 14%,var(--card))}.vacsel{margin:4px 0 0;padding:3px 6px;font-size:12.5px;max-width:220px}
 .sm-vac{font-size:24px;font-weight:800;background:color-mix(in srgb,#3b82f6 14%,var(--card));border-radius:18px;padding:10px;margin-bottom:12px}
+@font-face{font-family:"Ecole";src:url("ecriture.woff2") format("woff2");font-display:swap}
+.seyes{--u:.5em;position:relative;flex:1;text-align:left;font:400 clamp(23px,4.6vw,38px)/2em "Ecole",cursive;color:#1b2d6b;background-color:#fff;border:2px solid #c9d8f2;border-radius:14px;padding:0 .5em 1em .9em;background-image:linear-gradient(90deg,transparent .55em,#f08a9b .55em,#f08a9b calc(.55em + 2px),transparent calc(.55em + 2px)),repeating-linear-gradient(#0000 0 calc(1.5em - 1px),#6f8fd8 calc(1.5em - 1px) calc(1.5em + 1px),#0000 calc(1.5em + 1px) 2em),repeating-linear-gradient(#cfdcf5 0 1px,#0000 1px .5em);overflow:hidden}
+.seyes em{font-style:normal;color:#d6336c}.seyes button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.seyes button[aria-pressed=true]{color:#e03131;text-decoration:underline wavy 2px}
+.ec-how{font-size:21px;font-weight:700;margin:6px 0 12px}.ec-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}.ec-ear{border:0;background:var(--card);border-radius:16px;font-size:30px;padding:12px;cursor:pointer}
+.ec-st{border:3px solid var(--line);background:var(--card);border-radius:26px;padding:26px 14px;font-size:80px;line-height:1.1;margin:10px 0}.ec-st b{display:block;font-size:34px;margin-top:8px}.ec-st.say{border-color:var(--teal);animation:pul2 1.6s infinite}.ec-st u{display:block;height:12px;border-radius:8px;background:var(--line);margin-top:16px;overflow:hidden}.ec-st u i{display:block;height:100%;background:#46a758;animation:ecw linear both}@keyframes ecw{from{width:0}to{width:100%}}
+.ec-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.ec-ctl button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:12px 6px;font:inherit;font-size:19px;font-weight:800;cursor:pointer}.ec-ctl span{display:block;font-size:40px;line-height:1.2}.ec-ctl small{display:block;color:var(--mute);font-size:14px}.ec-ctl button:disabled{opacity:.4}
+.ec-nav{display:flex;gap:10px;margin-top:14px}.ec-nav .btn{flex:1;font-size:18px;padding:14px 8px}.ec-nav .btn:disabled{opacity:.35}.sm-send.soft{opacity:.55}.ec-pic{max-width:100%;max-height:260px;border-radius:16px;margin-top:12px}.sm-tile.ecr{border-color:#8b5cf6}
 .smode{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
 .sm-quit.hold{background:#fde8e8;color:#c62828;transition:background 3s}.sm-msg.sent{border-style:dashed}
 .demobar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#2b2140;color:#fff;border-radius:12px;padding:6px 8px;margin-bottom:8px;font-size:13px;font-weight:700}.demobar span{opacity:.75;font-weight:500}
@@ -277,7 +284,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${fs(f)} / ${fp(G)}</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${fs(G-f)}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -296,10 +303,11 @@ const opt=(x,sel)=>`<option value="${esc(x)}"${sel?" selected":""}>${nm(x)}</opt
 async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),q("bud_fixed"),q("bud_paid"),q("bud_tx").gte("day",new Date(Date.now()-400*864e5).toISOString().slice(0,10)),q("bud_caps"),q("bud_goals").order("created_at"),q("bud_pocket"),q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),q("bud_trash"),q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at")])}catch(_){useCache();return}
+  const NUL=Promise.resolve({data:[]}); // budget : retiré de l’appli (lot 22), données gardées en base
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10))])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses"].forEach((n,i)=>D[n]=r[i].data||[]);D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss"].forEach((n,i)=>D[n]=r[i].data||[]);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
@@ -377,7 +385,6 @@ function shop(m){
   let v="";
   if(shopView==="menu")return v+menuView(m);
   const P=D.products,need=P.filter(p=>p.need).sort((a,b)=>(!!a.taken_by-!!b.taken_by)||byName(a,b)),free=need.filter(p=>!p.taken_by).length;
-  v+=ticketBox(m);
   let na=`<form id="fadd"><div class="line"><input class="inp" id="qadd" placeholder="Ajouter (ex. : 2 baguettes)" autocomplete="off" enterkeyhint="done">${micBtn("qadd")}<button class="btn">Ajouter</button></div><select class="inp" id="qplace" aria-label="Où le ranger à la maison" style="font-size:13px;padding:5px 8px"><option value="">📦 Rangement : automatique</option>${PLACES.map(([k,ic,l])=>`<option value="${k}">${ic} ${l} (et le garder dans « À la maison »)</option>`).join("")}</select></form>`;
   const rowNeed=p=>{
     const t=p.taken_by,mine=t===m;
@@ -1381,12 +1388,14 @@ function simpleView(){
       const lab=k==="retour"?"École finie":MOM[k][1];
       if(val)return`<button class="sm-tile valid" disabled><span>${MOM[k][0]}</span>${lab}<i>✅ Validé par ${esc(dn(val.by_member))}</i></button>`;
       if(off)return`<button class="sm-tile off" disabled><span>${MOM[k][0]}</span>${lab}<i>${k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances":"😴 Pas aujourd’hui"}</i></button>`;
-      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
+      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}${ecTile(m)}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
   }else if(MOM[smView]){
     const L=rDueL(m,smView),[a,b]=rProg(m,smView);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
     v+=celebOn===smView?`<div class="sm-bravo">🎉<br>Bravo ${esc(m)} !<br><small>Tout est fait</small></div>`:"";
     v+=`<div class="sm-cards">${L.map(r=>{const d=rDoneT(r);return`<button class="sm-card${d?" ok":""}" data-rtick="${r.id}" aria-pressed="${!!d}">${r.photo?`<img data-photo="${esc(r.photo)}" alt="">`:`<span>${esc(r.icon)}</span>`}<b>${esc(r.label)}</b>${d?`<i>✅</i>`:""}</button>`}).join("")||`<p class="sm-h">Rien à faire 😊</p>`}</div>`;
+  }else if(smView==="ecr"){
+    v=ecView(m);
   }else if(smView==="inbox"){
     v=smInboxView(m);
   }else if(smView==="asks"){
@@ -2002,7 +2011,7 @@ function qdfBox(m){
 function goTo(spec){
   const [t,sub,sel]=String(spec).split("|");
   if(t){tab=t;edit=false;tedit=false;schEdit=false}if(t==="lists"&&sub){listView=sub;try{localStorage.setItem("fm_lv",sub)}catch(_){}}if(t==="plan"&&sub)famView=sub;
-  if(TSEL[sel])hTile=TSEL[sel];
+  if(TSEL[sel])hTile=TSEL[sel];if(sel==="[data-todo=ecr]"){tedit=true;openT.add("ecr")}
   helpOpen=false;render();window.scrollTo(0,0);
   if(sel)setTimeout(()=>{const el=document.querySelector(sel);if(!el)return;const dd=el.tagName==="DETAILS"?el:el.closest("details");if(dd){dd.open=true;if(dd.dataset.sec)secClosed.delete(dd.dataset.sec)}el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2600)},90);
 }
@@ -2033,12 +2042,10 @@ const HELP=[
 ["planning","🗓️","Emploi du temps","a","emploi du temps horaire ecole travail planning","Famille → 🗓️ Planning",["Touche « ✏️ Modifier mon emploi du temps »","Glisse le doigt sur les heures","L’appli s’en sert pour « rentre vers… »"],"plan|pl|"],
 ["infos","📇","Infos utiles (codes, numéros…)","a","info code wifi numero telephone adresse","Famille → 📇 Infos",["Touche une info pour la déplier","＋ pour en ajouter une"],"plan|inf|"],
 ["dates","⏰","Rappels, anniversaires, échéances","a","rappel anniversaire echeance date papier","Famille → ⏰ Dates",["Rappels qui reviennent : « ＋ Nouveau rappel »","Anniversaires et échéances en dessous"],"plan|dl|"],
-["budget","💶","Ajouter une dépense","p","depense argent achat magasin ticket budget","Onglet 💶 Budget",["Touche « ＋ Dépense / rentrée »","Montant, magasin ou resto, catégorie","＋ Ajouter un magasin en bas du menu"],"bud||"],
-["charges","📅","Charges fixes (loyer, abonnements…)","p","loyer abonnement prelevement charge fixe","Budget → 📅 Charges fixes",["Touche ✏️ pour modifier une charge","Ajoute des lignes de détail si besoin"],"bud||[data-sec=bfix]"],
-["corbeille","🗑️","Récupérer quelque chose supprimé","p","supprime annuler corbeille recuperer","Budget → 🗑️ Corbeille",["Les éléments restent 30 jours","Touche « Restaurer »"],"bud||[data-sec=btrash]"],
 ["valider","✅","Valider (photos, récompenses, routines)","p","valider photo recompense routine verifier","Maison → ✅ À valider / Fait par les enfants",["Regarde la photo ou la demande","Touche ✓ ou ✗"],"do||"],
 ["espace","⚙️","Espace parents (vacances, routines, points)","p","reglage parametre vacances routines euros points donner","Tâches → ✏️ Gérer les tâches",["Vacances et jours sans école","Routines des enfants, euros, donner des points"],"taches||"],
 ["mellina","👧","La tablette de Mellina","p","tablette mellina simple","Sur sa tablette",["Grosses cases : Lever, École finie, Coucher","« Parler à… » pour un message vocal","📺 compte à rebours et 🙋 « J’ai besoin d’aide »"],""],
+["ecriture","✏️","Écriture et dictée de Mellina","p","ecriture dictee orthographe phrase copier cahier ecole mellina voix","Tâches → ✏️ Gérer les tâches → ✏️ Écriture",["Ajoute tes phrases, une par ligne : elles passent en premier","🎤 : enregistre ta voix à la place de celle de la tablette","Réglages : nombre de phrases, niveau, coups d’œil, temps pour écrire","Sur sa tablette : case ✏️ J’écris"],"taches||[data-todo=ecr]"],
 ["notifs","🔔","Notifications : activer, son, tester","a","notification alerte son sonnerie recois pas test bruit","❓ Aide → 🔔 Tester mes notifications",["Sur iPhone : installe d’abord l’appli (Safari → Partager → Sur l’écran d’accueil)","Touche « 🔔 Activer les notifications » en haut de l’écran","iPhone : Réglages → Notifications → Foyer Mazouz → Sons ✓ et Bannières « Persistant »","Android : appui long sur l’icône → ⓘ → Notifications → choisis « Alerte » avec le son","Touche « 🔔 Tester mes notifications » : l’appli te dit ce qui bloque"],""],
 ["masquer","🙈","Masquer des rubriques","a","masquer cacher simplifier trop","❓ Aide → Rubriques affichées",["Décoche ce que tu n’utilises pas","Tu peux les remettre quand tu veux"],""],
 ["prevoir","🗓️","Prévoir une sortie","a","planifier prevoir sortie cinema demain ce soir avance","Maison → 🚪 Je sors → 🗓️ Prévoir",["Choisis le jour, l’heure, le lieu et avec qui","La famille est prévenue et le voit sur l’accueil","À l’heure prévue : ✓ Parti, +30 min ou ✕ Annulé"],"do||.whobox"],
@@ -2049,8 +2056,8 @@ const HELP=[
 ["visite","🎓","Revoir la visite guidée","a","tuto tutoriel visite guide debut","❓ Aide",["Touche « 🎓 Revoir la visite »"],""],
 ["sauvegarde","💾","Sauvegarde","p","sauvegarde backup copie","Score, tout en bas",["« 💾 Télécharger une sauvegarde »","Copie automatique chaque dimanche"],"rank||"]
 ].map(([k,ic,t,who,kw,w,s,go])=>({k,ic,t,who,kw,w,s,go}));
-const HELPSEC={wait:"finir",picks:"prendre",game:"jeuparent",rout:"routines",routp:"valider",msg:"messages",msgh:"messages",feed:"signaler",need:"courses",rap:"dates",btx:"budget",bfix:"charges",btrash:"corbeille",asgall:"assign",watch:"garde",act:"taches",home:"courses"};
-const SECL={msg:"💬 Messages",msgh:"📜 Historique des messages",rout:"🔁 Mes routines",routp:"🔁 Routines du jour",rap:"⏰ Rappels du jour",asgall:"📋 Tâches assignées",feed:"🛠️ Signalements",game:"🎮 Jeu",watch:"👀 Garde",picks:"🙋 Tâches à prendre",act:"🕘 Mes actions",need:"🛒 À racheter",home:"🏠 À la maison",bpart:"⚖️ Qui a payé quoi",bgoal:"🎯 Objectifs d’épargne",brev:"💼 Revenus fixes",bcat:"📊 Où part l’argent"};
+const HELPSEC={wait:"finir",picks:"prendre",game:"jeuparent",rout:"routines",routp:"valider",msg:"messages",msgh:"messages",feed:"signaler",need:"courses",rap:"dates",asgall:"assign",watch:"garde",act:"taches",home:"courses"};
+const SECL={msg:"💬 Messages",msgh:"📜 Historique des messages",rout:"🔁 Mes routines",routp:"🔁 Routines du jour",rap:"⏰ Rappels du jour",asgall:"📋 Tâches assignées",feed:"🛠️ Signalements",game:"🎮 Jeu",watch:"👀 Garde",picks:"🙋 Tâches à prendre",act:"🕘 Mes actions",need:"🛒 À racheter",home:"🏠 À la maison"};
 const fold=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 let helpOpen=false,helpQ="",helpK=null,tourStep=-1;
 const hideKey=()=>"fm_hide_"+(me?me.member:"");
@@ -2083,7 +2090,7 @@ function smNow(m){
   if(A.length)return`<button class="sm-nowc" data-smnow="asks" data-say="Maintenant : ${esc(A[0].task_name)}"><small>👉 Maintenant</small><span>${esc(A[0].icon||"👉")}</span><b>${esc(A[0].task_name)}</b></button>`;
   return"";
 }
-const SMEXPL="Touche la grosse case qui brille pour savoir quoi faire. Les cases Lever, École finie et Coucher, c’est tes routines : touche chaque image quand c’est fait. Parler à, pour envoyer un message à Papa ou Maman. Et si tu as besoin d’aide, touche J’ai besoin d’aide.";
+const SMEXPL="Touche la grosse case qui brille pour savoir quoi faire. Les cases Lever, École finie et Coucher, c’est tes routines : touche chaque image quand c’est fait. J’écris, c’est pour copier des phrases et faire une dictée. Parler à, pour envoyer un message à Papa ou Maman. Et si tu as besoin d’aide, touche J’ai besoin d’aide.";
 // ---------- Lot 20 : photos, annulation, sorties prévues, bonus, noter à la place, tuiles
 // Photos de profil (gardées sur l'appareil)
 const PHA=(()=>{try{return JSON.parse(localStorage.getItem("fm_pha")||"{}")}catch(_){return{}}})(),PHQ=new Set();
@@ -2286,6 +2293,7 @@ function l20Panel(){
   let v=`<h2>🎮 Jeu, écrans et garde</h2>`;
   if(!D.gameErr)v+=o("gset",`⚙️ Réglages du jeu (${esc(mkGS("game").kids.join(", "))})`,gSetForm("game"))+o("sset",`⚙️ Réglages écran (${esc(mkGS("screen").kids.join(", "))})`,gSetForm("screen"));
   if(!D.watchErr)v+=wSetHtml();
+  if(SIMPLE().length)v+=`<h2>✏️ Écriture</h2>`+o("ecr",`✏️ Écriture et dictée de ${esc(SIMPLE().join(", "))}`,ecPanel());
   if(D.l20Err)return v+needSql("25_lot20.sql");
   v+=`<h2>⭐ Tâches spontanées, machines, sorties, photos</h2>`;
   if(PM())v+=o("bset","⭐ Bonus des tâches spontanées",`<form id="fbon"><label class="gchk"><input type="checkbox" id="bnon"${b.on!==false?" checked":""}> Bonus activé</label><div class="line"><label class="mute" style="flex:1">Petite tâche (points en plus)<input class="inp" type="number" min="0" id="bnp" value="${+b.pts}"></label><label class="mute" style="flex:1">Linge + vaisselle complets (points au total)<input class="inp" type="number" min="0" id="bnc" value="${+b.combo}"></label><label class="mute" style="flex:1">Maximum par semaine<input class="inp" type="number" min="0" id="bnm" value="${+b.max}"></label></div><p class="mute" style="margin:0 0 6px">Aujourd’hui : +${+b.pts} pts = ${eur(b.pts*RATE())} · ${+b.combo} pts = ${eur(b.combo*RATE())}. Payé après votre ✓ OK.</p><button class="btn" style="width:100%">Enregistrer</button></form>`);
@@ -2509,8 +2517,6 @@ function render(){
     else if(listView==="menu"){shopView="menu";v+=shop(m)}
     else if(listView==="todo")v+=todoTab(m);
     else v+=ideaTab();
-  }else if(tab==="bud"){
-    v+=budgetTab(m);
   }else if(tab==="rank"){
     v+=ptsBar(m);
     v+=teamBox();
@@ -2544,7 +2550,7 @@ function render(){
   const free=D.products.filter(p=>p.need&&!p.taken_by).length;
   const ta=myTodoAlerts(m),bd=n=>n?`<span class="badge">${n}</span>`:"";
   const myAsg=D.lot5Err?0:D.assigns.filter(a=>a.to_member===m).length+D.waiting.length;
-  const TABS=[["do","🏠","Maison",bd(D.alerts.filter(a=>alWait(a,m)||msgUnread(a,m)).length+(D.famErr?0:D.messages.filter(x=>x.member!==m&&x.created_at>wallSeen&&Date.now()-new Date(x.created_at)<MS14).length)+(D.lot5Err?0:D.rappels.filter(r=>rapState(r)==="ask").length))],["taches","🧹","Tâches",bd(myAsg)],["lists","📝","Listes",bd(free+ta)],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["bud","💶","Budget",""],["rank","🏆","Score",""]];
+  const TABS=[["do","🏠","Maison",bd(D.alerts.filter(a=>alWait(a,m)||msgUnread(a,m)).length+(D.famErr?0:D.messages.filter(x=>x.member!==m&&x.created_at>wallSeen&&Date.now()-new Date(x.created_at)<MS14).length)+(D.lot5Err?0:D.rappels.filter(r=>rapState(r)==="ask").length))],["taches","🧹","Tâches",bd(myAsg)],["lists","📝","Listes",bd(free+ta)],["plan","👨‍👩‍👧","Famille",bd(D.birthdays.filter(b=>nextBday(b).days<=1).length)],["rank","🏆","Score",""]];
   $("app").innerHTML=`<h1>${APP} · ${esc(m)}${me.is_parent?"":""}<button class="btn ghost" data-logout="1" style="float:right;padding:3px 10px">Quitter</button><button class="btn ghost" data-help="*" style="float:right;padding:3px 10px;margin-right:6px" aria-label="Aide">❓</button></h1>
   ${OFF?`<div class="off" role="status">📴 Hors connexion${D.cachedAt?` · données d’${ago(D.cachedAt).replace("il y a ","il y a ")}`:""}<br>La liste de courses marche quand même${OUT.length?` · ${OUT.length} modification${OUT.length>1?"s":""} en attente d’envoi`:""}.</div>`:""}
   ${PUSH&&!pushOn?`<button class="btn sun" data-push="1" style="width:100%;margin-bottom:12px">🔕 Tu ne reçois rien : 🔔 Activer les notifications</button>`:""}
@@ -2934,6 +2940,336 @@ document.addEventListener("submit",async e=>{
 });
 document.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(!busy()){pend=false;render()}},80)});
 
+// ---------- Lot 22 : écriture et dictée (Mellina)
+// Phrases de tous les jours (CE1), 3 niveaux. *mot* = mot à bien regarder.
+const EC_BANK=[
+`Je mange une *pomme* rouge.
+Le chat dort sur mon lit.
+Maman prépare le *repas*.
+Je me lave les *mains*.
+Il fait *beau* dehors.
+Mon *cartable* est lourd.
+Papa conduit la *voiture*.
+Je bois un *verre* de lait.
+Le chien court dans le *jardin*.
+J'aime le *chocolat*.
+Ma *sœur* lit un livre.
+Mon frère joue au *ballon*.
+Je range ma *chambre*.
+La *lune* brille ce soir.
+Je mets mon *manteau* bleu.
+Il pleut *aujourd'hui*.
+Je dessine une *maison*.
+Le *bus* arrive à l'heure.
+J'ai perdu une *dent*.
+Tu es ma *copine*.
+Le gâteau est très *bon*.
+Je brosse mes *cheveux*.
+La *porte* est fermée.
+Nous allons à la *plage*.
+Le bébé *pleure* beaucoup.
+J'ai *froid* aux pieds.
+Mon *pull* est tout neuf.
+La fleur sent *bon*.
+Je dis *merci* à mamie.
+Le *facteur* passe le matin.
+J'ouvre la *fenêtre*.
+Il y a du *pain* sur la table.
+Je *ferme* les yeux.
+Mon *doudou* est sous le lit.
+L'oiseau *chante* dans l'arbre.
+Je *saute* à la corde.
+Le lapin a de grandes *oreilles*.
+Où est mon *crayon* ?
+Tu viens *jouer* ?
+Je suis très *contente* !
+La *neige* est blanche.
+Le train est en *retard*.
+J'ai *sept* ans.
+Mon *vélo* est rose.
+Je *compte* jusqu'à cent.
+Elle porte une *robe* verte.
+Nous *sommes* à la maison.
+Les *enfants* jouent dehors.
+Je mets la *table*.
+Bonne *nuit*, Papa !`,
+`Je prends mon *goûter* après l'école.
+Est-ce que je peux *regarder* un dessin animé ?
+Maman, où sont mes *chaussures* ?
+Je me *brosse* les dents avant de dormir.
+Le *samedi*, je vais à la danse.
+Ma *maîtresse* est très gentille.
+Nous mangeons des *pâtes* ce soir.
+J'ai *oublié* mon cahier à la maison.
+Est-ce que tu veux *jouer* avec moi ?
+Le *mercredi*, je n'ai pas école.
+Je fais un *dessin* pour mon papa.
+Il y a *beaucoup* de monde au marché.
+J'aide maman à *plier* le linge.
+Ma cousine *habite* dans une grande maison.
+Je voudrais un *verre* d'eau, s'il te plaît.
+Nous avons *mangé* une bonne pizza.
+Mes *copines* sont dans la cour.
+Je lis une *histoire* avant de dormir.
+Le *petit* chat noir a très faim.
+J'ai mis mes *gants* et mon bonnet.
+Demain, c'est mon *anniversaire* !
+Est-ce que je peux *avoir* un bonbon ?
+Je *cherche* mon crayon vert.
+Papa *travaille* beaucoup cette semaine.
+Le *médecin* regarde ma gorge.
+Je *monte* les escaliers sans courir.
+Nous *allons* au parc avec les enfants.
+La *cloche* sonne à midi.
+Je *partage* mon goûter avec mon amie.
+Ma grande sœur *révise* dans sa chambre.
+Il ne faut pas *crier* dans la classe.
+Je *téléphone* à ma mamie le dimanche.
+J'ai *rangé* tous mes jouets.
+Tu peux *fermer* la porte, s'il te plaît ?
+Le *soleil* se couche derrière la maison.
+Les *feuilles* tombent en automne.
+Je mets du *beurre* sur mon pain.
+Nous *faisons* un gâteau au chocolat.
+J'ai *mal* au ventre ce matin.
+Ma *trousse* est dans mon cartable.
+Il est *huit* heures, je me lève.
+Je me *lave* les mains avant de manger.
+La *boulangère* vend du pain chaud.
+Je *traverse* la rue avec un adulte.
+Mon frère écoute de la *musique*.
+Pourquoi est-ce que tu *pleures* ?
+J'ai *trouvé* un joli caillou.
+Le *poisson* nage dans l'eau claire.
+Nous *aimons* aller à la piscine.
+Je suis *fatiguée*, je vais au lit.`,
+`Ce matin, j'ai mangé des *tartines* avec de la confiture.
+Est-ce que je peux *inviter* ma copine à la maison ?
+Hier, nous sommes allés au *cinéma* avec Papa et Maman.
+Quand il pleut, je prends mon *parapluie* rouge.
+J'ai fini mes *devoirs*, alors je peux jouer.
+Maman est *partie* faire les courses au magasin.
+Pendant les *vacances*, je dors chez ma cousine.
+Je n'aime pas les épinards, *mais* j'aime les carottes.
+Ma *maîtresse* m'a dit que j'avais bien travaillé.
+Dans mon *cartable*, il y a trois cahiers et une trousse.
+Mes *copines* et moi, nous jouons à la marelle.
+Papa m'a *accompagnée* à l'école en voiture.
+Je voudrais *apprendre* à nager comme les grands.
+Les *oiseaux* construisent un nid dans le grand arbre.
+Ce soir, on mange du *poulet* avec des frites.
+J'ai *écrit* une lettre à ma grand-mère.
+Est-ce que tu as *vu* mes lunettes de soleil ?
+Le *dimanche*, toute la famille mange ensemble.
+Je suis *tombée* dans la cour, mais je n'ai pas pleuré.
+Avant de sortir, je mets mon *écharpe* et mes gants.
+Nous avons *planté* des fleurs devant la maison.
+Quand je serai *grande*, je serai danseuse.
+Il faut *éteindre* la lumière avant de partir.
+Ma sœur m'a *prêté* son livre préféré.
+À la *cantine*, j'ai mangé de la soupe et du fromage.
+Les enfants *attendent* le bus devant l'école.
+J'ai *reçu* un beau cadeau pour mon anniversaire.
+Le chien a *peur* du bruit de l'orage.
+Je *mélange* la farine, les œufs et le sucre.
+Est-ce qu'on peut *aller* au parc après le goûter ?
+Il y a *vingt* élèves dans ma classe.
+Mon frère est *malade*, il reste dans son lit.
+Je *dois* boire de l'eau quand il fait chaud.
+Nous avons *regardé* les étoiles dans le ciel.
+J'ai *perdu* mon bonnet dans la cour de l'école.
+Ma tante nous a *apporté* des gâteaux au miel.
+Le *printemps* arrive et les arbres sont en fleurs.
+J'ai *demandé* pardon à ma copine.
+La *bibliothèque* est ouverte le mercredi.
+Tu peux *m'aider* à lacer mes chaussures ?
+Les *chevaux* courent très vite dans le pré.
+J'ai mis la *vaisselle* sale dans la machine.
+Demain matin, je me *réveille* à sept heures.
+Nous *prenons* le train pour aller à la mer.
+Je connais ma poésie par *cœur*.
+Il fait *nuit*, les magasins sont fermés.
+Ma maman a de *beaux* cheveux noirs.
+J'*écoute* bien quand la maîtresse parle.
+Mes *parents* sont fiers de moi.
+Aujourd'hui, j'ai fait une dictée sans *faute* !`
+].map((t,i)=>t.split("\n").map(b=>({b,lv:i+1})));
+const EC_S=()=>({on:true,n:4,lv:1,peek:3,pace:1,...(D.set.ecriture||{})});
+const EC_SM=new Set("le la les un une des du de à au aux en et ou mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs ce cet cette ces je tu il elle on nous vous ils elles que qui ne si dans sur sous avec pour par chez sans très est-ce y se me te".split(" "));
+const ecTxt=b=>String(b).replace(/\*/g,"");
+const ecTok=b=>ecTxt(b).trim().replace(/\s+([?!:;])/g,"\u00a0$1").split(/ +/);
+const ecW=w=>w.toLowerCase().replace(/[’]/g,"'").replace(/[\u00a0.,;:!?…«»"()]/g,"");
+const ecLen=g=>g.reduce((a,w)=>a+ecW(w).length,0);
+let EC=null,ER={k:0,steps:[],tok:0,pause:true,fin:false,peek:0,w0:0,w1:0,t:null,au:null},ecPic=null,ecLock=null;
+try{const j=JSON.parse(localStorage.getItem("fm_ecr")||"null");if(j&&Array.isArray(j.ph))EC=j}catch(_){}
+const ecSave=()=>{try{localStorage.setItem("fm_ecr",JSON.stringify(EC))}catch(_){}};
+const ecDraw=()=>{if(smView==="ecr")render()};
+// mots ratés à la dernière séance où ils sont passés → à revoir
+function ecDue(m){const seen={},out=[];(D.ecss||[]).filter(s=>s.member===m).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).forEach(s=>(s.items||[]).forEach(it=>{const miss=new Set((it.miss||[]).map(ecW));ecTok(it.t).map(ecW).forEach(w=>{if(!w||seen[w])return;seen[w]=1;if(miss.has(w))out.push(w)})}));return out}
+function ecNew(m,other){
+  const S=EC_S(),n=Math.min(6,Math.max(2,+S.n||4)),done={},mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  (D.ecss||[]).filter(s=>s.member===m).forEach(s=>(s.items||[]).forEach(it=>{done[it.t]=Math.max(done[it.t]||0,+new Date(s.created_at))}));
+  const skip=new Set(other&&EC?EC.ph.map(p=>ecTxt(p.b)):[]),ok=p=>!skip.has(ecTxt(p.b));
+  const mine=(D.ecph||[]).filter(p=>p.active!==false).map(p=>({b:p.body,au:p.audio||null,own:1})),bank=EC_BANK[Math.min(3,Math.max(1,+S.lv||1))-1];
+  const due=new Set(ecDue(m).filter(w=>!EC_SM.has(w))),has=p=>ecTok(p.b).some(w=>due.has(ecW(w))),old=p=>done[ecTxt(p.b)]||0;
+  const pick=[],put=(L,max)=>{for(const p of L){if(pick.length>=n||max<=0)return;if(ok(p)&&!pick.some(x=>ecTxt(x.b)===ecTxt(p.b))){pick.push(p);max--}}};
+  put(mine.filter(p=>!old(p)),n);                       // phrases des parents jamais faites
+  put(mix([...mine,...EC_BANK.flat()].filter(has)),2);  // mots à revoir
+  put(mix(mine),1);
+  put(mix(bank.filter(p=>!old(p))),n);put(bank.slice().sort((a,b)=>old(a)-old(b)),n);put(mine,n);
+  EC={day:today(),step:"copy",ph:pick.map(p=>({b:p.b,au:p.au||null})),i:0,peeks:0,miss:{}};ecPic=null;ecStop();ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;ecSave();
+}
+// --- Voix
+function ecVoice(){try{const V=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));return V.find(v=>/fr.FR/i.test(v.lang)&&v.localService)||V.find(v=>/fr.FR/i.test(v.lang))||V[0]||null}catch(_){return null}}
+function ecStop(){ER.tok++;clearTimeout(ER.t);if(ER.au){try{ER.au.pause()}catch(_){}ER.au=null}try{speechSynthesis.cancel()}catch(_){}}
+function ecSay(t,rate,cb){
+  const tok=ER.tok;let end=false;const fin=()=>{if(end)return;end=true;if(tok===ER.tok){clearTimeout(ER.t);cb&&cb()}};
+  if(!("speechSynthesis" in window)){toast("Cette tablette ne sait pas lire à voix haute",4000);ER.t=setTimeout(fin,1500);return}
+  setTimeout(()=>{if(tok!==ER.tok)return;try{const u=new SpeechSynthesisUtterance(t),v=ecVoice();u.lang="fr-FR";if(v)u.voice=v;u.rate=rate||.75;u.onend=fin;u.onerror=fin;ER.u=u;speechSynthesis.speak(u)}catch(_){fin()}},80);
+  ER.t=setTimeout(fin,4000+t.length*170/(rate||.75)); // filet de sécurité si la voix ne répond pas
+}
+async function ecAudio(k,txt,cb){
+  const tok=ER.tok;let end=false;const fin=()=>{if(end)return;end=true;if(tok===ER.tok){clearTimeout(ER.t);cb&&cb()}},alt=()=>{if(!end&&tok===ER.tok){end=true;ER.au=null;ecSay(txt,.7,cb)}};
+  try{let u=PH[k];if(!u){const {data}=await sb.storage.from("preuves").createSignedUrl(k,3600);u=data&&data.signedUrl;if(u)PH[k]=u}
+    if(tok!==ER.tok)return;if(!u){alt();return}
+    const a=new Audio(u);ER.au=a;a.onended=fin;a.onerror=alt;ER.t=setTimeout(fin,90000);await a.play()}catch(_){alt()}
+}
+const EC_PT={",":"virgule",".":"point","?":"point d’interrogation","!":"point d’exclamation",";":"point-virgule",":":"deux points","…":"points de suspension"};
+const ecSpk=g=>{const t=g.join(" "),p=EC_PT[t.slice(-1)];return p?t.replace(/[\u00a0.,;:!?…]+$/,"")+", "+p+".":t};
+function ecGroups(b){
+  const G=[];let g=[];ecTok(b).forEach(w=>{g.push(w);if(/[.,;:!?…]$/.test(w)||(!EC_SM.has(ecW(w))&&(g.length>=3||ecLen(g)>=11))){G.push(g);g=[]}});if(g.length)G.push(g);
+  if(G.length>1){const l=G[G.length-1],p=G[G.length-2];if(l.length===1&&ecLen(l)<=5&&!/[.,;:!?…]$/.test(p[p.length-1]))G.splice(-2,2,[...p,...l])}
+  return G;
+}
+function ecSteps(i){
+  const p=EC.ph[i],t=ecTxt(p.b),S=[{say:`Phrase ${i+1}. Écoute bien.`,rate:.85}],pc=+EC_S().pace||1;
+  if(p.au){const w=Math.max(9000,ecLen(ecTok(t))*1100*pc);S.push({au:p.au,t,all:1},{wait:w,g:0},{au:p.au,t,g:1},{wait:w,g:1},{say:"Je relis.",rate:.85,re:1},{au:p.au,t,re:1});return S}
+  S.push({say:t,rate:.75,all:1},{wait:1200,all:1});
+  ecGroups(p.b).forEach((g,x)=>{const w=Math.max(4500,ecLen(g)*850*pc);S.push({say:ecSpk(g),rate:.6,g:x},{wait:w,g:x},{say:ecSpk(g),rate:.6,g:x},{wait:w,g:x})});
+  S.push({say:"Je relis.",rate:.85,re:1},{say:ecGroups(p.b).map(ecSpk).join(" "),rate:.7,re:1});return S;
+}
+function ecGo(k){
+  ecStop();if(smView!=="ecr"||!EC||EC.step!=="dict")return;
+  ER.k=k;ER.pause=false;const s=ER.steps[k],tok=ER.tok,nx=()=>{if(tok===ER.tok)ecGo(k+1)};ER.fin=!s;
+  if(!s){ecDraw();return}
+  if(s.wait){ER.w0=Date.now();ER.w1=s.wait;ER.t=setTimeout(nx,s.wait)}else if(s.au)ecAudio(s.au,s.t,nx);else ecSay(s.say,s.rate,nx);
+  ecDraw();
+}
+const ecPhrase=i=>{EC.i=i;ecSave();ER.steps=ecSteps(i);ecGo(0)};
+const ecPause=()=>{ecStop();ER.pause=true;ecDraw()};
+async function ecAwake(on){try{if(on){if(!ecLock&&navigator.wakeLock){ecLock=await navigator.wakeLock.request("screen");ecLock.addEventListener("release",()=>{ecLock=null})}}else if(ecLock){await ecLock.release();ecLock=null}}catch(_){ecLock=null}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&EC&&EC.step==="dict"&&!ER.pause&&smView==="ecr"){ecStop();ER.pause=true;ecDraw()}});
+// --- Écran de Mellina
+const ecStars=n=>"⭐".repeat(n)+"☆".repeat(Math.max(0,3-n));
+function ecTile(m){
+  if(D.ecErr||EC_S().on===false)return"";
+  const T=(D.ecss||[]).filter(s=>s.member===m&&s.day===today()),run=EC&&EC.day===today()&&EC.step!=="end"&&EC.step!=="copy";
+  return`<button class="sm-tile ecr${T.length?" ok":""}" data-ec="open"><span>✏️</span>J’écris<i>${run?"▶️ Continuer":T.length?"✅ Fait "+"⭐".repeat(Math.max(...T.map(s=>s.stars))):`${EC_S().n} phrases`}</i></button>`;
+}
+function ecShow(p){ // phrase en écriture attachée, mots difficiles en couleur
+  const auto=!/\*/.test(p.b);let on=false;
+  return p.b.trim().replace(/\s+([?!:;])/g,"\u00a0$1").split(/ +/).map(w=>{const a=/\*/.test(w),c=ecTxt(w),h=auto?ecW(c).length>=6:a;return h?`<em>${esc(c)}</em>`:esc(c)}).join(" ");
+}
+function ecView(m){
+  const bar=(t,c)=>`<div class="sm-bar"><button class="sm-back" data-ec="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
+  if(!EC||!EC.ph.length)return bar("✏️ J’écris")+`<p class="sm-h">Pas de phrase pour l’instant</p>`;
+  const N=EC.ph.length;
+  if(EC.step==="copy")return bar("✏️ Je copie")+`<p class="ec-how">📓 Recopie dans ton cahier. Regarde bien les mots en couleur !</p>`+
+    EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecShow(p)}</div></div>`).join("")+
+    `<button class="sm-send" data-ec="ready">✅ J’ai fini de copier</button><button class="btn ghost" data-ec="other" style="margin-top:14px;font-size:18px">🎲 D’autres phrases</button>`;
+  if(EC.step==="ready")return bar("🎧 La dictée")+`<div class="sm-bravo">📓<br>Tourne la page<br><small>Prends ton crayon. Les phrases vont se cacher.</small></div><button class="sm-send" data-ec="start">▶️ Je suis prête</button><button class="btn ghost" data-ec="back" style="margin-top:14px;font-size:18px">👀 Revoir les phrases</button>`;
+  if(EC.step==="dict"){
+    const s=ER.steps[ER.k]||{},left=Math.max(0,(+EC_S().peek||0)-EC.peeks),pk=ER.peek>Date.now(),last=EC.i>=N-1;
+    const box=pk?`<div class="seyes">${ecShow(EC.ph[EC.i])}</div>`:ER.fin?`<div class="ec-st">🎉<b>Phrase finie !</b></div>`:ER.pause?`<div class="ec-st">⏸️<b>En pause</b></div>`:s.wait&&!s.all?`<div class="ec-st">✍️<b>Écris…</b><u><i style="animation-duration:${ER.w1}ms;animation-delay:-${Math.min(ER.w1,Date.now()-ER.w0)}ms"></i></u></div>`:`<div class="ec-st say">🔊<b>Écoute…</b></div>`;
+    return bar("🎧 Dictée",`${EC.i+1}/${N}`)+box+
+     `<div class="ec-ctl">${ER.fin||pk?"":`<button data-ec="${ER.pause?"play":"pause"}"><span>${ER.pause?"▶️":"⏸️"}</span>${ER.pause?(ER.steps.length?"Continuer":"Commencer"):"Pause"}</button>`}${pk||!ER.steps.length?"":`<button data-ec="again"><span>🔁</span>Répéter</button>`}${ER.fin||pk||!ER.steps.length?"":`<button data-ec="skip"><span>⏩</span>J’ai écrit, la suite</button>`}${pk?"":`<button data-ec="peek"${left?"":" disabled"}><span>👀</span>Voir 4 secondes<small>${left?`encore ${left}`:"fini"}</small></button>`}</div>
+     <div class="ec-nav"><button class="btn ghost" data-ec="prev"${EC.i?"":" disabled"}>⬅️ Phrase d’avant</button>${last?"":`<button class="btn${ER.fin?"":" ghost"}" data-ec="next">Phrase suivante ➡️</button>`}</div>${last?`<button class="sm-send${ER.fin?"":" soft"}" data-ec="check">✅ J’ai fini la dictée</button>`:""}`;
+  }
+  if(EC.step==="corr")return bar("🔍 Je corrige")+`<p class="ec-how">Compare avec ton cahier. Touche les mots où tu t’es trompée.</p>`+
+    EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecTok(p.b).map((w,x)=>`<button data-ec="w|${i}|${x}" aria-pressed="${(EC.miss[i]||[]).includes(x)}">${esc(w)}</button>`).join(" ")}</div></div>`).join("")+`<button class="sm-send" data-ec="done">✅ J’ai tout vérifié</button>`;
+  const bad=[...new Set(EC.bad||[])];
+  return bar("✏️ Bravo !")+`<div class="sm-bravo">${"⭐".repeat(EC.stars||1)}<br>Bravo ${esc(m)} !<br><small>${bad.length?"Tu vas revoir ces mots un autre jour":"Zéro faute, magnifique !"}</small></div>${bad.length?`<div class="seyes">${bad.map(w=>`<em>${esc(w)}</em>`).join(" &nbsp; ")}</div>`:""}`+
+    (EC.sent?`<p class="sm-h">📩 Papa et Maman sont prévenus !</p>`:`${ecPic?`<img class="ec-pic" src="${ecPic.url}" alt="Photo du cahier">`:""}<button class="btn ghost" data-ec="photo" style="font-size:22px;padding:16px;margin-top:14px;width:100%">📷 ${ecPic?"Refaire la photo":"Photo de mon cahier"}</button><button class="sm-send" data-ec="send">📩 Envoyer à Papa et Maman</button>`)+
+    `<button class="btn ghost" data-ec="new" style="margin-top:14px;font-size:18px">🔁 Encore des phrases</button>`;
+}
+async function ecDone(m){
+  const items=EC.ph.map((p,i)=>{const T=ecTok(p.b);return{t:ecTxt(p.b),miss:[...new Set((EC.miss[i]||[]).map(x=>ecW(T[x])).filter(Boolean))]}}),bad=items.flatMap(x=>x.miss),tot=items.reduce((a,x)=>a+ecTok(x.t).length,0);
+  const stars=bad.length<=1?3:bad.length<=Math.ceil(tot*.2)?2:1;
+  await db(sb.from("ecr_sess").insert({member:m,day:today(),items,stars,peeks:EC.peeks}));
+  EC.bad=bad;EC.stars=stars;EC.step="end";ecSave();ecAwake(false);render();window.scrollTo(0,0);ecSay(stars===3?`Bravo ${m} ! Trois étoiles !`:`Bravo ${m}, tu as bien travaillé !`,.9);load();
+}
+async function ecSend(m){
+  let photo=null;
+  if(ecPic){toast("Envoi de la photo…",8000);photo=`ecriture-${norm(m).replace(/[^a-z0-9]/g,"")}-${Date.now()}.jpg`;const up=await sb.storage.from("preuves").upload(photo,ecPic.blob,{contentType:"image/jpeg"});if(up.error){toast("Photo non envoyée, réessaie",5000);return}}
+  const bad=[...new Set(EC.bad||[])];
+  await db(sb.from("alerts").insert({author:m,targets:PARENTS(),kind:"msg",photo,body:`✏️ ${m} a fini sa dictée ${"⭐".repeat(EC.stars||1)}${bad.length?` · à revoir : ${bad.slice(0,8).join(", ")}`:" · zéro faute !"}`}));
+  EC.sent=true;ecSave();ecSay("C’est envoyé à Papa et Maman !",.9);render();load();
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest("[data-ec]");if(!b||!me||b.disabled)return;
+  const [c,x,y]=b.dataset.ec.split("|"),m=me.member,top=()=>{render();window.scrollTo(0,0)};
+  try{
+    if(c==="open"){if(!EC||EC.day!==today()||EC.step==="end")ecNew(m);smView="ecr";ER.pause=true;if(!EC.ph[EC.i])EC.i=0;top();if(EC.step==="copy"){ecStop();ecSay("Recopie les phrases dans ton cahier. Regarde bien les mots en couleur.",.85)}}
+    else if(c==="home"){ecStop();ER.pause=true;ecAwake(false);smView="home";top()}
+    else if(c==="say"){ecStop();const p=EC.ph[+x];p.au?ecAudio(p.au,ecTxt(p.b)):ecSay(ecTxt(p.b),.7)}
+    else if(c==="other"||c==="new"){ecNew(m,true);top()}
+    else if(c==="ready"){ecStop();EC.step="ready";ecSave();top();ecSay("Tourne la page de ton cahier, et prends ton crayon.",.85)}
+    else if(c==="back"){ecStop();EC.step="copy";ecSave();top()}
+    else if(c==="start"){EC.step="dict";ecAwake(true);window.scrollTo(0,0);ecPhrase(0)}
+    else if(c==="pause")ecPause();
+    else if(c==="play"){ecAwake(true);ER.steps.length?ecGo(ER.k):ecPhrase(EC.i)}
+    else if(c==="again"){const S=ER.steps,s=S[ER.k];let k=!s||s.re?S.findIndex(z=>z.re):s.g!==undefined?S.findIndex(z=>z.g===s.g):0;ecGo(Math.max(0,k))}
+    else if(c==="skip"){const S=ER.steps,s=S[ER.k]||{},g=s.g===undefined?-1:s.g;let k=s.re?S.length:S.findIndex(z=>z.g>g);if(k<0)k=S.findIndex(z=>z.re);ecGo(k<0?S.length:k)}
+    else if(c==="peek"){const run=!ER.pause&&!ER.fin;if(EC.peeks>=(+EC_S().peek||0))return;ecStop();EC.peeks++;ecSave();ER.peek=Date.now()+4000;render();const i=EC.i;setTimeout(()=>{ER.peek=0;if(run&&EC&&EC.step==="dict"&&EC.i===i&&!ER.pause)ecGo(ER.k);else ecDraw()},4050)}
+    else if(c==="prev"&&EC.i>0){ER.peek=0;ecPhrase(EC.i-1)}
+    else if(c==="next"&&EC.i<EC.ph.length-1){ER.peek=0;ecPhrase(EC.i+1)}
+    else if(c==="check"){ecStop();ER.peek=0;ER.pause=true;EC.step="corr";ecSave();top();ecSay("Compare avec ton cahier. Touche les mots où tu t’es trompée.",.85)}
+    else if(c==="w"){const L=EC.miss[x]=EC.miss[x]||[],k=L.indexOf(+y);k<0?L.push(+y):L.splice(k,1);ecSave();b.setAttribute("aria-pressed",String(k<0))}
+    else if(c==="done"){b.disabled=true;try{await ecDone(m)}finally{b.disabled=false}}
+    else if(c==="photo"){const i=document.createElement("input");i.type="file";i.accept="image/*";i.capture="environment";i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{const bl=await shrink(f);if(ecPic)URL.revokeObjectURL(ecPic.url);ecPic={blob:bl,url:URL.createObjectURL(bl)};ecDraw()}catch(_){toast("Photo illisible, réessaie")}};i.click()}
+    else if(c==="send"){b.disabled=true;try{await ecSend(m)}finally{b.disabled=false}}
+    // Parents
+    else if(c==="pdel"){const p=(D.ecph||[]).find(z=>String(z.id)===x);if(p&&confirm(`Supprimer « ${ecTxt(p.body)} » ?`)){await db(sb.from("ecr_phrases").delete().eq("id",p.id));if(p.audio)rmPhoto(p.audio);load()}}
+    else if(c==="psay"){const p=(D.ecph||[]).find(z=>String(z.id)===x);if(p){ecStop();p.audio?ecAudio(p.audio,ecTxt(p.body)):ecSay(ecTxt(p.body),.7)}}
+    else if(c==="prec"){const p=(D.ecph||[]).find(z=>String(z.id)===x);if(p)ecRec(p)}
+  }catch(_){}
+});
+// --- Parents : phrases, voix, réglages, résultats
+function ecPanel(){
+  if(D.ecErr)return needSql("27_lot22.sql");
+  const S=EC_S(),P=(D.ecph||[]).slice().sort((a,b)=>b.id-a.id),L=(D.ecss||[]).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)),n=SIMPLE()[0],due=n?ecDue(n):[],sel=(id,v,O)=>`<select class="inp" id="${id}">${O.map(([k,l])=>`<option value="${k}"${String(v)===String(k)?" selected":""}>${l}</option>`).join("")}</select>`;
+  return`<form id="fecadd"><label class="mute">Ajouter des phrases (une par ligne, vérifie l’orthographe)<textarea class="inp" id="ectx" rows="3" placeholder="Ex. : Papa, est-ce que je peux sortir ?"></textarea></label><button class="btn" style="width:100%">＋ Ajouter</button></form>
+  <p class="mute" style="margin:8px 0 2px">Tes phrases passent en premier, puis l’appli complète avec les siennes.</p>
+  ${P.map(p=>`<div class="row"><div class="t"><b>${esc(ecTxt(p.body))}</b><span class="mute">${p.audio?"🎤 voix enregistrée":"🔊 voix de la tablette"}</span></div><button type="button" class="btn ghost sm" data-ec="psay|${p.id}" aria-label="Écouter">🔊</button><button type="button" class="btn ghost sm" data-ec="prec|${p.id}" aria-label="Enregistrer ma voix">🎤</button><button type="button" class="btn ghost sm" data-ec="pdel|${p.id}" aria-label="Supprimer">🗑️</button></div>`).join("")||`<p class="mute">Aucune phrase à toi pour l’instant.</p>`}
+  <h3>📊 Dernières séances</h3>${L.slice(0,6).map(s=>{const b=(s.items||[]).flatMap(i=>i.miss||[]);return`<div class="mute pmv">${quand(s.created_at)} · ${ecStars(s.stars)} · ${(s.items||[]).length} phrases${s.peeks?` · 👀 ${s.peeks}`:""}${b.length?` · raté : ${esc([...new Set(b)].join(", "))}`:" · zéro faute"}</div>`}).join("")||`<p class="mute">Pas encore de séance.</p>`}${due.length?`<p class="mute">🔁 Mots à revoir : <b>${esc(due.slice(0,15).join(", "))}</b></p>`:""}
+  <form id="fecset"><h3>⚙️ Réglages</h3><label class="gchk"><input type="checkbox" id="econ"${S.on!==false?" checked":""}> Afficher « ✏️ J’écris » sur sa tablette</label><div class="line"><label class="mute" style="flex:1">Phrases${sel("ecn",S.n,[[2,2],[3,3],[4,4],[5,5],[6,6]])}</label><label class="mute" style="flex:1">Niveau${sel("eclv",S.lv,[[1,"1 · courtes"],[2,"2 · moyennes"],[3,"3 · longues"]])}</label></div><div class="line"><label class="mute" style="flex:1">👀 Coups d’œil${sel("ecpk",S.peek,[0,1,2,3,5,10].map(k=>[k,k]))}</label><label class="mute" style="flex:1">Temps pour écrire${sel("ecpc",S.pace,[[1.5,"🐢 long"],[1,"normal"],[.65,"🐇 court"]])}</label></div><button class="btn" style="width:100%">Enregistrer</button></form>`;
+}
+document.addEventListener("submit",async e=>{
+  const id=e.target.id;if(!me||!/^fec(add|set)$/.test(id))return;
+  try{
+    if(id==="fecadd"){const L=$("ectx").value.split("\n").map(t=>t.trim().replace(/\s+/g," ")).filter(t=>t.length>1).slice(0,30).map(t=>{t=t.slice(0,190);t=t[0].toUpperCase()+t.slice(1);return/[.!?…]$/.test(t)?t:t+"."});if(!L.length)return;
+      await db(sb.from("ecr_phrases").insert(L.map(body=>({body,created_by:me.member}))));openT.add("ecr");$("ectx").value="";document.activeElement.blur();toast(`✏️ ${L.length} phrase${L.length>1?"s":""} ajoutée${L.length>1?"s":""}`);load()}
+    else{openT.add("ecr");document.activeElement.blur();await saveSet({ecriture:{on:$("econ").checked,n:+$("ecn").value,lv:+$("eclv").value,peek:+$("ecpk").value,pace:+$("ecpc").value}});toast("✏️ Réglages enregistrés")}
+  }catch(_){}
+});
+function ecRec(p){ // enregistrer sa voix pour une phrase
+  const o=document.createElement("div");o.className="hov pop";let mr=null,s=null,ch=[],bl=null,url=null,t=null;
+  const draw=()=>{o.innerHTML=`<div class="hpanel" style="text-align:center"><b style="font-size:19px">🎤 Ma voix</b><p style="font-size:18px">« ${esc(ecTxt(p.body))} »</p><p class="mute">Parle lentement. Elle l’entendra 3 fois.</p>${mr?`<button class="btn sun" data-r="stop" style="width:100%">⏹️ J’ai fini</button>`:`<button class="btn${bl?" ghost":""}" data-r="go" style="width:100%">🔴 ${bl?"Recommencer":"Enregistrer"}</button>${bl?`<div class="line" style="margin-top:8px"><button class="btn ghost" data-r="ply" style="flex:1">▶️ Écouter</button><button class="btn" data-r="ok" style="flex:1">✓ Garder</button></div>`:p.audio?`<button class="btn ghost" data-r="del" style="width:100%;margin-top:8px">🔊 Reprendre la voix de la tablette</button>`:""}`}<button class="btn ghost" data-r="x" style="width:100%;margin-top:8px">Fermer</button></div>`};
+  const off=()=>{clearTimeout(t);if(mr)try{mr.stop()}catch(_){}if(s)s.getTracks().forEach(z=>z.stop());if(url)URL.revokeObjectURL(url);o.remove()};
+  o.onclick=async e=>{e.stopPropagation();const b=e.target.closest("[data-r]");if(!b)return;const r=b.dataset.r;
+    try{
+      if(r==="x")off();
+      else if(r==="go"){if(!navigator.mediaDevices||!window.MediaRecorder){toast("Micro non disponible");return}try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){toast("Autorise le micro pour enregistrer 🎤",5000);return}
+        const ty=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(z=>MediaRecorder.isTypeSupported(z));mr=new MediaRecorder(s,ty?{mimeType:ty}:undefined);ch=[];mr.ondataavailable=z=>{if(z.data&&z.data.size)ch.push(z.data)};const M=mr;
+        mr.onstop=()=>{clearTimeout(t);s.getTracks().forEach(z=>z.stop());bl=new Blob(ch,{type:M.mimeType||"audio/webm"});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(bl);mr=null;if(o.isConnected)draw()};mr.start();t=setTimeout(()=>{if(mr)mr.stop()},40000);draw()}
+      else if(r==="stop"){if(mr)mr.stop()}
+      else if(r==="ply")new Audio(url).play().catch(()=>toast("Lecture impossible"));
+      else if(r==="ok"||r==="del"){b.disabled=true;let k=null;if(r==="ok"){const ty=bl.type.split(";")[0];k=`dictee-${p.id}-${Date.now()}.${/mp4|aac/.test(ty)?"m4a":"webm"}`;const up=await sb.storage.from("preuves").upload(k,bl,{contentType:ty});if(up.error){toast("Non enregistré : "+up.error.message,5000);b.disabled=false;return}}
+        const old=p.audio;await db(sb.from("ecr_phrases").update({audio:k}).eq("id",p.id));if(old)rmPhoto(old);toast(k?"🎤 Voix enregistrée":"🔊 Voix de la tablette");off();load()}
+    }catch(_){b.disabled=false}};
+  draw();document.body.appendChild(o);
+}
+
 async function start(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){render();return}
@@ -2946,7 +3282,7 @@ async function start(){
   sb.channel("foyer").on("postgres_changes",{event:"*",schema:"public"},()=>load()).subscribe();
   await load();
   try{const q=new URLSearchParams(location.search),t=q.get("tab"),lv=q.get("lv"),f=q.get("fav");
-    if(t&&["do","taches","lists","plan","bud","rank"].includes(t))tab=t;if(lv){listView=lv}
+    if(t&&["do","taches","lists","plan","rank"].includes(t))tab=t;if(lv){listView=lv}
     if(q.toString())history.replaceState(null,"",location.pathname);
     render();if(f)setTimeout(()=>favRun(f,true),400)}catch(e){console.warn("lien",e);render()}
   await pushCheck();render();
