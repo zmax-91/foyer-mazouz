@@ -197,7 +197,7 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .ec-how{font-size:21px;font-weight:700;margin:6px 0 12px}.ec-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}.ec-ear{border:0;background:var(--card);border-radius:16px;font-size:30px;padding:12px;cursor:pointer}
 .ec-st{border:3px solid var(--line);background:var(--card);border-radius:26px;padding:26px 14px;font-size:80px;line-height:1.1;margin:10px 0}.ec-st b{display:block;font-size:34px;margin-top:8px}.ec-st.say{border-color:var(--teal);animation:pul2 1.6s infinite}.ec-st u{display:block;height:12px;border-radius:8px;background:var(--line);margin-top:16px;overflow:hidden}.ec-st u i{display:block;height:100%;background:#46a758;animation:ecw linear both}@keyframes ecw{from{width:0}to{width:100%}}
 .ec-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.ec-ctl button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:12px 6px;font:inherit;font-size:19px;font-weight:800;cursor:pointer}.ec-ctl span{display:block;font-size:40px;line-height:1.2}.ec-ctl small{display:block;color:var(--mute);font-size:14px}.ec-ctl button:disabled{opacity:.4}
-.ec-nav{display:flex;gap:10px;margin-top:14px}.ec-nav .btn{flex:1;font-size:18px;padding:14px 8px}.ec-nav .btn:disabled{opacity:.35}.sm-send.soft{opacity:.55}.ec-pic{max-width:100%;max-height:260px;border-radius:16px;margin-top:12px}.ec-redo{display:block;margin:70px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.ec-askb{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}.ec-askb button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:16px 8px;font:inherit;font-size:19px;font-weight:700;cursor:pointer}.ec-askb span{display:block;font-size:40px}.sm-tile.ecr{border-color:#8b5cf6}
+.ec-nav{display:flex;gap:10px;margin-top:14px}.ec-nav .btn{flex:1;font-size:18px;padding:14px 8px}.ec-nav .btn:disabled{opacity:.35}.sm-send.soft{opacity:.55}.ec-pic{max-width:100%;max-height:260px;border-radius:16px;margin-top:12px}.ec-redo{display:block;margin:70px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.ec-askb{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}.ec-askb button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:16px 8px;font:inherit;font-size:19px;font-weight:700;cursor:pointer}.ec-askb span{display:block;font-size:40px}.dy-card{border:3px solid var(--line);background:var(--card);border-radius:26px;padding:20px 12px;margin:10px 0;text-align:center}.dy-card span{display:block;font-size:92px;line-height:1.15}.dy-card b{display:block;font-size:40px;color:var(--teal)}.dy-card i{font-style:normal;font-size:24px;font-weight:700}.dy-card.sm span{font-size:64px}.dy-opt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.dy-opt.mot{grid-template-columns:1fr}.dy-opt button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:14px 8px;font:inherit;font-size:20px;font-weight:800;cursor:pointer}.dy-opt.mot button{font-size:28px;padding:18px}.dy-opt span{display:block;font-size:64px;line-height:1.2}.dy-opt .ok{border-color:#46a758;background:color-mix(in srgb,var(--ok) 18%,var(--card))}.dy-opt .no{opacity:.35}.dy-em{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.dy-em button{border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:24px;padding:4px 6px;cursor:pointer}.sm-tile.ecr{border-color:#8b5cf6}
 .rvrun{border:2px solid var(--teal)}.rvclk{font-size:26px;font-variant-numeric:tabular-nums}.rvex span{background:color-mix(in srgb,var(--sun) 20%,var(--card));border-radius:999px;padding:4px 10px;font-size:13px}
 .smode{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
 .sm-quit.hold{background:#fde8e8;color:#c62828;transition:background 3s}.sm-msg.sent{border-style:dashed}
@@ -285,7 +285,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${fs(f)} / ${fp(G)}</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${fs(G-f)}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false,rsl:[],rse:[],rte:[],rfr:[],revErr:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false,rsl:[],rse:[],rte:[],rfr:[],revErr:false,dar:[],dre:[],dse:[],darErr:false};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -305,10 +305,10 @@ async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
   const NUL=Promise.resolve({data:[]}); // budget : retiré de l’appli (lot 22), données gardées en base
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("rev_slots").order("id"),q("rev_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)).order("id"),q("rev_tests").gte("day",today()),q("rev_free").gte("day",today())])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("rev_slots").order("id"),q("rev_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)).order("id"),q("rev_tests").gte("day",today()),q("rev_free").gte("day",today()),q("darija").order("sort"),q("darija_res"),q("darija_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10))])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss","rsl","rse","rte","rfr"].forEach((n,i)=>D[n]=r[i].data||[]);D.revErr=[50,51,52,53].some(i=>r[i].error);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss","rsl","rse","rte","rfr","dar","dre","dse"].forEach((n,i)=>D[n]=r[i].data||[]);D.darErr=[54,55,56].some(i=>r[i].error);D.revErr=[50,51,52,53].some(i=>r[i].error);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
@@ -1389,7 +1389,7 @@ function simpleView(){
       const lab=k==="retour"?"École finie":MOM[k][1];
       if(val)return`<button class="sm-tile valid" disabled><span>${MOM[k][0]}</span>${lab}<i>✅ Validé par ${esc(dn(val.by_member))}</i></button>`;
       if(off)return`<button class="sm-tile off" disabled><span>${MOM[k][0]}</span>${lab}<i>${k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances":"😴 Pas aujourd’hui"}</i></button>`;
-      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}${ecTile(m)}${rvSmTile(m)}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
+      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}${ecTile(m)}${rvSmTile(m)}${dySmTile(m)}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
   }else if(MOM[smView]){
     const L=rDueL(m,smView),[a,b]=rProg(m,smView);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
@@ -1397,6 +1397,8 @@ function simpleView(){
     v+=`<div class="sm-cards">${L.map(r=>{const d=rDoneT(r);return`<button class="sm-card${d?" ok":""}" data-rtick="${r.id}" aria-pressed="${!!d}">${r.photo?`<img data-photo="${esc(r.photo)}" alt="">`:`<span>${esc(r.icon)}</span>`}<b>${esc(r.label)}</b>${d?`<i>✅</i>`:""}</button>`}).join("")||`<p class="sm-h">Rien à faire 😊</p>`}</div>`;
   }else if(smView==="lire"){
     v=rvSmView(m);
+  }else if(smView==="dar"){
+    v=dyView(m);
   }else if(smView==="ecr"){
     v=ecView(m);
   }else if(smView==="inbox"){
@@ -2054,6 +2056,7 @@ const HELP=[
 ["ecriture","✏️","Écriture et dictée de Mellina","p","ecriture dictee orthographe phrase copier cahier ecole mellina voix","Tâches → ✏️ Gérer les tâches → ✏️ Écriture",["Ajoute tes phrases, une par ligne : elles passent en premier","🎤 : enregistre ta voix à la place de celle de la tablette","Réglages : nombre de phrases, niveau, coups d’œil, temps pour écrire","Sur sa tablette : case ✏️ J’écris"],"taches||[data-todo=ecr]"],
 ["reviser","📚","Réviser, contrôles, lecture","a","reviser revision devoirs bac brevet controle lecture lire livre planning culture","Maison → 📚 Révisions",["▶️ Je révise : le minuteur démarre (⏸️ pause possible)","⏹️ J’ai fini : écris en quelques mots ce que tu as travaillé","＋ J’ai un contrôle : l’appli te propose 20 min par jour avant","📖 Je lis : livre, page et minutes"],"do||[data-sec=rev]"],
 ["revparent","🔒","Créneaux de révision et jeu bloqué","p","reviser revision creneau bloquer jeu debloquer examen bac brevet alerte","Tâches → ✏️ Gérer les tâches → 📚 Révisions",["✏️ change un créneau, ＋ en ajoute un","Maison → 📚 Révisions : 🔓 débloquer le jeu pour aujourd’hui","Règles : bloquer ou non le jeu, alerte aux parents, points"],"taches||[data-todo=rvset]"],
+["darija","🇲🇦","Darija : ajouter un mot ou une phrase avec ma voix","p","darija marocain arabe mot phrase voix enregistrer micro apprendre langue","Maison → 🇲🇦 Darija",["Écris le mot en darija et en français, choisis une image","＋ Ajouter et 🎤 : lis-le, réécoute, ✓ Garder","« Enregistrer ma voix » : tous les mots sans voix à la suite","Coche les niveaux de chaque enfant en bas"],"do||.dybox"],
 ["notifs","🔔","Notifications : activer, son, tester","a","notification alerte son sonnerie recois pas test bruit","❓ Aide → 🔔 Tester mes notifications",["Sur iPhone : installe d’abord l’appli (Safari → Partager → Sur l’écran d’accueil)","Touche « 🔔 Activer les notifications » en haut de l’écran","iPhone : Réglages → Notifications → Foyer Mazouz → Sons ✓ et Bannières « Persistant »","Android : appui long sur l’icône → ⓘ → Notifications → choisis « Alerte » avec le son","Touche « 🔔 Tester mes notifications » : l’appli te dit ce qui bloque"],""],
 ["masquer","🙈","Masquer des rubriques","a","masquer cacher simplifier trop","❓ Aide → Rubriques affichées",["Décoche ce que tu n’utilises pas","Tu peux les remettre quand tu veux"],""],
 ["prevoir","🗓️","Prévoir une sortie","a","planifier prevoir sortie cinema demain ce soir avance","Maison → 🚪 Je sors → 🗓️ Prévoir",["Choisis le jour, l’heure, le lieu et avec qui","La famille est prévenue et le voit sur l’accueil","À l’heure prévue : ✓ Parti, +30 min ou ✕ Annulé"],"do||.whobox"],
@@ -2098,7 +2101,7 @@ function smNow(m){
   if(A.length)return`<button class="sm-nowc" data-smnow="asks" data-say="Maintenant : ${esc(A[0].task_name)}"><small>👉 Maintenant</small><span>${esc(A[0].icon||"👉")}</span><b>${esc(A[0].task_name)}</b></button>`;
   return"";
 }
-const SMEXPL="Touche la grosse case qui brille pour savoir quoi faire. Les cases Lever, École finie et Coucher, c’est tes routines : touche chaque image quand c’est fait. J’écris, c’est pour copier des phrases et faire une dictée. Parler à, pour envoyer un message à Papa ou Maman. Et si tu as besoin d’aide, touche J’ai besoin d’aide.";
+const SMEXPL="Touche la grosse case qui brille pour savoir quoi faire. Les cases Lever, École finie et Coucher, c’est tes routines : touche chaque image quand c’est fait. J’écris, c’est pour copier des phrases et faire une dictée. Darija, pour apprendre des mots. Parler à, pour envoyer un message à Papa ou Maman. Et si tu as besoin d’aide, touche J’ai besoin d’aide.";
 // ---------- Lot 20 : photos, annulation, sorties prévues, bonus, noter à la place, tuiles
 // Photos de profil (gardées sur l'appareil)
 const PHA=(()=>{try{return JSON.parse(localStorage.getItem("fm_pha")||"{}")}catch(_){return{}}})(),PHQ=new Set();
@@ -2279,13 +2282,14 @@ const otherBox=()=>me.is_parent||D.l20Err||isSimple(me.member)?"":`<form id="fot
 
 // Accueil : tuiles avec compteur, une seule ouverte à la fois
 let hTile=null;
-const TSEL={"[data-sec=game]":"game","[data-sec=watch]":"watch","[data-sec=rout]":"rout","[data-sec=routp]":"rout","[data-sec=asgall]":"asg","[data-sec=rap]":"rap",".row.val":"done","[data-sec=msgh]":"hist","[data-sec=rev]":"rev"};
+const TSEL={"[data-sec=game]":"game","[data-sec=watch]":"watch","[data-sec=rout]":"rout","[data-sec=routp]":"rout","[data-sec=asgall]":"asg","[data-sec=rap]":"rap",".row.val":"done","[data-sec=msgh]":"hist","[data-sec=rev]":"rev",".dybox":"dar"};
 function homeTiles(m){
   const L=[],P=me.is_parent,add=(k,ic,l,h)=>{if(!h)return;const c=(h.match(/<span class="cnt">(\d+)<\/span>/)||[])[1];L.push({k,ic,l,h,c})};
   if(P)add("done","✅","Fait par les enfants",doneByKids());
   add("rap","⏰","Rappels du jour",rappelsToday(m));
   add("game","🎮",P?"Jeu et écrans":"Mon temps de jeu",P?gParentBox():gKidBox(m));
   add("rev","📚",P?"Révisions":"Mes révisions",P?rvParBox():rvKidBox(m));
+  add("dar","🇲🇦","Darija",dyBox(m));
   if(P&&!wAct())add("watch","👀",`Garde`,wBox(m));
   add("rout","🔁",P?"Routines du jour":"Mes routines",P?routinesBox(m)+routinesParentSummary():routinesBox(m));
   if(P)add("asg","📋","Tâches assignées",asgOverview());
@@ -3430,6 +3434,138 @@ function ecRec(p){ // enregistrer sa voix pour une phrase
     }catch(_){b.disabled=false}};
   draw();document.body.appendChild(o);
 }
+
+// ---------- Lot 24 : 🇲🇦 darija (mots et phrases avec la voix des parents)
+const DY_S=()=>({on:true,n:6,kids:{},...(D.set.darija||{})});
+const DY_TH=["Politesse","Famille","À table","Nombres","Couleurs","Animaux","Corps","Maison","Phrases"];
+const DY_EM="💬 👋 🙏 ❤️ 😊 😋 😴 😢 😡 🤒 👨 👩 👦 👧 👶 👴 👵 👫 🏠 🚪 🛏️ 🛁 🚽 🪑 🍽️ 💧 🍞 🥛 🍵 🍎 🍌 🍊 🥕 🥔 🍅 🧅 🍗 🐟 🥚 🧀 🍲 🍰 🐱 🐶 🐴 🐄 🐑 🐔 🐦 🐰 👁️ 👂 👃 👄 ✋ 🦶 👕 👗 👟 🎒 📖 🖊️ 🏫 🕌 🛒 💶 🚗 🚌 ✈️ ☀️ 🌧️ 🌙 ⭐ 🌳 🌹 🌊 ⏰ 🎂 🎉 ⚽ 🏃 🙋 👉 🔎".split(" ");
+const dyLv=n=>((DY_S().kids||{})[n]||[]).map(Number);
+const dyThemes=()=>[...new Set([...DY_TH,...(D.dar||[]).map(w=>w.theme)])];
+const dyAll=n=>{const L=dyLv(n);return(D.dar||[]).filter(w=>L.includes(+w.level)).sort((a,b)=>a.sort-b.sort||a.id-b.id)};
+const dyWords=n=>dyAll(n).filter(w=>w.audio);
+const dyRes=(n,id)=>(D.dre||[]).find(r=>r.member===n&&String(r.word_id)===String(id));
+const dyMix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let DY=null,DYD={},dyEd=null,dyAu=null,dyTok=0,dyOpen=new Set();const DYA={};
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.dyd;if(k)DYD[k]=e.target.value});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.dyd;if(k&&e.target.value!=="__add")DYD[k]=e.target.value});
+// --- Son : fichier gardé en mémoire
+async function dyUrl(k){if(DYA[k])return DYA[k];const {data}=await sb.storage.from("preuves").download(k);if(!data)throw 0;return DYA[k]=URL.createObjectURL(data)}
+function dyHush(){dyTok++;if(dyAu)try{dyAu.pause()}catch(_){}try{speechSynthesis.cancel()}catch(_){}}
+async function dyPlay(w,rate){dyHush();if(!w||!w.audio)return;const t=dyTok;try{const u=await dyUrl(w.audio);if(t!==dyTok)return;dyAu=dyAu||new Audio();dyAu.src=u;dyAu.defaultPlaybackRate=rate||1;dyAu.playbackRate=rate||1;await dyAu.play()}catch(e){if(t===dyTok&&(!e||e.name!=="AbortError"))toast("Son indisponible, touche 🔊 pour réessayer")}}
+// --- Leçon
+function dyNew(m){
+  const W=dyWords(m),n=Math.min(10,Math.max(3,+DY_S().n||6)),td=today(),R=w=>dyRes(m,w.id);
+  const due=W.filter(w=>R(w)&&String(R(w).due)<=td).sort((a,b)=>R(a).box-R(b).box),neu=W.filter(w=>!R(w)),old=W.filter(w=>R(w)&&String(R(w).due)>td).sort((a,b)=>new Date(R(a).seen_at)-new Date(R(b).seen_at));
+  const L=due.slice(0,neu.length?Math.floor(n/2):n);[...neu,...due,...old].forEach(w=>{if(L.length<n&&!L.includes(w))L.push(w)});
+  DY={m,step:"learn",w:L.map(w=>w.id),i:0,bad:{}};L.forEach(w=>dyUrl(w.audio).catch(()=>{}));
+}
+const dyW=id=>(D.dar||[]).find(w=>String(w.id)===String(id));
+function dyQuiz(m){
+  const pool=dyAll(m).concat((D.dar||[]).filter(w=>!dyLv(m).includes(+w.level))),mk=(id,t)=>{const w=dyW(id),n=t==="img"?4:3,o=[w],ok=x=>!o.some(y=>y.icon===x.icon||y.fr===x.fr||y.word===x.word);
+    [...dyMix(DY.w.map(dyW).filter(Boolean)),...dyMix(pool.filter(x=>x.theme===w.theme)),...dyMix(pool)].forEach(x=>{if(o.length<n&&ok(x))o.push(x)});return{id,t,o:dyMix(o).map(x=>x.id),no:[]}};
+  const ids=DY.w.filter(dyW);DY.q=[...dyMix(ids).map(id=>mk(id,"img")),...dyMix(ids).slice(0,4).map(id=>mk(id,"mot"))];DY.i=0;DY.good=0;DY.step="quiz";
+}
+const dyAsk=()=>{const q=DY.q[DY.i];if(q&&q.t==="img")dyPlay(dyW(q.id));else if(q){dyHush();const w=dyW(q.id);if(isSimple(DY.m)&&w)speak(`Comment on dit : ${w.fr} ?`)}};
+function dyView(m){
+  const simple=isSimple(m),bar=(t,c)=>`<div class="sm-bar"><button class="sm-back" data-dy="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
+  if(!DY||DY.m!==m||!DY.w.length)return bar("🇲🇦 Darija")+`<div class="sm-bravo">🎤<br><small>Papa ou Maman doivent d’abord enregistrer des mots.</small></div>`;
+  if(DY.step==="learn"){const w=dyW(DY.w[DY.i]);if(!w)return bar("🇲🇦 Darija");
+    return bar("🇲🇦 J’apprends",`${DY.i+1}/${DY.w.length}`)+`<div class="dy-card"><span>${esc(w.icon)}</span><b>${esc(w.word)}</b><i>${esc(w.fr)}</i></div><p class="ec-how">Écoute, puis répète tout haut !</p><div class="ec-ctl"><button data-dy="play|${w.id}"><span>🔊</span>Réécouter</button><button data-dy="slow|${w.id}"><span>🐢</span>Doucement</button></div><div class="ec-nav"><button class="btn ghost" data-dy="prev"${DY.i?"":" disabled"}>⬅️ Avant</button><button class="btn" data-dy="next">${DY.i<DY.w.length-1?"Je l’ai dit ➡️":"🎮 Je joue !"}</button></div>`}
+  if(DY.step==="quiz"){const q=DY.q[DY.i],w=q&&dyW(q.id);if(!w)return bar("🇲🇦 Je joue");const img=q.t==="img",fin=q.done;
+    return bar("🇲🇦 Je joue",`${DY.i+1}/${DY.q.length}`)+(img?`<p class="ec-how">Écoute et touche la bonne image</p><div class="ec-ctl"><button data-dy="play|${w.id}"><span>🔊</span>Réécouter</button></div>`:`<div class="dy-card sm"><span>${esc(w.icon)}</span><i>${esc(w.fr)}</i></div><p class="ec-how">Comment on dit ?</p>`)+
+    `<div class="dy-opt${img?"":" mot"}">${q.o.map(id=>{const o=dyW(id);if(!o)return"";const no=q.no.includes(id),good=fin&&String(id)===String(q.id);return`<button data-dy="ans|${id}" class="${good?"ok":no?"no":""}"${fin||no?" disabled":""}>${img?`<span>${esc(o.icon)}</span>${esc(o.fr)}`:esc(o.word)}</button>`}).join("")}</div>${fin?`<p class="ec-how">${q.no.length>1?`C’était : ${esc(w.word)}`:"✅ Bravo !"}</p><button class="sm-send" data-dy="nextq">➡️ Suite</button>`:q.no.length?`<p class="ec-how">Essaie encore 😊</p>`:""}`}
+  const bad=Object.keys(DY.bad).map(dyW).filter(Boolean);
+  return bar("🇲🇦 Bravo !")+`<div class="sm-bravo">${"⭐".repeat(DY.stars||1)}<br>Bravo ${esc(m)} !<br><small>${DY.good} bonnes réponses sur ${DY.q.length}</small></div>${bad.length?`<p class="ec-how">À réécouter :</p><div class="dy-opt">${bad.map(w=>`<button data-dy="play|${w.id}"><span>${esc(w.icon)}</span>${esc(w.word)}</button>`).join("")}</div>`:""}<button class="sm-send" data-dy="again">🔁 Une autre leçon</button>`;
+}
+async function dyEnd(m){
+  const ids=[...new Set(DY.w)].filter(dyW),days=[1,2,4,8,16,30],tot=DY.q.length;DY.stars=DY.good>=tot*.9?3:DY.good>=tot*.6?2:1;DY.step="end";
+  const rows=ids.map(id=>{const r=dyRes(m,id)||{box:0,ok:0,ko:0},b=!!DY.bad[id],box=b?0:Math.min(5,(+r.box||0)+1),d=new Date();d.setDate(d.getDate()+(b?1:days[box]));return{member:m,word_id:+id,box,ok:(+r.ok||0)+(b?0:1),ko:(+r.ko||0)+(b?1:0),due:dayKey(d),seen_at:now()}});
+  D.dre=[...(D.dre||[]).filter(r=>!(r.member===m&&ids.map(String).includes(String(r.word_id)))),...rows];render();window.scrollTo(0,0);dyHush();if(isSimple(m))speak(`Bravo ${m} !`);
+  await db(sb.from("darija_res").upsert(rows,{onConflict:"member,word_id"}));
+  await db(sb.from("darija_sess").insert({member:m,day:today(),words:ids.length,good:DY.good,total:tot,stars:DY.stars,missed:ids.filter(i=>DY.bad[i]).map(i=>dyW(i).word)}));load();
+}
+function dySmTile(m){
+  if(D.darErr||DY_S().on===false||!dyLv(m).length)return"";const S=(D.dse||[]).filter(s=>s.member===m&&String(s.day)===today()),n=dyWords(m).length;
+  return`<button class="sm-tile${S.length?" ok":""}" data-dy="open"><span>🇲🇦</span>Darija<i>${S.length?"✅ "+"⭐".repeat(Math.max(...S.map(s=>s.stars))):n?`${Math.min(n,+DY_S().n||6)} mots`:"Bientôt"}</i></button>`;
+}
+const dyKnown=n=>(D.dre||[]).filter(r=>r.member===n&&r.box>=2&&dyW(r.word_id)).length;
+// tuile (Dalys, Maïssane, parents)
+function dyBox(m){
+  if(D.darErr)return me.is_parent?needSql("29_lot24.sql"):"";if(me.is_parent)return dyPar(m);
+  if(DY_S().on===false||!dyLv(m).length)return"";
+  return`<div class="dybox">${DY&&DY.m===m&&DY.on?dyView(m):`<p class="mute">🇲🇦 ${dyKnown(m)} mots appris sur ${dyWords(m).length}</p><button type="button" class="btn" data-dy="open" style="width:100%">▶️ Ma leçon de darija</button>`}</div>`;
+}
+function dyPar(){
+  const W=(D.dar||[]).slice().sort((a,b)=>a.sort-b.sort||a.id-b.id),no=W.filter(w=>!w.audio),S=DY_S(),kids=ALLM().filter(n=>!PARENTS().includes(n)),v=(k,d)=>esc(DYD[k]!==undefined?DYD[k]:d),sel=(k,L,d)=>`<select class="inp" data-dyd="${k}">${L.map(([a,l])=>`<option value="${esc(a)}"${String(DYD[k]!==undefined?DYD[k]:d)===String(a)?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
+  const e=dyEd&&dyW(dyEd),det=(k,t,h)=>`<details class="more" data-dyo="${esc(k)}"${dyOpen.has(k)?" open":""}><summary>${t}</summary>${h}</details>`;
+  const row=w=>`<div class="row"><span class="ic">${esc(w.icon)}</span><div class="t"><b>${esc(w.word)}</b><span class="mute">${esc(w.fr)} · niv. ${w.level}${w.audio?"":" · 🔇 sans voix"}</span></div>${w.audio?`<button type="button" class="btn ghost sm" data-dy="play|${w.id}" aria-label="Écouter">🔊</button>`:""}<button type="button" class="btn ${w.audio?"ghost ":""}sm" data-dy="rec|${w.id}" aria-label="Enregistrer ma voix">🎤</button><button type="button" class="btn ghost sm" data-dy="edit|${w.id}" aria-label="Modifier">✏️</button><button type="button" class="btn ghost sm" data-dy="del|${w.id}" aria-label="Supprimer">🗑️</button></div>`;
+  return`<div class="dybox"><h3>🇲🇦 Darija</h3>${no.length?`<button type="button" class="btn sun" data-dy="chain" style="width:100%;font-size:17px;padding:12px">🎤 Enregistrer ma voix (${no.length} mot${no.length>1?"s":""} à faire)</button><p class="mute">Un mot sans voix n’est pas montré aux enfants. Tu peux t’arrêter et reprendre plus tard.</p>`:W.length?`<p class="mute">✅ Tous les mots ont une voix.</p>`:""}
+  <div class="box" id="dyform"><b>${e?"✏️ Modifier":"＋ Ajouter un mot ou une phrase"}</b><input class="inp" data-dyd="word" maxlength="150" placeholder="En darija (ex. : fin ghadi ?)" value="${v("word","")}" autocomplete="off" autocapitalize="none"><input class="inp" data-dyd="fr" maxlength="150" placeholder="En français (ex. : où vas-tu ?)" value="${v("fr","")}" autocomplete="off"><div class="line"><select class="inp" data-dyd="theme" id="dyth" aria-label="Thème">${dyThemes().map(t=>`<option${(DYD.theme||"Phrases")===t?" selected":""}>${esc(t)}</option>`).join("")}<option value="__add">＋ Nouveau thème…</option></select>${sel("level",[[1,"Niveau 1"],[2,"Niveau 2"],[3,"Niveau 3"]],1)}</div>
+  ${det("em",`Image : <span id="dyic" style="font-size:24px">${v("icon","💬")}</span> · changer`,`<div class="dy-em">${DY_EM.map(x=>`<button type="button" data-dy="ico|${x}">${x}</button>`).join("")}</div><input class="inp" data-dyd="icon" maxlength="12" placeholder="ou un autre emoji" value="${v("icon","")}">`)}
+  <div class="line" style="margin-top:8px">${e?`<button type="button" class="btn ghost" data-dy="ecan">Annuler</button>`:""}<button type="button" class="btn" data-dy="add" style="flex:1">${e?"✓ Enregistrer":"＋ Ajouter et 🎤 enregistrer ma voix"}</button></div></div>
+  <h3>📚 Les mots (${W.length})</h3>${dyThemes().map(t=>{const L=W.filter(w=>w.theme===t),k=L.filter(w=>!w.audio).length;return L.length?det("t"+t,`${esc(t)} · ${L.length}${k?` · 🔇 ${k}`:" · ✅"}`,L.map(row).join("")):""}).join("")}
+  <h3>👨‍👩‍👧 Les enfants</h3>${kids.map(n=>{const s=(D.dse||[]).filter(x=>x.member===n).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)),l=s[0];return`<div class="box"><b>${nm(n)}</b> <span class="mute">${dyLv(n).length?`${dyKnown(n)} mots appris sur ${dyWords(n).length}${l?` · dernière leçon ${quand(l.created_at)} ${"⭐".repeat(l.stars)}${(l.missed||[]).length?` · à revoir : ${esc(l.missed.join(", "))}`:""}`:""}`:"pas encore de niveau"}</span><div class="line">${[1,2,3].map(x=>`<label class="gchk"><input type="checkbox" data-dyl="${esc(n)}|${x}"${dyLv(n).includes(x)?" checked":""}> Niveau ${x}</label>`).join("")}</div></div>`}).join("")}<label class="mute">Mots par leçon<select class="inp" data-dyn="1">${[4,5,6,8,10].map(x=>`<option${+S.n===x?" selected":""}>${x}</option>`).join("")}</select></label></div>`;
+}
+document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.dyo;if(k)e.target.open?dyOpen.add(k):dyOpen.delete(k)},true);
+document.addEventListener("change",async e=>{const ds=e.target.dataset||{};if(!me)return;try{
+  if(ds.dyl){const i=ds.dyl.lastIndexOf("|"),n=ds.dyl.slice(0,i),x=+ds.dyl.slice(i+1),S=DY_S(),k={...(S.kids||{})};k[n]=e.target.checked?[...new Set([...dyLv(n),x])].sort():dyLv(n).filter(z=>z!==x);await saveSet({darija:{...S,kids:k}});toast("Niveaux enregistrés ✓")}
+  else if(ds.dyn){await saveSet({darija:{...DY_S(),n:+e.target.value}});toast("Réglage enregistré ✓")}
+  else if(e.target.id==="dyth"&&e.target.value==="__add"){const t=(prompt("Nom du nouveau thème ?")||"").trim().slice(0,30);if(t){const o=document.createElement("option");o.textContent=t;e.target.insertBefore(o,e.target.lastElementChild);e.target.value=t;DYD.theme=t}else e.target.value=DYD.theme||"Phrases"}
+}catch(_){}});
+// --- Enregistrer sa voix, un mot ou à la chaîne
+function dyRec(ids){
+  const o=document.createElement("div");o.className="hov pop";let i=0,s=null,mr=null,ch=[],bl=null,url=null,t=null,busyS=false,n=0,dead=false;const au=new Audio();
+  const cur=()=>dyW(ids[i]),wipe=()=>{if(url)URL.revokeObjectURL(url);url=null;bl=null};
+  const draw=()=>{const w=cur();if(!w){o.innerHTML=`<div class="hpanel" style="text-align:center"><div style="font-size:54px">🎉</div><b style="font-size:20px">C’est fini !</b><p class="mute">${n} ${n>1?"voix enregistrées":"voix enregistrée"}</p><button class="btn" data-r="x" style="width:100%">Fermer</button></div>`;return}
+    o.innerHTML=`<div class="hpanel" style="text-align:center">${ids.length>1?`<span class="mute">${i+1} / ${ids.length}</span>`:""}<div style="font-size:64px;line-height:1.2">${esc(w.icon)}</div><b style="font-size:28px">${esc(w.word)}</b><p style="font-size:18px;margin:4px 0 12px">${esc(w.fr)}</p>${mr?`<button class="btn sun" data-r="stop" style="width:100%;font-size:20px;padding:18px">⏹️ J’ai fini</button>`:bl?`<button class="btn" data-r="ok" style="width:100%;font-size:19px;padding:16px"${busyS?" disabled":""}>✓ Garder${ids.length>1?" et suivant":""}</button><div class="line" style="margin-top:8px"><button class="btn ghost" data-r="ply" style="flex:1">▶️ Réécouter</button><button class="btn ghost" data-r="go" style="flex:1">🔴 Refaire</button></div>`:`<button class="btn" data-r="go" style="width:100%;font-size:20px;padding:18px">🔴 Enregistrer</button>${w.audio?`<button class="btn ghost" data-r="old" style="width:100%;margin-top:8px">🔊 Voix actuelle</button>`:""}`}${ids.length>1&&!mr?`<button class="btn ghost" data-r="skip" style="width:100%;margin-top:8px">⏭️ Passer ce mot</button>`:""}<button class="btn ghost" data-r="x" style="width:100%;margin-top:8px">Fermer</button></div>`};
+  const off=()=>{dead=true;clearTimeout(t);au.pause();if(mr)try{mr.stop()}catch(_){}if(s)s.getTracks().forEach(z=>z.stop());wipe();o.remove();if(n)load()};
+  o.onclick=async e=>{e.stopPropagation();const b=e.target.closest("[data-r]");if(!b||busyS)return;const r=b.dataset.r;
+    try{
+      if(r==="x")off();
+      else if(r==="skip"){au.pause();wipe();i++;draw()}
+      else if(r==="old")dyPlay(cur());
+      else if(r==="ply"){au.src=url;au.play().catch(()=>toast("Lecture impossible"))}
+      else if(r==="stop"){if(mr)mr.stop()}
+      else if(r==="go"){dyHush();au.pause();if(!navigator.mediaDevices||!window.MediaRecorder){toast("Micro non disponible sur cet appareil");return}
+        if(!s||!s.active){try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){toast("Autorise le micro pour enregistrer 🎤",5000);return}}
+        if(dead){s.getTracks().forEach(z=>z.stop());return}
+        const ty=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(z=>MediaRecorder.isTypeSupported(z)),M=new MediaRecorder(s,ty?{mimeType:ty}:undefined);wipe();ch=[];mr=M;M.ondataavailable=z=>{if(z.data&&z.data.size)ch.push(z.data)};
+        M.onstop=()=>{clearTimeout(t);mr=null;if(dead)return;bl=new Blob(ch,{type:M.mimeType||"audio/webm"});url=URL.createObjectURL(bl);draw();au.src=url;au.play().catch(()=>{})};M.start();t=setTimeout(()=>{if(mr===M)M.stop()},20000);draw()}
+      else if(r==="ok"&&bl){busyS=true;draw();const w=cur(),ty=bl.type.split(";")[0],k=`darija-${w.id}-${Date.now()}.${/mp4|aac/.test(ty)?"m4a":"webm"}`,up=await sb.storage.from("preuves").upload(k,bl,{contentType:ty});
+        if(up.error){busyS=false;draw();toast("Non enregistré : "+up.error.message,5000);return}
+        const old=w.audio;await db(sb.from("darija").update({audio:k,voice_by:me.member}).eq("id",w.id));w.audio=k;if(old)rmPhoto(old);n++;busyS=false;au.pause();wipe();
+        if(ids.length>1){i++;draw()}else{toast("🎤 Voix enregistrée ✓");off()}}
+    }catch(_){busyS=false;if(!dead)draw()}};
+  draw();document.body.appendChild(o);
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest("[data-dy]");if(!b||!me||b.disabled)return;
+  const [c,x]=b.dataset.dy.split("|"),m=me.member,top=()=>{render();if(isSimple(m))window.scrollTo(0,0);else{const z=document.querySelector(".dybox");if(z)z.scrollIntoView({block:"start"})}},cur=()=>dyPlay(dyW(DY.w[DY.i]));
+  try{
+    if(c==="open"){if(typeof ecStop==="function")ecStop();if(!DY||DY.m!==m||DY.step==="end"||!DY.w.length)dyNew(m);DY.on=true;if(isSimple(m))smView="dar";top();DY.step==="learn"?cur():dyAsk()}
+    else if(c==="home"){dyHush();if(DY)DY.on=false;if(isSimple(m))smView="home";top()}
+    else if(c==="play")dyPlay(dyW(x));
+    else if(c==="slow")dyPlay(dyW(x),.7);
+    else if(c==="prev"&&DY.i>0){DY.i--;top();cur()}
+    else if(c==="next"){if(DY.i<DY.w.length-1){DY.i++;top();cur()}else{dyQuiz(m);top();dyAsk()}}
+    else if(c==="ans"){const q=DY.q[DY.i];if(!q||q.done)return;if(String(x)===String(q.id)){q.done=true;if(!q.no.length)DY.good++;render();dyPlay(dyW(q.id))}else{q.no.push(dyW(x).id);DY.bad[q.id]=1;if(q.no.length>1)q.done=true;render();dyPlay(dyW(q.id))}}
+    else if(c==="nextq"){if(DY.i<DY.q.length-1){DY.i++;top();dyAsk()}else await dyEnd(m)}
+    else if(c==="again"){dyNew(m);DY.on=true;top();cur()}
+    // Parents
+    else if(c==="chain"){const L=(D.dar||[]).filter(w=>!w.audio).sort((a,b)=>a.level-b.level||a.sort-b.sort||a.id-b.id).map(w=>w.id);if(L.length)dyRec(L)}
+    else if(c==="rec")dyRec([x]);
+    else if(c==="ico"){DYD.icon=x;const i=$("dyic"),p=document.querySelector('[data-dyd="icon"]');if(i)i.textContent=x;if(p)p.value=x}
+    else if(c==="edit"){const w=dyW(x);if(w){dyEd=x;DYD={word:w.word,fr:w.fr,theme:w.theme,level:w.level,icon:w.icon};render();const f=$("dyform");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})}}
+    else if(c==="ecan"){dyEd=null;DYD={theme:DYD.theme,level:DYD.level};render()}
+    else if(c==="del"){const w=dyW(x);if(w&&confirm(`Supprimer « ${w.word} » ?`)){await db(sb.from("darija").delete().eq("id",w.id));if(w.audio)rmPhoto(w.audio);if(dyEd===x)dyEd=null;load()}}
+    else if(c==="add"){
+      const o={word:(DYD.word||"").trim().replace(/\s+/g," "),fr:(DYD.fr||"").trim().replace(/\s+/g," "),theme:DYD.theme||"Phrases",level:+DYD.level||1,icon:(DYD.icon||"").trim()||"💬"};
+      if(!o.word||!o.fr){toast("Écris le mot en darija et en français");return}
+      b.disabled=true;let id=null;
+      try{if(dyEd)await db(sb.from("darija").update(o).eq("id",dyEd));else{const r=await db(sb.from("darija").insert({...o,created_by:m}).select());const w=r.data&&r.data[0];if(w){D.dar.push(w);id=w.id}}}finally{b.disabled=false}
+      toast(dyEd?"✓ Modifié":"＋ Ajouté, à toi de parler 🎤");dyEd=null;DYD={theme:o.theme,level:o.level};document.activeElement.blur();render();load();if(id)dyRec([id])}
+  }catch(_){}
+});
 
 async function start(){
   const {data:{session}}=await sb.auth.getSession();
