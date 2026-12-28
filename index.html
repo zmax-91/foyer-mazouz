@@ -204,6 +204,8 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .mj-clk{width:min(300px,76vw)}.mj-clk circle{fill:#fff;stroke:#0E7C86;stroke-width:3}.mj-clk .ct{fill:#16262E;stroke:none}.mj-clk text{font-size:11px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:#16262E}.mj-clk .tk{stroke:#5E7480;stroke-width:1}.mj-clk .hh{stroke:#E4572E;stroke-width:5;stroke-linecap:round}.mj-clk .mm{stroke:#2563eb;stroke-width:3.5;stroke-linecap:round}
 .mj-pay,.mj-wal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.mj-pay{min-height:104px;border:3px dashed var(--line);border-radius:22px;padding:10px;margin-bottom:16px;color:var(--mute)}.mj-c{font:inherit;font-weight:900;cursor:pointer;color:#16262E;border:3px solid #0003}.mj-c.co{width:74px;height:74px;border-radius:50%;font-size:20px;background:#f2cf63}.mj-c.v200{background:#d9dde2}.mj-c.v50,.mj-c.v20,.mj-c.v10{width:62px;height:62px;font-size:16px;background:#e7b84a}.mj-c.bi{width:122px;height:66px;border-radius:10px;font-size:24px;background:#c9d3cf}.mj-c.v1000{background:#f3b6a8}.mj-c.v2000{background:#a9c7ef}
 .st-ch{display:flex;gap:18px;justify-content:center;margin:8px 0 16px}.st-ch button{font-size:70px;line-height:1.1;border:3px solid var(--sun);background:var(--card);border-radius:26px;padding:12px 16px;cursor:pointer}.st-pg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.st-pg span{position:relative;font-size:46px;line-height:1.3;border:2px dashed var(--line);border-radius:16px;opacity:.35;text-align:center}.st-pg .on{opacity:1;border:2px solid var(--sun);background:var(--card)}.st-pg i{position:absolute;right:4px;bottom:2px;font-size:14px;font-style:normal;font-weight:800;color:var(--mute)}.sm-card.mj{border-color:#46a758}@media(max-width:480px){.st-pg{grid-template-columns:repeat(4,1fr)}.mj-q.big{font-size:44px}}
+.sea-bar{position:sticky;top:0;z-index:20;background:var(--card);border:3px solid var(--teal);border-radius:20px;padding:10px 14px;margin:0 0 14px;box-shadow:0 6px 18px #0002;text-align:left}.sea-bar.hit{border-color:var(--sun);animation:pul2 1.4s infinite}.sea-r{display:flex;align-items:center;gap:16px}.sea-big small{display:block;font-size:14px;color:var(--mute);font-weight:700}.sea-big b{font-size:56px;line-height:1;font-variant-numeric:tabular-nums;color:var(--teal)}.sea-now b{display:block;font-size:24px}.sea-now span{font-size:20px;color:var(--mute);font-variant-numeric:tabular-nums}.sea-segs{display:flex;gap:5px;margin-top:10px}.sea-segs span{position:relative;height:30px;border-radius:10px;background:var(--line);overflow:hidden;min-width:28px}.sea-segs i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--sun) 70%,transparent)}.sea-segs .ok i{background:#46a758aa}.sea-segs em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}.sea-segs .on{outline:3px solid var(--teal)}.sea-nx{display:block;width:100%;margin-top:10px;border:0;border-radius:16px;background:#46a758;color:#fff;font:inherit;font-size:22px;font-weight:800;padding:14px;cursor:pointer}
+.sm-new.sea{animation:none;background:var(--teal);color:#fff}.sm-new.sea small{display:block;font-size:16px;font-weight:600;opacity:.9}.sm-new.sea.ok{background:#46a758}.sea-list{max-width:460px;margin:0 auto 14px}.sea-list div{display:flex;align-items:center;gap:14px;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:8px;font-size:22px;text-align:left}.sea-list span{font-size:32px}.sea-list b{flex:1}.sea-list i{font-style:normal;color:var(--mute)}.sea-list .pz{opacity:.7;border-style:dashed}.sea-set{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.ec-phs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:8px 0}.ec-phs div{position:relative}.ec-phs img{width:150px;height:150px;object-fit:cover;border-radius:16px;border:2px solid var(--line);background:var(--line)}.ec-phs button{position:absolute;top:-8px;right:-8px;border:2px solid var(--line);background:var(--card);border-radius:50%;width:42px;height:42px;font-size:16px;cursor:pointer}.alph{display:flex;flex-wrap:wrap;gap:6px}@media(max-width:480px){.sea-big b{font-size:44px}.sea-now b{font-size:19px}}
 .sm-tile.ecr{border-color:#8b5cf6}
 .rvrun{border:2px solid var(--teal)}.rvclk{font-size:26px;font-variant-numeric:tabular-nums}.rvex span{background:color-mix(in srgb,var(--sun) 20%,var(--card));border-radius:999px;padding:4px 10px;font-size:13px}
 .smode{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sm-quit{display:block;margin:40px auto 10px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -292,7 +294,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${fs(f)} / ${fp(G)}</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${fs(G-f)}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false,rsl:[],rse:[],rte:[],rfr:[],revErr:false,dar:[],dre:[],dse:[],darErr:false,mjs:[],stk:[],mjErr:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false,rsl:[],rse:[],rte:[],rfr:[],revErr:false,dar:[],dre:[],dse:[],darErr:false,mjs:[],stk:[],mjErr:false,sea:[],seaErr:false};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -312,10 +314,10 @@ async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
   const NUL=Promise.resolve({data:[]}); // budget : retiré de l’appli (lot 22), données gardées en base
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("rev_slots").order("id"),q("rev_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)).order("id"),q("rev_tests").gte("day",today()),q("rev_free").gte("day",today()),q("darija").order("sort"),q("darija_res"),q("darija_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)),q("mini_sess").gte("day",new Date(Date.now()-90*864e5).toISOString().slice(0,10)),q("stickers").order("id")])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("rev_slots").order("id"),q("rev_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)).order("id"),q("rev_tests").gte("day",today()),q("rev_free").gte("day",today()),q("darija").order("sort"),q("darija_res"),q("darija_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)),q("mini_sess").gte("day",new Date(Date.now()-90*864e5).toISOString().slice(0,10)),q("stickers").order("id"),q("seance").gte("day",new Date(Date.now()-30*864e5).toISOString().slice(0,10))])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss","rsl","rse","rte","rfr","dar","dre","dse","mjs","stk"].forEach((n,i)=>D[n]=r[i].data||[]);D.mjErr=!!r[57].error||!!r[58].error;D.darErr=[54,55,56].some(i=>r[i].error);D.revErr=[50,51,52,53].some(i=>r[i].error);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss","rsl","rse","rte","rfr","dar","dre","dse","mjs","stk","sea"].forEach((n,i)=>D[n]=r[i].data||[]);D.seaErr=!!r[59].error;D.mjErr=!!r[57].error||!!r[58].error;D.darErr=[54,55,56].some(i=>r[i].error);D.revErr=[50,51,52,53].some(i=>r[i].error);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
@@ -694,9 +696,11 @@ const alWait=(a,m)=>a.kind==="voice"?forMe(a,m)&&!alAck(a,m).seen&&Date.now()-ne
 const alStat=a=>alAtt(a).map(x=>{const k=alAck(a,x);return`<span class="ackst">${k.ok?"👍":k.seen?"👁️":"⏳"} ${nm(x)}${k.ok?` ${hhmm(k.ok)}`:k.seen?` vu ${hhmm(k.seen)}`:""}${k.note?` « ${esc(k.note)} »`:""}</span>`}).join("");
 function alMarkSeen(m){D.alerts.forEach(a=>{if(!isMsg(a)&&!a.done_at&&forMe(a,m)&&!alAck(a,m).seen&&!alSeen.has(a.id)){alSeen.add(a.id);try{sb.rpc("alert_ack",{aid:a.id,quoi:"seen"}).then(()=>{},()=>{})}catch(_){}}})}
 const forMe=(a,m)=>a.author!==m&&(!a.targets||!a.targets.length||a.targets.includes(m));
+const alKeys=a=>[...new Set([a.photo,...(a.photos||[])].filter(Boolean))];
+const alPics=(a,c)=>{const K=alKeys(a),h=K.map((k,i)=>`<img data-photo="${esc(k)}" data-zoom="${esc(k)}" alt="Photo ${i+1} de ${nm(a.author)}" title="Toucher pour agrandir"${c?` class="${c}"`:""}>`).join("");return K.length>1?`<div class="alph">${h}</div>`:h};
 function alCard(a,m){
   if(a.kind==="voice")return voiceCard(a,m);
-  if(a.kind==="msg")return`<div class="alert msg">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">💬 ${nm(a.author)}${a.targets&&a.targets.length?` → ${a.targets.map(nm).join(", ")}`:""} · ${quand(a.created_at)}</span>${a.author===m||me.is_parent?`<div class="acts" style="margin-top:4px">${a.author===m&&Date.now()-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le message">🗑️</button></div>`:""}</div></div>`;
+  if(a.kind==="msg")return`<div class="alert msg">${alPics(a)}<div class="t"><b>${esc(a.body)}</b><span class="mute">💬 ${nm(a.author)}${a.targets&&a.targets.length?` → ${a.targets.map(nm).join(", ")}`:""} · ${quand(a.created_at)}</span>${a.author===m||me.is_parent?`<div class="acts" style="margin-top:4px">${a.author===m&&Date.now()-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le message">🗑️</button></div>`:""}</div></div>`;
   return`<div class="alert${alWait(a,m)?" me":""}${a.kind==="info"?" info":""}">${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo du signalement de ${nm(a.author)}" title="Toucher pour agrandir">`:""}<div class="t"><b>${esc(a.body)}</b><span class="mute">${a.kind==="info"?"👀 pour info · ":"🛠️ à faire · "}${nm(a.author)} → ${a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde"} · ${quand(a.created_at)}</span><div class="acklist">${alStat(a)}</div><div class="acts" style="margin-top:6px">${a.author===m?"":a.kind==="info"?(forMe(a,m)&&!alAck(a,m).ok?`<button class="btn sm" data-alok="${a.id}">👍 Bien compris</button>`:forMe(a,m)?`<span class="mute">👍 Tu as compris</span>`:""):`<button class="btn sm" data-aldone="${a.id}">C’est fait ✓</button>`}${a.author===m&&Date.now()-new Date(a.created_at)<36e5?edBtn("alerts",a.id,"body"):""}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer le signalement">🗑️</button>`:""}</div></div></div>`;
 }
 function alertsBox(m){
@@ -738,7 +742,7 @@ async function alertSend(){
   toast(wasMsg?`Message envoyé à ${who} 💬`:`Signalement envoyé à ${who} ⚠️`);load();
 }
 function alertCleanup(m){ // efface ses propres signalements réglés depuis plus de 3 jours
-  D.alerts.filter(a=>a.author===m&&((a.done_at&&Date.now()-new Date(a.done_at)>35*864e5)||(a.kind==="msg"&&Date.now()-new Date(a.created_at)>35*864e5)||(a.kind==="voice"&&Date.now()-new Date(a.created_at)>14*864e5))).forEach(async a=>{try{await sb.from("alerts").delete().eq("id",a.id);await rmPhoto(a.photo);await rmPhoto(a.audio)}catch(_){}});
+  D.alerts.filter(a=>a.author===m&&((a.done_at&&Date.now()-new Date(a.done_at)>35*864e5)||(a.kind==="msg"&&Date.now()-new Date(a.created_at)>35*864e5)||(a.kind==="voice"&&Date.now()-new Date(a.created_at)>14*864e5))).forEach(async a=>{try{await sb.from("alerts").delete().eq("id",a.id);for(const k of alKeys(a))await rmPhoto(k);await rmPhoto(a.audio)}catch(_){}});
 }
 
 // ---------- Lot 5 : sections repliables, horodatage, annulations, tâches assignées, rappels, fiches horaires
@@ -1390,6 +1394,7 @@ function simpleView(){
     v+=smWho();
     v+=smScreen(m)+smWatch(m)+smNow(m);
     if(nw.length)v+=`<button class="sm-new" data-smv="inbox"><span>📩</span>${nw.length>1?`${nw.length} nouveaux messages !`:`${esc(dn(nw[0].author))} t’a laissé un message !`}<b>▶️</b></button>`;
+    v+=seaTile(m);
     const asks=smAsks(m);
     if(asks.length)v+=`<button class="sm-tile ask" data-smv="asks"><span>📋</span>Papa et Maman m’ont demandé<em class="sm-badge">${asks.length}</em><i>Touche pour voir</i></button>`;
     v+=`<div class="sm-grid">${["lever","retour","coucher"].map(k=>{const [a,b]=rProg(m,k),val=rValid(m,k),off=!b&&rList(m,k).length,full=b&&a===b;
@@ -1402,6 +1407,8 @@ function simpleView(){
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
     v+=celebOn===smView?`<div class="sm-bravo">🎉<br>Bravo ${esc(m)} !<br><small>Tout est fait</small></div>`:"";
     v+=`<div class="sm-cards">${L.map(r=>{const d=rDoneT(r);return`<button class="sm-card${d?" ok":""}" data-rtick="${r.id}" aria-pressed="${!!d}">${r.photo?`<img data-photo="${esc(r.photo)}" alt="">`:`<span>${esc(r.icon)}</span>`}<b>${esc(r.label)}</b>${d?`<i>✅</i>`:""}</button>`}).join("")||`<p class="sm-h">Rien à faire 😊</p>`}</div>`;
+  }else if(smView==="sea"){
+    v=seaView(m);
   }else if(smView==="lire"){
     v=rvSmView(m);
   }else if(smView==="dar"){
@@ -1424,7 +1431,7 @@ function simpleView(){
     if(sent.length)v+=`<h2 class="sm-h2">📤 Mes messages envoyés</h2>`+sent.slice(0,8).map(a=>{const H=heardBy(a);return`<button class="sm-msg sent" data-vplay="${a.id}"><span>▶️</span><b>Pour ${a.targets&&a.targets.length?a.targets.map(x=>esc(dn(x))).join(", "):"tout le monde"}</b><i>${quand(a.created_at)}${H.length?` · 👂 ${H.map(x=>esc(dn(x))).join(", ")} a écouté`:" · pas encore écouté"}</i></button>`}).join("");
   }
   document.body.classList.add("smode");
-  $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple">${head}${v}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
+  $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple">${seaBar(m)?"":head}${seaBar(m)}${v}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
 }
 // ---------- Lot 11 : rubrique Messages (adultes) et Mes messages (Mellina)
 const MS14=14*864e5;
@@ -1501,7 +1508,7 @@ function bubble(it,m,withOk){
   const nw=Date.now();
   if(it.k==="m"){const x=it.x;return`<div class="bub${it.nu?" nu":" lu"}"><span class="av">${avatarOf(x.member)}</span><div class="bt"><div class="bn"><b>${nm(x.member)}</b><span>${quand(x.created_at)}</span></div><div class="bx">${esc(x.body)}</div><div class="bacts">${withOk?`<button class="btn" data-wallok="${x.id}">✓ OK</button>`:""}${x.member===m||me.is_parent?`<button class="btn ghost sm" data-msgdel="${x.id}" aria-label="Supprimer">🗑️</button>`:""}</div></div></div>`}
   const a=it.a,to=a.targets&&a.targets.length?a.targets.map(nm).join(", "):"tout le monde",H=heardBy(a).filter(x=>x!==a.author);
-  const body=a.kind==="voice"?vbtn(a):`${a.photo?`<img data-photo="${esc(a.photo)}" data-zoom="${esc(a.photo)}" alt="Photo" class="bph">`:""}${esc(a.body)}`;
+  const body=a.kind==="voice"?vbtn(a):`${alPics(a,"bph")}${esc(a.body)}`;
   return`<div class="bub${it.nu?" nu":" lu"}"><span class="av">${avatarOf(a.author)}</span><div class="bt"><div class="bn"><b>${nm(a.author)}</b><span class="to">→ ${to}</span><span>${quand(a.created_at)}</span></div><div class="bx">${body}</div>${a.author===m&&H.length?`<div class="mute bh">👂 ${a.kind==="voice"?"écouté":"lu"} par ${H.map(nm).join(", ")}</div>`:""}<div class="bacts${a.kind==="voice"?" far":""}">${withOk?`<button class="btn" data-msgok="${a.id}">✓ OK</button>`:""}${a.author===m||me.is_parent?`<button class="btn ghost sm" data-aldel="${a.id}" aria-label="Supprimer">🗑️</button>`:""}</div></div></div>`;
 }
 function msgBox(m){
@@ -2028,7 +2035,7 @@ function qdfBox(m){
 function goTo(spec){
   const [t,sub,sel]=String(spec).split("|");
   if(t){tab=t;edit=false;tedit=false;schEdit=false}if(t==="lists"&&sub){listView=sub;try{localStorage.setItem("fm_lv",sub)}catch(_){}}if(t==="plan"&&sub)famView=sub;
-  if(TSEL[sel])hTile=TSEL[sel];if(/^\[data-todo=(ecr|rvset|mjset)\]$/.test(sel||"")){tedit=true;openT.add(sel.slice(11,-1))}
+  if(TSEL[sel])hTile=TSEL[sel];if(/^\[data-todo=(ecr|rvset|mjset|seaset)\]$/.test(sel||"")){tedit=true;openT.add(sel.slice(11,-1))}
   helpOpen=false;render();window.scrollTo(0,0);
   if(sel)setTimeout(()=>{const el=document.querySelector(sel);if(!el)return;const dd=el.tagName==="DETAILS"?el:el.closest("details");if(dd){dd.open=true;if(dd.dataset.sec)secClosed.delete(dd.dataset.sec)}el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2600)},90);
 }
@@ -2067,6 +2074,7 @@ const HELP=[
 ["revparent","🔒","Créneaux de révision et jeu bloqué","p","reviser revision creneau bloquer jeu debloquer examen bac brevet alerte","Tâches → ✏️ Gérer les tâches → 📚 Révisions",["✏️ change un créneau, ＋ en ajoute un","Maison → 📚 Révisions : 🔓 débloquer le jeu pour aujourd’hui","Règles : bloquer ou non le jeu, alerte aux parents, points"],"taches||[data-todo=rvset]"],
 ["darija","🇲🇦","Darija : ajouter un mot ou une phrase avec ma voix","p","darija marocain arabe mot phrase voix enregistrer micro apprendre langue","Maison → 🇲🇦 Darija",["Écris le mot en darija et en français, choisis une image","＋ Ajouter et 🎤 : lis-le, réécoute, ✓ Garder","« Enregistrer ma voix » : tous les mots sans voix à la suite","Coche les niveaux de chaque enfant en bas"],"do||.dybox"],
 ["jeux","🎲","Jeux de Mellina : français, calcul, autocollants","p","jeu mellina calcul maths francais table heure monnaie autocollant album niveau exercice","Tâches → ✏️ Gérer les tâches → 🎲 Jeux",["Choisis le niveau de chaque jeu, ou « Masqué »","Tu vois ses étoiles et ce qu’elle doit revoir","Sur sa tablette : case 🎲 Je joue"],"taches||[data-todo=mjset]"],
+["seance","⏱️","Séance du jour de Mellina : durée, pause, maximum","p","seance jour mellina minuteur duree heure pause vacances ecole mercredi maximum limite photo cahier","Tâches → ✏️ Gérer les tâches → ⏱️ Séance du jour",["4 programmes : vacances, mercredi, week-end, jours d’école","Choisis les minutes de chaque activité, « Non » pour l’enlever","🌙 Maximum par jour : après, les jeux se ferment","Tu reçois un message quand elle a fini"],"taches||[data-todo=seaset]"],
 ["notifs","🔔","Notifications : activer, son, tester","a","notification alerte son sonnerie recois pas test bruit","❓ Aide → 🔔 Tester mes notifications",["Sur iPhone : installe d’abord l’appli (Safari → Partager → Sur l’écran d’accueil)","Touche « 🔔 Activer les notifications » en haut de l’écran","iPhone : Réglages → Notifications → Foyer Mazouz → Sons ✓ et Bannières « Persistant »","Android : appui long sur l’icône → ⓘ → Notifications → choisis « Alerte » avec le son","Touche « 🔔 Tester mes notifications » : l’appli te dit ce qui bloque"],""],
 ["masquer","🙈","Masquer des rubriques","a","masquer cacher simplifier trop","❓ Aide → Rubriques affichées",["Décoche ce que tu n’utilises pas","Tu peux les remettre quand tu veux"],""],
 ["prevoir","🗓️","Prévoir une sortie","a","planifier prevoir sortie cinema demain ce soir avance","Maison → 🚪 Je sors → 🗓️ Prévoir",["Choisis le jour, l’heure, le lieu et avec qui","La famille est prévenue et le voit sur l’accueil","À l’heure prévue : ✓ Parti, +30 min ou ✕ Annulé"],"do||.whobox"],
@@ -2317,7 +2325,7 @@ function l20Panel(){
   if(!D.gameErr)v+=o("gset",`⚙️ Réglages du jeu (${esc(mkGS("game").kids.join(", "))})`,gSetForm("game"))+o("sset",`⚙️ Réglages écran (${esc(mkGS("screen").kids.join(", "))})`,gSetForm("screen"));
   if(!D.watchErr)v+=wSetHtml();
   v+=`<h2>📚 Révisions</h2>`+o("rvset","⚙️ Créneaux, examens et règles",rvSetHtml());
-  if(SIMPLE().length)v+=`<h2>✏️ Écriture</h2>`+o("ecr",`✏️ Écriture et dictée de ${esc(SIMPLE().join(", "))}`,ecPanel())+`<h2>🎲 Jeux</h2>`+o("mjset",`🎲 Jeux de ${esc(SIMPLE().join(", "))} : mots, calcul, autocollants`,mjPanel());
+  if(SIMPLE().length)v+=`<h2>✏️ Écriture</h2>`+o("ecr",`✏️ Écriture et dictée de ${esc(SIMPLE().join(", "))}`,ecPanel())+`<h2>⏱️ Séance du jour</h2>`+o("seaset",`⏱️ Séance du jour de ${esc(SIMPLE().join(", "))} : durée, activités, maximum`,seaPanel())+`<h2>🎲 Jeux</h2>`+o("mjset",`🎲 Jeux de ${esc(SIMPLE().join(", "))} : mots, calcul, autocollants`,mjPanel());
   if(D.l20Err)return v+needSql("25_lot20.sql");
   v+=`<h2>⭐ Tâches spontanées, machines, sorties, photos</h2>`;
   if(PM())v+=o("bset","⭐ Bonus des tâches spontanées",`<form id="fbon"><label class="gchk"><input type="checkbox" id="bnon"${b.on!==false?" checked":""}> Bonus activé</label><div class="line"><label class="mute" style="flex:1">Petite tâche (points en plus)<input class="inp" type="number" min="0" id="bnp" value="${+b.pts}"></label><label class="mute" style="flex:1">Linge + vaisselle complets (points au total)<input class="inp" type="number" min="0" id="bnc" value="${+b.combo}"></label><label class="mute" style="flex:1">Maximum par semaine<input class="inp" type="number" min="0" id="bnm" value="${+b.max}"></label></div><p class="mute" style="margin:0 0 6px">Aujourd’hui : +${+b.pts} pts = ${eur(b.pts*RATE())} · ${+b.combo} pts = ${eur(b.combo*RATE())}. Payé après votre ✓ OK.</p><button class="btn" style="width:100%">Enregistrer</button></form>`);
@@ -2693,7 +2701,7 @@ document.addEventListener("click",async e=>{
     else if(d.alkind){alKind=d.alkind;render()}
     else if(d.alok){const a=D.alerts.find(x=>String(x.id)===d.alok);if(a){const mot=prompt(`👍 Bien compris !\n\n« ${a.body.slice(0,80)} »\n\nUn petit mot pour ${dn(a.author)} ? (facultatif)`,"");if(mot===null)return;const r=await sb.rpc("alert_ack",{aid:a.id,quoi:"ok",mot:mot.trim()||null});if(r.error){toast("Erreur : "+r.error.message);return}info(`👍 Compris : ${a.body.slice(0,60)}`);toast(`${dn(a.author)} est prévenu(e) 👍`);load()}}
     else if(d.aldone){const a=D.alerts.find(x=>String(x.id)===d.aldone);await db(sb.from("alerts").update({done_at:now(),done_by:m}).eq("id",d.aldone));if(a)info(`✅ Réglé : ${a.body.slice(0,60)}`);toast("Merci ! L’auteur est prévenu ✓");load()}
-    else if(d.aldel){const a=D.alerts.find(x=>String(x.id)===d.aldel);if(a&&confirm("Supprimer ce signalement ?")){await db(sb.from("alerts").delete().eq("id",a.id));await rmPhoto(a.photo);load()}}
+    else if(d.aldel){const a=D.alerts.find(x=>String(x.id)===d.aldel);if(a&&confirm("Supprimer ce signalement ?")){await db(sb.from("alerts").delete().eq("id",a.id));for(const k of alKeys(a))await rmPhoto(k);if(a.audio)await rmPhoto(a.audio);load()}}
     else if(d.ia){const t=findTodo(d.ia);if(t){b.disabled=true;toast("🤖 L’IA réfléchit…",8000);
       const {data,error}=await sb.functions.invoke("ia",{body:{title:t.title,steps:t.steps.map(x=>x.t)}});
       if(error||!data||data.error){toast(data&&data.error?data.error:"L’aide IA n’est pas encore installée (lot 3b)",4000);b.disabled=false;return}
@@ -2978,7 +2986,8 @@ function rvSlots(n,k){k=k||today();if(!rvOn()||(RV().from&&k<RV().from)||rvFer(k
 const rvSess=(n,k)=>(D.rse||[]).filter(s=>s.member===n&&(!k||String(s.day)===k));
 const rvRun=n=>(D.rse||[]).find(s=>s.member===n&&!s.end_at);
 const rvEl=s=>(+s.acc_s||0)+(s.run_at?Math.max(0,Math.floor((Date.now()-new Date(s.run_at))/1000)):0);
-const rvDone=(n,k)=>rvSess(n,k).filter(s=>s.end_at&&(s.kind==="rev"||isSimple(n))).reduce((a,s)=>a+(+s.done_min||0),0)+(isSimple(n)&&(D.ecss||[]).some(s=>s.member===n&&String(s.day)===k)?20:0)+10*(D.mjs||[]).filter(s=>s.member===n&&String(s.day)===k).length;
+const rvDone0=(n,k)=>rvSess(n,k).filter(s=>s.end_at&&(s.kind==="rev"||isSimple(n))).reduce((a,s)=>a+(+s.done_min||0),0)+(isSimple(n)&&(D.ecss||[]).some(s=>s.member===n&&String(s.day)===k)?20:0)+10*(D.mjs||[]).filter(s=>s.member===n&&String(s.day)===k).length;
+const rvDone=(n,k)=>{const t=rvDone0(n,k),r=isSimple(n)&&(D.sea||[]).find(x=>x.member===n&&String(x.day)===k);return r?Math.max(t,Math.floor(r.done_s/60)):t};
 function rvDay(n,k){k=k||today();const S=rvSlots(n,k),tgt=S.reduce((a,s)=>a+s.minutes,0),done=rvDone(n,k);let c=0;S.forEach(s=>{c+=s.minutes;s.ok=done>=c*.9});return{S,tgt,done,miss:Math.max(0,Math.ceil(tgt*.9)-done)}}
 const rvFree=(n,k)=>(D.rfr||[]).some(f=>f.member===n&&String(f.day)===(k||today()));
 const rvLocked=n=>rvOn()&&RV().lock.includes(n)&&!rvFree(n)&&rvDay(n).miss>0;
@@ -3028,7 +3037,7 @@ function rvParBox(){
   const v=K.map(n=>{const {S,tgt,done,miss}=rvDay(n),run=rvRun(n),W=rvWeekMin(n),tw=rvTgtWeek(n),lock=RV().lock.includes(n);if(miss>0)nb++;
     const by={};W.L.filter(s=>s.kind==="rev").forEach(s=>by[s.subject||"Autre"]=(by[s.subject||"Autre"]||0)+ +s.done_min);
     const H=rvSess(n).filter(s=>s.end_at).sort((a,b)=>new Date(b.start_at)-new Date(a.start_at)).slice(0,8);
-    return`<div class="box"><div class="hd2"><span class="ic">${avatarOf(n)}</span><div class="t"><b>${nm(n)}</b><span class="mute">${run?`${run.run_at?"▶️":"⏸️"} ${run.kind==="lecture"?"lit":`révise ${esc(run.subject)}`} depuis ${durTxt(Math.floor(rvEl(run)/60))}`:!tgt?"rien de prévu aujourd’hui":miss?`${S.map(s=>esc(s.sj)+" "+durTxt(s.minutes)).join(", ")}`:"✅ révision faite"}</span></div>${tgt?`<b>${done}/${tgt} min</b>`:""}</div>${tgt?gBar(done,tgt):""}${rvExamRow(n)}${rvTestRow(n,true)}
+    return`<div class="box"><div class="hd2"><span class="ic">${avatarOf(n)}</span><div class="t"><b>${nm(n)}</b><span class="mute">${run?`${run.run_at?"▶️":"⏸️"} ${run.kind==="lecture"?"lit":`révise ${esc(run.subject)}`} depuis ${durTxt(Math.floor(rvEl(run)/60))}`:!tgt?"rien de prévu aujourd’hui":miss?`${S.map(s=>esc(s.sj)+" "+durTxt(s.minutes)).join(", ")}`:"✅ révision faite"}</span></div>${tgt?`<b>${done}/${tgt} min</b>`:""}</div>${tgt?gBar(done,tgt):""}${seaLine(n)}${rvExamRow(n)}${rvTestRow(n,true)}
     ${lock&&tgt&&miss?(rvFree(n)?`<button type="button" class="btn ghost sm" data-rv="lock|${esc(n)}">🔓 Jeu débloqué · rebloquer</button>`:`<button type="button" class="btn sm" data-rv="free|${esc(n)}">🔒 Jeu bloqué · débloquer pour aujourd’hui</button>`):""}
     <details class="more"${openT.has("rvh"+n)?" open":""} data-todo="rvh${esc(n)}"><summary>📊 Semaine : ${durTxt(W.rev)}${tw&&!isSimple(n)?` sur ${durTxt(tw)}`:""}${W.lec?` · 📖 ${durTxt(W.lec)}`:""}</summary>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([s,x])=>`<div class="mute pmv"><b>${esc(s)}</b> · ${durTxt(x)}</div>`).join("")}${H.length?`<h3>Dernières séances</h3>${H.map(s=>`<div class="mute pmv">${s.kind==="lecture"?"📖":"📚"} ${quand(s.start_at)} · ${s.kind==="lecture"?esc(s.book||"Lecture")+(s.page?` p. ${s.page}`:""):esc(s.subject||"")} · ${durTxt(s.done_min)}${s.note?` · « ${esc(s.note)} »`:""}${s.by_member?` · noté par ${nm(s.by_member)}`:""} <button type="button" class="btn ghost sm" data-rv="sdel|${s.id}" aria-label="Supprimer cette séance">🗑️</button></div>`).join("")}`:`<p class="mute">Pas encore de séance.</p>`}${isSimple(n)?"":`<h3>✍️ Noter une séance à sa place</h3><div class="line">${rvSel("ps"+n,rvSubs(n),rvSubs(n)[0])}<input class="inp" type="number" min="5" max="240" inputmode="numeric" data-rvd="pm${esc(n)}" placeholder="Minutes" value="${rvV("pm"+n)}"></div><button type="button" class="btn ghost" data-rv="padd|${esc(n)}" style="width:100%">Noter</button><h3>＋ Ajouter un contrôle</h3>${rvTestForm(n)}`}</details></div>`}).join("");
   return sec("rev","📚 Révisions et lecture",v+(rvOn()?"":`<p class="mute">Révisions désactivées.</p>`)+`<div class="box">${rvLecture(me.member)}</div><button type="button" class="btn ghost" data-go="taches||[data-todo=rvset]" style="width:100%">⚙️ Changer les créneaux et réglages</button>`,nb);
@@ -3070,7 +3079,7 @@ document.addEventListener("click",async e=>{
     if(c==="go"){const s=rvSlots(m).find(z=>String(z.id)===x);if(s)await rvStart(m,{subject:s.sj,slot_id:s.id,planned:s.minutes})}
     else if(c==="gox")await rvStart(m,{subject:near("fs"),planned:+near("fm")||25});
     else if(c==="test"){const t=D.rte.find(z=>String(z.id)===x);if(t)await rvStart(m,{subject:t.subject,planned:20})}
-    else if(c==="read")await rvStart(m,{kind:"lecture",planned:isSimple(m)?10:20,book:rvBook(m)||null});
+    else if(c==="read")await rvStart(m,{kind:"lecture",planned:isSimple(m)?(SE&&SE.m===m&&seaCur(SE)&&seaCur(SE).a==="lecture"?seaCur(SE).m:10):20,book:rvBook(m)||null});
     else if(c==="smopen"){smView="lire";rvEnd=false;render();window.scrollTo(0,0)}
     else if(c==="pause"&&run)await rvUpd(run,{acc_s:rvEl(run),run_at:null});
     else if(c==="play"&&run)await rvUpd(run,{run_at:now()});
@@ -3264,8 +3273,9 @@ const ecTxt=b=>String(b).replace(/\*/g,"");
 const ecTok=b=>ecTxt(b).trim().replace(/\s+([?!:;])/g,"\u00a0$1").split(/ +/);
 const ecW=w=>w.toLowerCase().replace(/[’]/g,"'").replace(/[\u00a0.,;:!?…«»"()]/g,"");
 const ecLen=g=>g.reduce((a,w)=>a+ecW(w).length,0);
-let EC=null,ER={k:0,steps:[],tok:0,pause:true,fin:false,peek:0,w0:0,w1:0,t:null,au:null},ecPic=null,ecLock=null;
+let EC=null,ER={k:0,steps:[],tok:0,pause:true,fin:false,peek:0,w0:0,w1:0,t:null,au:null},ecPic={},ecLock=null;
 try{const j=JSON.parse(localStorage.getItem("fm_ecr")||"null");if(j&&Array.isArray(j.ph))EC=j}catch(_){}
+let ecUp=false;
 const ecSave=()=>{try{localStorage.setItem("fm_ecr",JSON.stringify(EC))}catch(_){}};
 const ecDraw=()=>{if(smView==="ecr")render()};
 // mots ratés à la dernière séance où ils sont passés → à revoir
@@ -3281,7 +3291,8 @@ function ecNew(m,other){
   put(mix([...mine,...EC_BANK.flat()].filter(has)),2);  // mots à revoir
   put(mix(mine),1);
   put(mix(bank.filter(p=>!old(p))),n);put(bank.slice().sort((a,b)=>old(a)-old(b)),n);put(mine,n);
-  EC={day:today(),step:"copy",ph:pick.map(p=>({b:p.b,au:p.au||null})),i:0,peeks:0,miss:{}};ecPic=null;ecStop();ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;ecSave();
+  if(EC&&!EC.sent)(EC.pk||[]).forEach(k=>rmPhoto(k)); // photos jamais envoyées
+  EC={day:today(),step:"copy",ph:pick.map(p=>({b:p.b,au:p.au||null})),i:0,peeks:0,miss:{},pk:[]};ecPic={};ecStop();ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;ecSave();
 }
 // --- Voix
 function ecVoice(){try{const V=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));return V.find(v=>/fr.FR/i.test(v.lang)&&v.localService)||V.find(v=>/fr.FR/i.test(v.lang))||V[0]||null}catch(_){return null}}
@@ -3332,6 +3343,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&EC&&EC.ste
 const ecStars=n=>"⭐".repeat(n)+"☆".repeat(Math.max(0,3-n));
 function ecTile(m){
   if(D.ecErr||EC_S().on===false)return"";
+  if(seaLock(m))return seaMoon("✏️","J’écris");
   const T=(D.ecss||[]).filter(s=>s.member===m&&s.day===today()),run=EC&&EC.day===today()&&EC.step!=="end"&&EC.step!=="copy";
   return`<button class="sm-tile ecr${T.length?" ok":""}" data-ec="open"><span>✏️</span>J’écris<i>${run?"▶️ Continuer":T.length?"✅ Fait "+"⭐".repeat(Math.max(...T.map(s=>s.stars))):`${EC_S().n} phrases`}</i></button>`;
 }
@@ -3360,7 +3372,7 @@ function ecView(m){
     EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecTok(p.b).map((w,x)=>`<button data-ec="w|${i}|${x}" aria-pressed="${(EC.miss[i]||[]).includes(x)}">${esc(w)}</button>`).join(" ")}</div></div>`).join("")+`<button class="sm-send" data-ec="done">✅ J’ai tout vérifié</button>`+redo;
   const bad=[...new Set(EC.bad||[])];
   return bar("✏️ Bravo !")+`<div class="sm-bravo">${"⭐".repeat(EC.stars||1)}<br>Bravo ${esc(m)} !<br><small>${bad.length?"Tu vas revoir ces mots un autre jour":"Zéro faute, magnifique !"}</small></div>${bad.length?`<div class="seyes">${bad.map(w=>`<em>${esc(w)}</em>`).join(" &nbsp; ")}</div>`:""}`+
-    stBox(EC,m,"dictee")+(EC.sent?`<p class="sm-h">📩 Papa et Maman sont prévenus !</p>`:`${ecPic?`<img class="ec-pic" src="${ecPic.url}" alt="Photo du cahier">`:""}<button class="btn ghost" data-ec="photo" style="font-size:22px;padding:16px;margin-top:14px;width:100%">📷 ${ecPic?"Refaire la photo":"Photo de mon cahier"}</button><button class="sm-send" data-ec="send">📩 Envoyer à Papa et Maman</button>`)+
+    stBox(EC,m,"dictee")+(EC.sent?`<p class="sm-h">📩 Papa et Maman sont prévenus !</p>`:`<p class="ec-how">📷 Prends ton cahier en photo</p>${(EC.pk||[]).length?`<div class="ec-phs">${EC.pk.map((k,i)=>`<div>${ecPic[k]?`<img src="${ecPic[k]}" alt="Photo ${i+1} du cahier">`:`<img data-photo="${esc(k)}" alt="Photo ${i+1} du cahier">`}<button data-ec="phx|${i}" aria-label="Enlever la photo ${i+1}">✖️</button></div>`).join("")}</div>`:""}${(EC.pk||[]).length<6?`<button class="btn ghost" data-ec="photo" style="font-size:22px;padding:16px;margin-top:8px;width:100%"${ecUp?" disabled":""}>${ecUp?"⏳ Un instant…":(EC.pk||[]).length?"📷 Encore une photo":"📷 Photo de mon cahier"}</button>`:""}<button class="sm-send${(EC.pk||[]).length?"":" soft"}" data-ec="send"${ecUp?" disabled":""}>📩 Envoyer à Papa et Maman</button>`)+
     `<button class="btn ghost" data-ec="new" style="margin-top:14px;font-size:18px">🔁 Encore des phrases</button>`;
 }
 async function ecDone(m){
@@ -3370,10 +3382,9 @@ async function ecDone(m){
   EC.bad=bad;EC.stars=stars;EC.step="end";ecSave();ecAwake(false);render();window.scrollTo(0,0);ecSay(stars===3?`Bravo ${m} ! Trois étoiles !`:`Bravo ${m}, tu as bien travaillé !`,.9);load();
 }
 async function ecSend(m){
-  let photo=null;
-  if(ecPic){toast("Envoi de la photo…",8000);photo=`ecriture-${norm(m).replace(/[^a-z0-9]/g,"")}-${Date.now()}.jpg`;const up=await sb.storage.from("preuves").upload(photo,ecPic.blob,{contentType:"image/jpeg"});if(up.error){toast("Photo non envoyée, réessaie",5000);return}}
+  const pk=(EC.pk||[]).slice();
   const bad=[...new Set(EC.bad||[])];
-  await db(sb.from("alerts").insert({author:m,targets:PARENTS(),kind:"msg",photo,body:`✏️ ${m} a fini sa dictée ${"⭐".repeat(EC.stars||1)}${bad.length?` · à revoir : ${bad.slice(0,8).join(", ")}`:" · zéro faute !"}`}));
+  await db(sb.from("alerts").insert({author:m,targets:PARENTS(),kind:"msg",photo:pk[0]||null,...(pk.length>1?{photos:pk}:{}),body:`✏️ ${m} a fini sa dictée ${"⭐".repeat(EC.stars||1)}${bad.length?` · à revoir : ${bad.slice(0,8).join(", ")}`:" · zéro faute !"}`}));
   EC.sent=true;ecSave();ecSay("C’est envoyé à Papa et Maman !",.9);render();load();
 }
 document.addEventListener("click",async e=>{
@@ -3401,7 +3412,9 @@ document.addEventListener("click",async e=>{
     else if(c==="check"){ecStop();ER.peek=0;ER.pause=true;EC.step="corr";ecSave();top();ecSay("Compare avec ton cahier. Touche les mots où tu t’es trompée.",.85)}
     else if(c==="w"){const L=EC.miss[x]=EC.miss[x]||[],k=L.indexOf(+y);k<0?L.push(+y):L.splice(k,1);ecSave();b.setAttribute("aria-pressed",String(k<0))}
     else if(c==="done"){b.disabled=true;try{await ecDone(m)}finally{b.disabled=false}}
-    else if(c==="photo"){const i=document.createElement("input");i.type="file";i.accept="image/*";i.capture="environment";i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{const bl=await shrink(f);if(ecPic)URL.revokeObjectURL(ecPic.url);ecPic={blob:bl,url:URL.createObjectURL(bl)};ecDraw()}catch(_){toast("Photo illisible, réessaie")}};i.click()}
+    else if(c==="photo"){const i=document.createElement("input"),E0=EC;i.type="file";i.accept="image/*";i.capture="environment";i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;ecUp=true;ecDraw();
+      try{const bl=await shrink(f),k=`ecriture-${norm(m).replace(/[^a-z0-9]/g,"")}-${Date.now()}.jpg`,up=await sb.storage.from("preuves").upload(k,bl,{contentType:"image/jpeg"});if(up.error)throw up.error;if(EC===E0){EC.pk=[...(EC.pk||[]),k];ecPic[k]=URL.createObjectURL(bl);ecSave()}else rmPhoto(k)}catch(_){toast("Photo non enregistrée, réessaie",5000)}finally{ecUp=false;ecDraw()}};i.click()}
+    else if(c==="phx"){const k=(EC.pk||[])[+x];if(k){EC.pk.splice(+x,1);ecSave();render();rmPhoto(k)}}
     else if(c==="send"){b.disabled=true;try{await ecSend(m)}finally{b.disabled=false}}
     // Parents
     else if(c==="pdel"){const p=(D.ecph||[]).find(z=>String(z.id)===x);if(p&&confirm(`Supprimer « ${ecTxt(p.body)} » ?`)){await db(sb.from("ecr_phrases").delete().eq("id",p.id));if(p.audio)rmPhoto(p.audio);load()}}
@@ -3495,7 +3508,7 @@ async function dyEnd(m){
   await db(sb.from("darija_sess").insert({member:m,day:today(),words:ids.length,good:DY.good,total:tot,stars:DY.stars,missed:ids.filter(i=>DY.bad[i]).map(i=>dyW(i).word)}));load();
 }
 function dySmTile(m){
-  if(D.darErr||DY_S().on===false||!dyLv(m).length)return"";const S=(D.dse||[]).filter(s=>s.member===m&&String(s.day)===today()),n=dyWords(m).length;
+  if(D.darErr||DY_S().on===false||!dyLv(m).length)return"";if(seaLock(m))return seaMoon("🇲🇦","Darija");const S=(D.dse||[]).filter(s=>s.member===m&&String(s.day)===today()),n=dyWords(m).length;
   return`<button class="sm-tile${S.length?" ok":""}" data-dy="open"><span>🇲🇦</span>Darija<i>${S.length?"✅ "+"⭐".repeat(Math.max(...S.map(s=>s.stars))):n?`${Math.min(n,+DY_S().n||6)} mots`:"Bientôt"}</i></button>`;
 }
 const dyKnown=n=>(D.dre||[]).filter(r=>r.member===n&&r.box>=2&&dyW(r.word_id)).length;
@@ -3783,19 +3796,19 @@ const mjCoins=lv=>lv===1?[100,200,500]:lv===2?[100,200,500,1000,2000]:[10,20,50,
 const mjCoin=(c,at)=>`<button ${at} class="mj-c ${c>=500?"bi":"co"} v${c}">${c>=100?c/100+" €":c+" c"}</button>`;
 function mjSol(c,L){const r=[];[...L].sort((a,b)=>b-a).forEach(x=>{while(c>=x){r.push(x);c-=x}});return r}
 function mjTile(m){
-  if(D.mjErr||MJ_S().on===false||!MJ_G.some(g=>+MJ_S().lv[g[0]]>0))return"";const n=(D.mjs||[]).filter(s=>s.member===m&&String(s.day)===today()).length;
+  if(D.mjErr||MJ_S().on===false||!MJ_G.some(g=>+MJ_S().lv[g[0]]>0))return"";if(seaLock(m))return seaMoon("🎲","Je joue");const n=(D.mjs||[]).filter(s=>s.member===m&&String(s.day)===today()).length;
   return`<button class="sm-tile${n?" ok":""}" data-mj="menu"><span>🎲</span>Je joue<i>${n?`✅ ${n} partie${n>1?"s":""}`:"Mots et nombres"}</i></button>`;
 }
 function mjScreen(m){
   const bar=(t,c,b)=>`<div class="sm-bar"><button class="sm-back" data-mj="${b||"menu"}" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
   if(mjView==="album")return bar("🌟 Mon album","","albx")+mjAlbum(m);
   if(mjView==="menu"||!MJ||!MJ.Q){
-    const S=MJ_S(),st=g=>(D.mjs||[]).filter(s=>s.member===m&&s.game===g&&String(s.day)===today()).reduce((a,s)=>Math.max(a,s.stars),0),grp=(k,t)=>{const L=MJ_G.filter(g=>g[3]===k&&+S.lv[g[0]]>0);return L.length?`<h2 class="sm-h2">${t}</h2><div class="sm-cards">${L.map(g=>{const n=st(g[0]),run=MJ&&MJ.g===g[0]&&MJ.step==="q"&&(MJ.i||MJ.tr);return`<button class="sm-card${n?" mj":""}" data-mj="go|${g[0]}"><span>${g[1]}</span><b>${g[2]}</b><small>${run?"▶️ Continuer":n?"⭐".repeat(n):"&nbsp;"}</small></button>`}).join("")}</div>`:""};
-    return bar("🎲 Je joue","","home")+`<button class="sm-new" data-mj="album" style="animation:none"><span>🌟</span>Mon album d’autocollants<b>${(D.stk||[]).filter(s=>s.member===m).length}</b></button>`+grp("fr","📖 Les mots")+grp("ma","🔢 Les nombres");
+    const S=MJ_S(),st=g=>(D.mjs||[]).filter(s=>s.member===m&&s.game===g&&String(s.day)===today()).reduce((a,s)=>Math.max(a,s.stars),0),sk=seaKind(m),grp=(k,t)=>{if(sk?sk!==k:seaLock(m))return"";const L=MJ_G.filter(g=>g[3]===k&&+S.lv[g[0]]>0);return L.length?`<h2 class="sm-h2">${t}</h2><div class="sm-cards">${L.map(g=>{const n=st(g[0]),run=MJ&&MJ.g===g[0]&&MJ.step==="q"&&(MJ.i||MJ.tr);return`<button class="sm-card${n?" mj":""}" data-mj="go|${g[0]}"><span>${g[1]}</span><b>${g[2]}</b><small>${run?"▶️ Continuer":n?"⭐".repeat(n):"&nbsp;"}</small></button>`}).join("")}</div>`:""};
+    return bar("🎲 Je joue","","home")+`<button class="sm-new" data-mj="album" style="animation:none"><span>🌟</span>Mon album d’autocollants<b>${(D.stk||[]).filter(s=>s.member===m).length}</b></button>`+(!sk&&seaLock(m)?`<div class="sm-bravo">🌙<br><small>C’est fini pour aujourd’hui. À demain !</small></div>`:"")+grp("fr","📖 Les mots")+grp("ma","🔢 Les nombres");
   }
   const G=mjG(MJ.g),Q=MJ.Q,F=MJ.fin;
   if(MJ.ask)return bar("↩️ Recommencer ?","","askno")+`<div class="sm-bravo">Tu veux recommencer ?</div><button class="sm-send" data-mj="askno" style="padding:28px">▶️ Non, je continue</button><div class="ec-askb"><button data-mj="redo"><span>🔁</span>Recommencer la partie</button><button data-mj="menu"><span>🎲</span>Changer de jeu</button></div>`;
-  if(MJ.step==="end")return bar("🎲 Bravo !")+`<div class="sm-bravo">${"⭐".repeat(MJ.stars)}<br>Bravo ${esc(m)} !<br><small>${MJ.good} sur ${MJ.K.length} du premier coup</small></div>${stBox(MJ,m,"jeu")}<div class="ec-askb" style="margin-top:20px"><button data-mj="redo"><span>🔁</span>Rejouer</button><button data-mj="menu"><span>🎲</span>Un autre jeu</button></div>`;
+  if(MJ.step==="end")return bar("🎲 Bravo !")+`<div class="sm-bravo">${"⭐".repeat(MJ.stars)}<br>Bravo ${esc(m)} !<br><small>${MJ.good} sur ${MJ.K.length} du premier coup</small></div>${stBox(MJ,m,"jeu")}${seaKind(m)&&!seaCan(seaCur(SE))?`<button class="sm-send" data-sea="game">➡️ Jeu suivant</button>`:""}<div class="ec-askb" style="margin-top:20px"><button data-mj="redo"><span>🔁</span>Rejouer</button><button data-mj="menu"><span>🎲</span>Un autre jeu</button></div>`;
   let h=bar(`${G[1]} ${G[2]}`,`${MJ.i+1}/${MJ.K.length}`)+`<div class="mj-dots">${MJ.K.map((_,i)=>`<i class="${i<MJ.i?"d":i===MJ.i?"n":""}"></i>`).join("")}</div>`;
   h+=`<p class="ec-how">${Q.h?esc(Q.h)+" ":""}<button class="mj-ear" data-mj="say" aria-label="Écouter">🔊</button></p>`;
   if(Q.ic)h+=`<div class="mj-ic">${Q.ic}</div>`;
@@ -3830,8 +3843,8 @@ document.addEventListener("click",async e=>{
     if(c==="menu"){ecStop();smView="mj";mjView="menu";if(MJ)MJ.ask=false;top()}
     else if(c==="home"){ecStop();smView="home";top()}
     else if(c==="album"){ecStop();mjBack=x||"menu";smView="mj";mjView="album";top()}
-    else if(c==="albx"){if(mjBack==="dictee"){smView="ecr"}else if(mjBack==="darija"){smView="dar"}else mjView=mjBack==="jeu"&&MJ&&MJ.step==="end"?"play":"menu";top()}
-    else if(c==="st"){const o=x==="jeu"?MJ:x==="dictee"?EC:DY;if(!o||!o.st||o.st.got)return;o.st.got=y;if(x==="dictee")ecSave();D.stk=[...(D.stk||[]),{member:m,emoji:y}];render();mjSay("Il est dans ton album !",.9);await db(sb.from("stickers").insert({member:m,emoji:y,src:x}))}
+    else if(c==="albx"){if(mjBack==="dictee"){smView="ecr"}else if(mjBack==="darija"){smView="dar"}else if(mjBack==="seance"){smView="sea"}else mjView=mjBack==="jeu"&&MJ&&MJ.step==="end"?"play":"menu";top()}
+    else if(c==="st"){const o=x==="jeu"?MJ:x==="dictee"?EC:x==="seance"?SE:DY;if(!o||!o.st||o.st.got)return;o.st.got=y;if(x==="dictee")ecSave();if(x==="seance")seaSave();D.stk=[...(D.stk||[]),{member:m,emoji:y}];render();mjSay("Il est dans ton album !",.9);await db(sb.from("stickers").insert({member:m,emoji:y,src:x}))}
     else if(c==="go"){if(!(MJ&&MJ.m===m&&MJ.g===x&&MJ.step==="q"))mjNew(m,x);mjView="play";MJ.msg="";top();mjSay(MJ.Q.say)}
     else if(!MJ)return;
     else if(c==="say")mjSay(Q.say,.75);
@@ -3858,6 +3871,129 @@ function mjPanel(){
 }
 const mjTxt=(g,k)=>{const Q=mjMk(g,k);return!Q?k:Q.t==="pay"?mjE(Q.a):g==="prob"?`${k.split(":")[1]} ${{"+":"+","-":"−",x:"×"}[MJ_P[+k.split(":")[0]][2]]} ${k.split(":")[2]}`:g==="calc"||g==="tables"||g==="manque"?Q.q:g==="heure"?Q.a:Q.full||k};
 document.addEventListener("change",async e=>{const ds=e.target.dataset||{};if(!me||!(ds.mjl||ds.mjon))return;openT.add("mjset");const S=MJ_S();try{await saveSet({jeux:ds.mjl?{...S,lv:{...S.lv,[ds.mjl]:+e.target.value}}:{...S,on:e.target.checked}});toast("🎲 Enregistré ✓")}catch(_){}});
+
+// ---------- Lot 26 : ⏱️ séance du jour (Mellina), gros minuteur, maximum par jour
+const SEA_A=[["dictee","✏️","Dictée"],["calcul","🔢","Calcul"],["pause","☕","Pause"],["darija","🇲🇦","Darija"],["francais","📖","Jeu de français"],["lecture","📚","Lecture"]];
+const SEA_P=[["vac","🏖️ Vacances et jours fériés"],["mer","📅 Mercredi"],["we","🎉 Samedi et dimanche"],["ecole","🏫 Lundi, mardi, jeudi, vendredi"]];
+const SEA_D={vac:{dictee:20,calcul:10,pause:10,darija:10,francais:10,lecture:10},mer:{dictee:15,calcul:10,pause:10,darija:10,francais:0,lecture:10},we:{dictee:20,calcul:10,pause:10,darija:10,francais:10,lecture:10},ecole:{dictee:0,calcul:0,pause:0,darija:0,francais:0,lecture:0}};
+const SEA=()=>{const s=D.set.seance||{};return{on:true,max:90,...s,...Object.fromEntries(SEA_P.map(([k])=>[k,{...SEA_D[k],...(s[k]||{})}]))}};
+const seaA=a=>SEA_A.find(x=>x[0]===a)||["","▶️",a];
+const seaKey=k=>{k=k||today();const w=gWd(k);return vacOf(k)||rvFer(k)?"vac":w===2?"mer":w>4?"we":"ecole"};
+const seaOn=()=>!D.seaErr&&SEA().on!==false;
+function seaSteps(m){
+  if(!seaOn())return[];const P=SEA()[seaKey()],lv=MJ_S().lv,has={dictee:!D.ecErr,calcul:!D.mjErr&&MJ_G.some(g=>g[3]==="ma"&&+lv[g[0]]>0),francais:!D.mjErr&&MJ_G.some(g=>g[3]==="fr"&&+lv[g[0]]>0),darija:!D.darErr&&dyWords(m).length>2,lecture:!D.revErr,pause:true};
+  let L=SEA_A.map(([a])=>({a,m:+P[a]||0,s:0})).filter(x=>x.m>0&&has[x.a]);const i=L.findIndex(x=>x.a==="pause");if(i===0||i===L.length-1)L=L.filter(x=>x.a!=="pause");return L;
+}
+let SE=null,seaT=0,seaN=0;
+try{const j=JSON.parse(localStorage.getItem("fm_sea")||"null");if(j&&Array.isArray(j.steps))SE=j}catch(_){}
+function seaGet(m){
+  if(SE&&SE.day===today()&&SE.m===m)return SE;
+  const r=(D.sea||[]).find(x=>x.member===m&&String(x.day)===today());
+  SE=r?{m,day:today(),steps:r.steps||[],i:+r.i||0,ph:r.ph||"new",all:+r.all_s||0,t0:r.started_at,te:r.end_at}:{m,day:today(),steps:[],i:0,ph:"new",all:0};return SE;
+}
+const seaDone=S=>Math.round(S.steps.filter(x=>x.a!=="pause").reduce((a,x)=>a+Math.min(x.s,x.m*60),0));
+const seaTot=S=>S.steps.filter(x=>x.a!=="pause").reduce((a,x)=>a+x.m*60,0);
+const seaCur=S=>S.ph==="go"?S.steps[S.i]:null;
+const seaKind=m=>{if(!isSimple(m)||!SE||SE.m!==m)return"";const p=seaCur(SE);return p&&p.a==="calcul"?"ma":p&&p.a==="francais"?"fr":""};
+const seaClk=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+pad2(s%60)};
+function seaSave(db){
+  if(!SE)return;SE.last=Date.now();try{localStorage.setItem("fm_sea",JSON.stringify(SE))}catch(_){}
+  if(db&&!D.seaErr&&navigator.onLine)quiet(sb.from("seance").upsert({member:SE.m,day:SE.day,steps:SE.steps.map(x=>({a:x.a,m:x.m,s:Math.round(x.s),ok:!!x.ok,hit:!!x.hit})),i:SE.i,ph:SE.ph,done_s:seaDone(SE),total_s:seaTot(SE),all_s:Math.round(SE.all),started_at:SE.t0||null,end_at:SE.te||null,updated_at:now()},{onConflict:"member,day"}));
+}
+const seaCan=p=>!!p&&(p.s>=p.m*60||(p.a==="pause"&&p.s>=180)||(p.a==="dictee"&&EC&&EC.step==="end"&&EC.day===today()));
+let seaAC=null;
+function seaBeep(){try{seaAC=seaAC||new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=seaAC.createOscillator(),g=seaAC.createGain();o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.18,seaAC.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,seaAC.currentTime+d+.22);o.connect(g);g.connect(seaAC.destination);o.start(seaAC.currentTime+d);o.stop(seaAC.currentTime+d+.23)})}catch(_){}}
+// le temps avance seulement pendant une activité à l'écran (pause et lecture : temps réel)
+function seaTick(){
+  const n=Date.now(),dt=seaT?(n-seaT)/1000:1;seaT=n;if(!me||!isSimple(me.member)||D.seaErr||dt<=0)return;
+  const m=me.member,learn=["ecr","dar","mj"].includes(smView);if(!learn&&smView!=="lire"&&smView!=="sea")return;
+  const S=seaGet(m);if(learn&&!document.hidden)S.all+=Math.min(dt,2);
+  const p=seaCur(S);
+  if(p){const r=p.a==="lecture"&&smView==="lire"&&rvRun(m),wall=(p.a==="pause"&&smView==="sea")||(r&&r.run_at),ok=wall||(p.a!=="pause"&&p.a!=="lecture"&&learn&&!document.hidden);
+    if(ok){p.s=Math.min(p.m*60,p.s+(wall?dt:Math.min(dt,2)));if(p.s>=p.m*60&&!p.hit){p.hit=true;seaBeep();seaSave(true);if(p.a==="pause"){ecStop();ecSay("La pause est finie. On reprend !",.9)}busy()?pend=true:render()}else if(p.a==="pause"&&p.s>=180&&!p.c3){p.c3=1;render()}}
+    seaPaint(S,p)}
+  if(++seaN%5===0)seaSave(seaN%60===0);
+}
+setInterval(seaTick,1000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&SE&&SE.ph!=="new")seaSave(true)});
+function seaPaint(S,p){
+  const a=document.getElementById("seaBig"),b=document.getElementById("seaSub"),c=document.getElementById("seaPz"),g=document.getElementById("seaSeg"+S.i);
+  if(a)a.textContent=seaClk(seaTot(S)-seaDone(S));if(b)b.textContent=seaSub(p);if(c)c.textContent=seaClk(p.m*60-p.s);if(g)g.style.width=Math.min(100,p.s/(p.m*60)*100)+"%";
+}
+const seaSub=p=>p.hit?"⏰ Temps fini !":p.a==="lecture"&&!(rvRun(me.member)||{}).run_at?"Touche « Je commence à lire »":`encore ${seaClk(p.m*60-p.s)}`;
+function seaBar(m){
+  if(!SE||SE.m!==m||SE.day!==today()||!["ecr","dar","mj","lire","sea"].includes(smView))return"";const p=seaCur(SE);if(!p)return"";
+  const x=seaA(p.a),nx=SE.steps[SE.i+1],can=seaCan(p);
+  return`<div class="sea-bar${p.hit?" hit":""}"><div class="sea-r"><div class="sea-big"><small>Il reste</small><b id="seaBig">${seaClk(seaTot(SE)-seaDone(SE))}</b></div><div class="sea-now"><b>${x[1]} ${x[2]}</b><span id="seaSub">${seaSub(p)}</span></div></div><div class="sea-segs">${SE.steps.map((s,i)=>`<span class="${s.ok?"ok":i===SE.i?"on":""}" style="flex:${s.m}"><i id="seaSeg${i}" style="width:${s.ok?100:Math.min(100,s.s/(s.m*60)*100)}%"></i><em>${s.ok?"✅":seaA(s.a)[1]}</em></span>`).join("")}</div>${can?`<button class="sea-nx" data-sea="next">${nx?`➡️ Suite : ${seaA(nx.a)[1]} ${seaA(nx.a)[2]}`:"🎉 J’ai fini ma séance"}</button>`:""}</div>`;
+}
+function seaTile(m){
+  const S=seaGet(m),L=S.ph==="new"?seaSteps(m):S.steps;if(!seaOn()||!L.length)return"";
+  if(S.ph==="end")return`<button class="sm-new sea ok" data-sea="open"><span>🎉</span>Séance du jour finie !<b>⭐</b></button>`;
+  const t=S.ph==="go"?Math.ceil((seaTot(S)-seaDone(S))/60):L.filter(x=>x.a!=="pause").reduce((a,x)=>a+x.m,0);
+  return`<button class="sm-new sea" data-sea="${S.ph==="go"?"cont":"open"}"><span>⏱️</span>${S.ph==="go"?`Continuer ma séance<small>encore ${durTxt(t)}</small>`:`Ma séance du jour<small>${durTxt(t)}, en ${L.some(x=>x.a==="pause")?"2 parties avec une pause":"une partie"}</small>`}<b>▶️</b></button>`;
+}
+const seaLock=m=>{if(!isSimple(m)||D.seaErr||!(+SEA().max>0))return false;return seaGet(m).all>=+SEA().max*60};
+const seaMoon=(i,t)=>`<button class="sm-tile off" disabled><span>${i}</span>${t}<i>🌙 C’est fini pour aujourd’hui</i></button>`;
+function seaView(m){
+  const S=seaGet(m),bar=t=>`<div class="sm-bar"><button class="sm-back" data-sea="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1></div>`,p=seaCur(S);
+  if(S.ph==="end")return bar("⏱️ Ma séance")+`<div class="sm-bravo">🎉<br>Bravo ${esc(m)} !<br><small>Tu as travaillé ${durTxt(Math.round(seaDone(S)/60))} aujourd’hui</small></div><div class="sea-list">${S.steps.filter(x=>x.a!=="pause").map(x=>`<div><span>✅</span><b>${seaA(x.a)[2]}</b><i>${Math.round(Math.min(x.s,x.m*60)/60)} min</i></div>`).join("")}</div>${stBox(S,m,"seance")}`;
+  if(p&&p.a==="pause")return bar("☕ C’est la pause")+`<div class="ec-st"><span id="seaPz">${seaClk(p.m*60-p.s)}</span><b>${p.hit?"On reprend !":"Repose tes yeux"}</b></div><p class="ec-how">💧 Bois de l’eau · 🤸 Bouge un peu · 🚽 Va aux toilettes</p><p class="mute" style="font-size:18px">Pose la tablette. Elle sonnera quand la pause sera finie.</p>`;
+  if(p)return bar("⏱️ Ma séance")+`<button class="sm-send" data-sea="cont">▶️ Continuer : ${seaA(p.a)[1]} ${seaA(p.a)[2]}</button>`;
+  const L=seaSteps(m);if(!L.length)return bar("⏱️ Ma séance")+`<div class="sm-bravo">😎<br><small>Pas de séance aujourd’hui</small></div>`;
+  return bar("⏱️ Ma séance du jour")+`<div class="sea-list">${L.map(x=>`<div class="${x.a==="pause"?"pz":""}"><span>${seaA(x.a)[1]}</span><b>${seaA(x.a)[2]}</b><i>${x.m} min</i></div>`).join("")}</div><button class="sm-send" data-sea="start">▶️ C’est parti !</button>`;
+}
+function seaGame(m,k){ // d'abord les jeux pas encore faits aujourd'hui, puis les moins réussis
+  const lv=MJ_S().lv,G=MJ_G.filter(g=>g[3]===k&&+lv[g[0]]>0),sc=g=>{const L=(D.mjs||[]).filter(s=>s.member===m&&s.game===g[0]).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));return L.filter(s=>String(s.day)===today()).length*10+(L[0]?L[0].good/Math.max(1,L[0].total):.5)+Math.random()*.2};
+  return G.map(g=>[sc(g),g[0]]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])[0];
+}
+function seaOpen(m){
+  const p=seaCur(SE);if(!p)return;ecStop();dyHush();ecAwake(true);seaT=Date.now();
+  if(p.a==="dictee"){if(!EC||EC.day!==today()||(EC.step==="end"&&!p.s))ecNew(m);smView="ecr";ER.ask=false;ER.pause=true;if(!EC.ph[EC.i])EC.i=0;if(EC.step==="copy")ecSay("Recopie les phrases dans ton cahier. Regarde bien les mots en couleur.",.85)}
+  else if(p.a==="calcul"||p.a==="francais"){const k=seaKind(m);if(!(MJ&&MJ.m===m&&MJ.step==="q"&&mjG(MJ.g)[3]===k))mjNew(m,seaGame(m,k));MJ.ask=false;MJ.msg="";mjView="play";smView="mj";if(MJ.Q)mjSay(MJ.Q.say)}
+  else if(p.a==="darija"){if(!DY||DY.m!==m||DY.step==="end"||!DY.w.length)dyNew(m);DY.on=true;smView="dar";DY.step==="learn"?dyPlay(dyW(DY.w[DY.i])):dyAsk()}
+  else if(p.a==="lecture"){smView="lire";rvEnd=false;if(!rvRun(m))ecSay("Prends un livre, installe-toi bien, puis touche le bouton vert.",.85)}
+  else{smView="sea";ecSay("C’est la pause ! Repose tes yeux, bois de l’eau, et bouge un peu.",.85)}
+  render();window.scrollTo(0,0);
+}
+async function seaNext(m){
+  const p=seaCur(SE);if(!p||!seaCan(p))return;
+  if(p.a==="lecture"){const r=rvRun(m);if(r){const mn=Math.max(1,Math.min(Math.floor(rvEl(r)/60),p.m+30)),o={end_at:now(),run_at:null,done_min:mn};Object.assign(r,o);await quiet(sb.from("rev_sess").update(o).eq("id",r.id))}rvEnd=false}
+  const rest=p.a==="pause"?0:Math.round((p.m*60-p.s)/60);p.ok=true;
+  if(rest>0){const n=SE.steps.slice(SE.i+1).find(x=>x.a!=="pause");if(n){n.m+=rest;p.m=Math.max(1,p.m-rest)}}
+  SE.i++;if(SE.i>=SE.steps.length){await seaEnd(m);return}seaSave(true);seaOpen(m);
+}
+async function seaEnd(m){
+  SE.ph="end";SE.te=now();ecStop();dyHush();ecAwake(false);smView="sea";seaSave(true);seaBeep();render();window.scrollTo(0,0);ecSay(`Bravo ${m} ! Tu as fini ta séance. Choisis ton autocollant.`,.9);
+  const td=today(),max=L=>L.length?" "+"⭐".repeat(Math.max(...L.map(s=>s.stars))):"",has=a=>SE.steps.some(x=>x.a===a),B=[];
+  if(has("dictee"))B.push("dictée"+max((D.ecss||[]).filter(s=>s.member===m&&String(s.day)===td)));if(has("calcul"))B.push("calcul"+max((D.mjs||[]).filter(s=>s.member===m&&String(s.day)===td&&(mjG(s.game)||[])[3]==="ma")));if(has("darija"))B.push("darija"+max((D.dse||[]).filter(s=>s.member===m&&String(s.day)===td)));if(has("francais"))B.push("français"+max((D.mjs||[]).filter(s=>s.member===m&&String(s.day)===td&&(mjG(s.game)||[])[3]==="fr")));if(has("lecture"))B.push("lecture");
+  try{await db(sb.from("alerts").insert({author:m,targets:PARENTS(),kind:"msg",body:`🎉 ${m} a fini sa séance : ${durTxt(Math.round(seaDone(SE)/60))} · ${B.join(" · ")}`}))}catch(_){}load();
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest("[data-sea]");if(!b||!me||b.disabled)return;const c=b.dataset.sea,m=me.member,top=()=>{render();window.scrollTo(0,0)};b.disabled=true;
+  try{const S=seaGet(m);
+    if(c==="open"){smView="sea";top();if(S.ph==="new")mjSay("Voici ta séance du jour. Quand tu es prête, touche le bouton vert.",.85)}
+    else if(c==="home"){ecStop();seaSave(true);smView="home";top()}
+    else if(c==="start"){const L=seaSteps(m);if(!L.length)return;Object.assign(S,{steps:L,i:0,ph:"go",t0:now(),te:null,st:null});seaSave(true);seaOpen(m)}
+    else if(c==="cont"){if(S.ph==="go")seaOpen(m)}
+    else if(c==="next")await seaNext(m);
+    else if(c==="game"){const k=seaKind(m);if(k){mjNew(m,seaGame(m,k));mjView="play";MJ.msg="";top();mjSay(MJ.Q.say)}}
+  }catch(_){}finally{b.disabled=false}
+});
+// --- Parents
+function seaLine(n){
+  if(!seaOn()||!isSimple(n))return"";const r=(D.sea||[]).find(x=>x.member===n&&String(x.day)===today());if(!r)return"";const p=(r.steps||[])[r.i];
+  return`<p class="mute">⏱️ ${r.ph==="end"?`Séance finie à ${hhmm(r.end_at||r.updated_at)} · ${durTxt(Math.round(r.done_s/60))}`:r.ph==="go"?`Séance en cours : ${Math.round(r.done_s/60)} min sur ${Math.round(r.total_s/60)}${p?` · ${seaA(p.a)[1]} ${seaA(p.a)[2]}`:""}`:"Séance pas commencée"} · ${durTxt(Math.round(r.all_s/60))} d’exercices sur la tablette</p>`;
+}
+function seaPanel(){
+  if(D.seaErr)return needSql("31_lot26.sql");const S=SEA(),n=SIMPLE()[0],cur=seaKey(),O=[0,5,10,15,20,25,30];
+  const H=(D.sea||[]).filter(x=>x.member===n&&x.ph!=="new").sort((a,b)=>String(b.day).localeCompare(String(a.day))).slice(0,7);
+  return`<label class="gchk"><input type="checkbox" data-seon="1"${S.on!==false?" checked":""}> Proposer « Ma séance du jour » sur sa tablette</label><p class="mute">Programme utilisé aujourd’hui : <b>${SEA_P.find(x=>x[0]===cur)[1]}</b>. Il change tout seul avec les vacances.</p>
+  ${SEA_P.map(([k,l])=>{const t=SEA_A.reduce((a,[x])=>a+(x==="pause"?0:+S[k][x]||0),0);return`<div class="box"><b>${l}</b> <span class="mute">${t?`${durTxt(t)}${+S[k].pause?` + ${S[k].pause} min de pause`:""}`:"pas de séance"}</span><div class="sea-set">${SEA_A.map(([a,i,x])=>`<label class="mute">${i} ${x}<select class="inp" data-sel="${k}|${a}">${[...new Set([...O,+S[k][a]||0])].sort((p,q)=>p-q).map(v=>`<option value="${v}"${(+S[k][a]||0)===v?" selected":""}>${v?v+" min":"Non"}</option>`).join("")}</select></label>`).join("")}</div></div>`}).join("")}
+  <label class="mute">🌙 Maximum d’exercices par jour sur la tablette<select class="inp" data-semax="1">${[[0,"Pas de limite"],[45,"45 min"],[60,"1 h"],[75,"1 h 15"],[90,"1 h 30"],[120,"2 h"],[180,"3 h"]].map(([v,l])=>`<option value="${v}"${+S.max===v?" selected":""}>${l}</option>`).join("")}</select></label><p class="mute">La lecture ne compte pas. Une séance commencée peut toujours être finie.</p>
+  <h3>📊 Dernières séances</h3>${H.map(r=>`<div class="mute pmv">${fmtD(String(r.day))} · ${r.ph==="end"?"✅":"⏸️"} ${Math.round(r.done_s/60)} min sur ${Math.round(r.total_s/60)}</div>`).join("")||`<p class="mute">Pas encore de séance.</p>`}`;
+}
+document.addEventListener("change",async e=>{const ds=e.target.dataset||{};if(!me||!(ds.sel||ds.semax||ds.seon))return;openT.add("seaset");const S=SEA();
+  if(ds.sel){const [k,a]=ds.sel.split("|");S[k]={...S[k],[a]:+e.target.value}}else if(ds.semax)S.max=+e.target.value;else S.on=e.target.checked;try{await saveSet({seance:S});toast("⏱️ Enregistré ✓")}catch(_){}});
 
 async function start(){
   const {data:{session}}=await sb.auth.getSession();
