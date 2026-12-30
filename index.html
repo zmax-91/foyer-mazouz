@@ -254,6 +254,15 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .row.pick{border-left:6px solid #f5a623;background:color-mix(in srgb,var(--sun) 14%,var(--card))}
 .cal{border-radius:14px}#calwrap{max-width:520px;margin:0 auto;padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sm-tile.pno{border-color:#1f93c9}.pn-t{font-size:22px;background:color-mix(in srgb,var(--sun) 28%,var(--card));border-radius:16px;padding:10px;margin:8px 0}
+.pn-l{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.pn-c{border:3px solid var(--c);background:var(--card);color:var(--ink);border-radius:14px;padding:6px 4px;font:inherit;cursor:pointer;line-height:1.1;touch-action:manipulation}.pn-c b{display:block;font-size:34px;font-weight:900;color:var(--c)}.pn-c i{display:block;font-style:normal;font-size:17px;font-weight:700}.pn-c u{display:block;text-decoration:none;font-size:12px;color:var(--mute);letter-spacing:-1px;overflow:hidden}
+.pn-c.now{background:var(--c);color:#fff;transform:scale(1.08);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}.pn-c.now b,.pn-c.now u{color:#fff}.pn-c.sm{border-width:2px;border-radius:9px;padding:3px 2px}.pn-c.sm b{font-size:18px}.pn-c.sm i{font-size:11px}.pn-c.sm u{font-size:8px}
+.pn-all .pn-c b{font-size:25px}.pn-all .pn-c{padding:4px 2px}.pn-all .pn-l{border-bottom:1px dashed var(--line);padding-bottom:8px}
+.pn-n{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.pn-n button{min-width:50px;height:50px;border-radius:50%;border:3px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:20px;font-weight:800;cursor:pointer}.pn-n button.on{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 30%,transparent)}
+.pn-k{position:relative;display:flex;height:200px;margin:6px 0 12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.pn-k button{font:inherit;cursor:pointer;padding:0 0 8px;min-width:0;touch-action:manipulation}.pn-k .w{flex:1;border:1px solid #5E7480;border-radius:0 0 10px 10px;background:#fff;color:#16262E;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.pn-k .w b{font-size:24px;color:var(--c)}.pn-k .w i{font-style:normal;font-size:16px;font-weight:700}.pn-k.many .w b{font-size:19px}.pn-k.many .w i{font-size:13px}
+.pn-k .b{position:absolute;top:0;height:60%;background:#16262E;border:1px solid #000;border-radius:0 0 7px 7px;color:#fff;font-size:13px;display:flex;align-items:flex-end;justify-content:center;z-index:1}.pn-k .on,.pn-k .w:active,.pn-k .b:active{background:var(--c);color:#fff}.pn-k .on b,.pn-k .w:active b{color:#fff}.pn-k .on{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 40%,transparent);z-index:2}
+.pn-m{width:100%;display:block;margin:4px 0}.ec-ctl button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--card))}.pn-sm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pn-sm button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:14px 4px;font:inherit;font-size:19px;font-weight:800;cursor:pointer}.pn-sm span{display:block;font-size:64px;line-height:1.2}
+.pn-e .pn-k{height:130px}.pn-ta{font-size:20px;letter-spacing:1px;line-height:1.6}.pn-pv{max-height:220px;overflow:auto;border:1px dashed var(--line);border-radius:12px;padding:4px;margin-bottom:8px}.pn-pv .pn-l{justify-content:flex-start;gap:4px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -298,7 +307,7 @@ function ptsBar(m){
   return`<details class="ptsbar"><summary><b>🏆 ${fs(f)} / ${fp(G)}</b><span class="bar${f>=G?" done":""}"><i style="width:${Math.min(100,f/G*100)}%"></i></span><span class="mute">${f>=G?"objectif atteint 🎉":`encore ${fs(G-f)}`}</span></summary><p class="mute" style="margin:6px 0 0">Objectif de la semaine (jusqu’à dimanche soir). Sinon : ${PENALTY}.</p></details>`;
 }
 let me=null,tab="do",pend=false,first=true,seen=new Set(),tt,edit=false,tedit=false,closed=new Set(["recettes"]),MEMBERS=[],tdScope="perso",tdForm=false,openT=new Set(),openI=new Set(),ideaTheme="all",ideaQ="",shopView="list",famView="out";
-let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false,rsl:[],rse:[],rte:[],rfr:[],revErr:false,dar:[],dre:[],dse:[],darErr:false,mjs:[],stk:[],mjErr:false,sea:[],seaErr:false,oub:[],aid:[],l27Err:false};
+let D={log:[],waiting:[],svc:[],sreq:[],sched:[],outs:[],goals:[],set:{},products:[],profiles:[],tasks:[],tasksErr:false,todos:[],todosErr:false,ideas:[],ideasErr:false,recipes:[],menu:[],menuErr:false,messages:[],birthdays:[],gifts:[],infos:[],loans:[],famErr:false,pending:[],rewards:[],redemptions:[],wallet:[],deadlines:[],lot4Err:false,dlErr:false,alerts:[],alertErr:false,cancels:[],assigns:[],rappels:[],bud_fixed:[],bud_paid:[],bud_tx:[],bud_caps:[],bud_goals:[],bud_pocket:[],lot5Err:false,budErr:false,favs:[],favErr:false,routines:[],rdone:[],routErr:false,vac:[],vacErr:false,rok:[],rokErr:false,bud_trash:[],picks:[],pickErr:false,gsess:[],gblk:[],gred:[],gameErr:false,watch:[],watchErr:false,plans:[],bonuses:[],l20Err:false,ecph:[],ecss:[],ecErr:false,rsl:[],rse:[],rte:[],rfr:[],revErr:false,dar:[],dre:[],dse:[],darErr:false,mjs:[],stk:[],mjErr:false,sea:[],seaErr:false,oub:[],aid:[],l27Err:false,pno:[],pnErr:false};
 const toast=(m,ms)=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms||2800)};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<2)return"à l’instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);return h<24?`il y a ${h} h`:`il y a ${Math.round(h/24)} j`};
 const hhmm=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
@@ -318,10 +327,10 @@ async function load(){
   if(!navigator.onLine){useCache();return}
   const q=t=>sb.from(t).select("*"),since=new Date(Date.now()-35*864e5).toISOString();
   const NUL=Promise.resolve({data:[]}); // budget : retiré de l’appli (lot 22), données gardées en base
-  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("rev_slots").order("id"),q("rev_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)).order("id"),q("rev_tests").gte("day",today()),q("rev_free").gte("day",today()),q("darija").order("sort"),q("darija_res"),q("darija_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)),q("mini_sess").gte("day",new Date(Date.now()-90*864e5).toISOString().slice(0,10)),q("stickers").order("id"),q("seance").gte("day",new Date(Date.now()-30*864e5).toISOString().slice(0,10)),q("oublis").eq("cleared",false).order("id"),q("aides").gte("created_at",new Date(Date.now()-2*36e5).toISOString())])}catch(_){useCache();return}
+  let r;try{r=await Promise.all([q("log").gte("created_at",since).order("created_at",{ascending:false}),q("waiting").order("created_at"),q("service_points"),q("service_requests").order("created_at"),q("schedule"),q("outings").order("leave_at"),q("goals"),q("settings").eq("id",1),q("products"),q("profiles").order("member"),q("tasks").order("sort").order("id"),q("todos").order("created_at"),q("ideas").order("created_at",{ascending:false}),q("recipes").order("name"),q("menu").gte("day",today()),q("messages").order("created_at",{ascending:false}).limit(50),q("birthdays"),q("gifts"),q("infos"),q("loans"),q("pending").order("created_at"),q("rewards"),q("redemptions").order("created_at",{ascending:false}).limit(60),q("wallet"),q("deadlines").order("due"),q("alerts").gte("created_at",since).order("created_at",{ascending:false}).limit(200),q("cancels").order("created_at"),q("assigns").order("created_at"),q("rappels").order("at"),NUL,NUL,NUL,NUL,NUL,NUL,q("favs"),q("routines"),q("routine_done").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("vacances").gte("end_day",new Date(Date.now()-40*864e5).toISOString().slice(0,10)),q("routine_ok").gte("day",new Date(Date.now()-3*864e5).toISOString().slice(0,10)),NUL,q("picks").order("created_at"),q("game_sessions").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("game_blocks").order("day"),q("redemptions").like("reward","🎮%").gte("created_at",new Date(Date.now()-40*864e5).toISOString()),q("watch").gte("start_at",new Date(Date.now()-40*864e5).toISOString()).order("start_at"),q("out_plans").gte("leave_at",new Date(Date.now()-864e5).toISOString()).order("leave_at"),q("bonuses").gte("created_at",since).order("created_at"),q("ecr_phrases").order("id"),q("ecr_sess").gte("day",new Date(Date.now()-120*864e5).toISOString().slice(0,10)),q("rev_slots").order("id"),q("rev_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)).order("id"),q("rev_tests").gte("day",today()),q("rev_free").gte("day",today()),q("darija").order("sort"),q("darija_res"),q("darija_sess").gte("day",new Date(Date.now()-60*864e5).toISOString().slice(0,10)),q("mini_sess").gte("day",new Date(Date.now()-90*864e5).toISOString().slice(0,10)),q("stickers").order("id"),q("seance").gte("day",new Date(Date.now()-30*864e5).toISOString().slice(0,10)),q("oublis").eq("cleared",false).order("id"),q("aides").gte("created_at",new Date(Date.now()-2*36e5).toISOString()),q("piano_songs").order("sort").order("id")])}catch(_){useCache();return}
   if(r.every(x=>x.error)||r.some(x=>x.error&&netErr(x.error))){useCache();return}
   OFF=false;delete D.cachedAt;
-  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss","rsl","rse","rte","rfr","dar","dre","dse","mjs","stk","sea","oub","aid"].forEach((n,i)=>D[n]=r[i].data||[]);D.l27Err=!!r[60].error||!!r[61].error;D.seaErr=!!r[59].error;D.mjErr=!!r[57].error||!!r[58].error;D.darErr=[54,55,56].some(i=>r[i].error);D.revErr=[50,51,52,53].some(i=>r[i].error);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
+  ["log","waiting","svc","sreq","sched","outs","goals","set","products","profiles","tasks","todos","ideas","recipes","menu","messages","birthdays","gifts","infos","loans","pending","rewards","redemptions","wallet","deadlines","alerts","cancels","assigns","rappels","bud_fixed","bud_paid","bud_tx","bud_caps","bud_goals","bud_pocket","favs","routines","rdone","vac","rok","bud_trash","picks","gsess","gblk","gred","watch","plans","bonuses","ecph","ecss","rsl","rse","rte","rfr","dar","dre","dse","mjs","stk","sea","oub","aid","pno"].forEach((n,i)=>D[n]=r[i].data||[]);D.pnErr=!!r[62].error;D.l27Err=!!r[60].error||!!r[61].error;D.seaErr=!!r[59].error;D.mjErr=!!r[57].error||!!r[58].error;D.darErr=[54,55,56].some(i=>r[i].error);D.revErr=[50,51,52,53].some(i=>r[i].error);D.ecErr=!!r[48].error||!!r[49].error;D.l20Err=!!r[46].error||!!r[47].error;D.gameErr=!!r[42].error;D.watchErr=!!r[45].error;D.routErr=!!r[36].error;D.vacErr=!!r[38].error;D.rokErr=!!r[39].error;D.pickErr=!!r[41].error;D.favErr=!!r[35].error;D.alertErr=!!r[25].error;D.lot5Err=!!r[26].error;D.budErr=!!r[29].error;
   D.lot4Err=!!r[20].error;D.dlErr=!!r[24].error;
   D.famErr=!!r[15].error;
   D.tasksErr=!!r[10].error;D.todosErr=!!r[11].error;D.ideasErr=!!r[12].error;D.menuErr=!!(r[13].error||r[14].error);
@@ -1397,7 +1406,7 @@ function simpleView(){
       const lab=k==="retour"?"École finie":MOM[k][1];
       if(val)return`<button class="sm-tile valid" disabled><span>${MOM[k][0]}</span>${lab}<i>✅ Validé par ${esc(dn(val.by_member))}</i></button>`;
       if(off)return`<button class="sm-tile off" disabled><span>${MOM[k][0]}</span>${lab}<i>${k==="retour"&&(vacOf(today())||vacEve())?"🏖️ Vacances":"😴 Pas aujourd’hui"}</i></button>`;
-      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}${ecTile(m)}${rvSmTile(m)}${dySmTile(m)}${mjTile(m)}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
+      return`<button class="sm-tile${k===mo&&!full?" now":""}${full?" ok":""}" data-smv="${k}"><span>${MOM[k][0]}</span>${lab}<i>${full?"⏳ Papa ou Maman vont vérifier":b?`${a} / ${b}`:""}</i></button>`}).join("")}${ecTile(m)}${rvSmTile(m)}${dySmTile(m)}${mjTile(m)}${pnTile(m)}<button class="sm-tile talk" data-smv="talk"><span>🎤</span>Parler à…<i>Envoyer un message</i></button><button class="sm-tile inbox${nw.length?" hasnew":""}" data-smv="inbox"><span>📩</span>Mes messages${nw.length?`<em class="sm-badge">${nw.length}</em>`:""}<i>${nw.length?`${nw.length} nouveau${nw.length>1?"x":""} !`:inbox.length?`${inbox.length} message${inbox.length>1?"s":""}`:"Aucun message"}</i></button></div><button class="sm-quit" data-smquit="1">Quitter · garde le doigt appuyé 3 secondes</button>`;
   }else if(MOM[smView]){
     const L=rDueL(m,smView),[a,b]=rProg(m,smView);
     v=`<div class="sm-bar"><button class="sm-back" data-smv="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${MOM[smView][0]} ${smView==="retour"?"École finie":MOM[smView][1]}</h1><span class="sm-cnt">${a}/${b}</span></div>`;
@@ -1411,6 +1420,8 @@ function simpleView(){
     v=dyView(m);
   }else if(smView==="mj"){
     v=mjScreen(m);
+  }else if(smView==="pn"){
+    v=pnView(m);
   }else if(smView==="mul"){
     v=muView(m);
   }else if(smView==="sos"){
@@ -2035,7 +2046,7 @@ function qdfBox(m){
 function goTo(spec){
   const [t,sub,sel]=String(spec).split("|");
   if(t){tab=t;edit=false;tedit=false;schEdit=false}if(t==="lists"&&sub){listView=sub;try{localStorage.setItem("fm_lv",sub)}catch(_){}}if(t==="plan"&&sub)famView=sub;
-  if(TSEL[sel])hTile=TSEL[sel];if(/^\[data-todo=(ecr|rvset|mjset|seaset|ndset)\]$/.test(sel||"")){tedit=true;openT.add(sel.slice(11,-1))}
+  if(TSEL[sel])hTile=TSEL[sel];if(/^\[data-todo=(ecr|rvset|mjset|seaset|ndset|pnset)\]$/.test(sel||"")){tedit=true;openT.add(sel.slice(11,-1))}
   helpOpen=false;render();window.scrollTo(0,0);
   if(sel)setTimeout(()=>{const el=document.querySelector(sel);if(!el)return;const dd=el.tagName==="DETAILS"?el:el.closest("details");if(dd){dd.open=true;if(dd.dataset.sec)secClosed.delete(dd.dataset.sec)}el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2600)},90);
 }
@@ -2074,6 +2085,7 @@ const HELP=[
 ["revparent","🔒","Créneaux de révision et jeu bloqué","p","reviser revision creneau bloquer jeu debloquer examen bac brevet alerte","Tâches → ✏️ Gérer les tâches → 📚 Révisions",["✏️ change un créneau, ＋ en ajoute un","Maison → 📚 Révisions : 🔓 débloquer le jeu pour aujourd’hui","Règles : bloquer ou non le jeu, alerte aux parents, points"],"taches||[data-todo=rvset]"],
 ["darija","🇲🇦","Darija : ajouter un mot ou une phrase avec ma voix","p","darija marocain arabe mot phrase voix enregistrer micro apprendre langue","Maison → 🇲🇦 Darija",["Écris le mot en darija et en français, choisis une image","＋ Ajouter et 🎤 : lis-le, réécoute, ✓ Garder","« Enregistrer ma voix » : tous les mots sans voix à la suite","Coche les niveaux de chaque enfant en bas"],"do||.dybox"],
 ["jeux","🎲","Jeux de Mellina : français, calcul, autocollants","p","jeu mellina calcul maths francais table heure monnaie autocollant album niveau exercice","Tâches → ✏️ Gérer les tâches → 🎲 Jeux",["Choisis le niveau de chaque jeu, ou « Masqué »","Tu vois ses étoiles et ce qu’elle doit revoir","Sur sa tablette : case 🎲 Je joue"],"taches||[data-todo=mjset]"],
+["piano","🎹","Piano de Mellina : ajouter une musique, régler le clavier","p","piano musique partition note chanson clavier touche do re mi chiffre numero tenuto","Tâches → ✏️ Gérer les tâches → 🎹 Piano",["🎼 Ajouter une musique : écris 1 2 3 ou do ré mi, une ligne par phrase","▶️ Écoute, puis touche une case pour la corriger","Coche « 👧 Visible » quand elle est prête","⚙️ Mon piano : nombre de touches, première touche, numéros"],"taches||[data-todo=pnset]"],
 ["seance","⏱️","Séance du jour de Mellina : durée, pause, maximum","p","seance jour mellina minuteur duree heure pause vacances ecole mercredi maximum limite photo cahier","Tâches → ✏️ Gérer les tâches → ⏱️ Séance du jour",["4 programmes : vacances, mercredi, week-end, jours d’école","Choisis les minutes de chaque activité, « Non » pour l’enlever","🌙 Maximum par jour : après, les jeux se ferment","Tu reçois un message quand elle a fini"],"taches||[data-todo=seaset]"],
 ["oublie","✍️","J’ai oublié d’activer ma révision","k","oublie activer revision demande validation date","Maison → 📚 Je révise → ✍️ J’ai oublié d’activer",["Choisis le jour avec ◀️ ▶️, la matière et la durée","Papa ou Maman valident, puis ça compte"],"do||[data-sec=rev]"],
 ["oubli3","⚠️","Oublis 1/3, messages au hasard, valider une révision","p","oubli compteur bloquer semaine message hasard rappel valider revision","Maison → 📚 Révisions",["✅ Valider, ✏️ corriger le temps ou ❌ refuser","＋ Oubli : l’enfant est prévenu. Au 3e, tu peux bloquer le jeu 1 semaine","Messages : Tâches → ✏️ Gérer les tâches → 🎲"],"taches||[data-todo=ndset]"],
@@ -2328,7 +2340,7 @@ function l20Panel(){
   if(!D.gameErr)v+=o("gset",`⚙️ Réglages du jeu (${esc(mkGS("game").kids.join(", "))})`,gSetForm("game"))+o("sset",`⚙️ Réglages écran (${esc(mkGS("screen").kids.join(", "))})`,gSetForm("screen"));
   if(!D.watchErr)v+=wSetHtml();
   v+=`<h2>🎲 Messages au hasard</h2>`+o("ndset","🎲 Rappels à l’ouverture (Dalys, Maïssane)",ndPanel())+`<h2>📚 Révisions</h2>`+o("rvset","⚙️ Créneaux, examens et règles",rvSetHtml());
-  if(SIMPLE().length)v+=`<h2>✏️ Écriture</h2>`+o("ecr",`✏️ Écriture et dictée de ${esc(SIMPLE().join(", "))}`,ecPanel())+`<h2>⏱️ Séance du jour</h2>`+o("seaset",`⏱️ Séance du jour de ${esc(SIMPLE().join(", "))} : durée, activités, maximum`,seaPanel())+`<h2>🎲 Jeux</h2>`+o("mjset",`🎲 Jeux de ${esc(SIMPLE().join(", "))} : mots, calcul, autocollants`,mjPanel());
+  if(SIMPLE().length)v+=`<h2>✏️ Écriture</h2>`+o("ecr",`✏️ Écriture et dictée de ${esc(SIMPLE().join(", "))}`,ecPanel())+`<h2>⏱️ Séance du jour</h2>`+o("seaset",`⏱️ Séance du jour de ${esc(SIMPLE().join(", "))} : durée, activités, maximum`,seaPanel())+`<h2>🎲 Jeux</h2>`+o("mjset",`🎲 Jeux de ${esc(SIMPLE().join(", "))} : mots, calcul, autocollants`,mjPanel())+`<h2>🎹 Piano</h2>`+o("pnset",`🎹 Piano de ${esc(SIMPLE().join(", "))} : musiques et clavier`,pnPanel());
   if(D.l20Err)return v+needSql("25_lot20.sql");
   v+=`<h2>⭐ Tâches spontanées, machines, sorties, photos</h2>`;
   if(PM())v+=o("bset","⭐ Bonus des tâches spontanées",`<form id="fbon"><label class="gchk"><input type="checkbox" id="bnon"${b.on!==false?" checked":""}> Bonus activé</label><div class="line"><label class="mute" style="flex:1">Petite tâche (points en plus)<input class="inp" type="number" min="0" id="bnp" value="${+b.pts}"></label><label class="mute" style="flex:1">Linge + vaisselle complets (points au total)<input class="inp" type="number" min="0" id="bnc" value="${+b.combo}"></label><label class="mute" style="flex:1">Maximum par semaine<input class="inp" type="number" min="0" id="bnm" value="${+b.max}"></label></div><p class="mute" style="margin:0 0 6px">Aujourd’hui : +${+b.pts} pts = ${eur(b.pts*RATE())} · ${+b.combo} pts = ${eur(b.combo*RATE())}. Payé après votre ✓ OK.</p><button class="btn" style="width:100%">Enregistrer</button></form>`);
@@ -2989,7 +3001,7 @@ function rvSlots(n,k){k=k||today();if(!rvOn()||(RV().from&&k<RV().from)||rvFer(k
 const rvSess=(n,k)=>(D.rse||[]).filter(s=>s.member===n&&(!s.status||s.status==="ok")&&(!k||String(s.day)===k));
 const rvRun=n=>(D.rse||[]).find(s=>s.member===n&&!s.end_at);
 const rvEl=s=>(+s.acc_s||0)+(s.run_at?Math.max(0,Math.floor((Date.now()-new Date(s.run_at))/1000)):0);
-const rvDone0=(n,k)=>rvSess(n,k).filter(s=>s.end_at&&(s.kind==="rev"||isSimple(n))).reduce((a,s)=>a+(+s.done_min||0),0)+(isSimple(n)&&(D.ecss||[]).some(s=>s.member===n&&String(s.day)===k)?20:0)+10*(D.mjs||[]).filter(s=>s.member===n&&String(s.day)===k).length;
+const rvDone0=(n,k)=>rvSess(n,k).filter(s=>s.end_at&&(s.kind==="rev"||isSimple(n))).reduce((a,s)=>a+(+s.done_min||0),0)+(isSimple(n)&&(D.ecss||[]).some(s=>s.member===n&&String(s.day)===k)?20:0)+10*(D.mjs||[]).filter(s=>s.member===n&&String(s.day)===k&&!/^piano/.test(s.game)).length;
 const rvDone=(n,k)=>{const t=rvDone0(n,k),r=isSimple(n)&&(D.sea||[]).find(x=>x.member===n&&String(x.day)===k);return r?Math.max(t,Math.floor(r.done_s/60)):t};
 function rvDay(n,k){k=k||today();const S=rvSlots(n,k),tgt=S.reduce((a,s)=>a+s.minutes,0),done=rvDone(n,k);let c=0;S.forEach(s=>{c+=s.minutes;s.ok=done>=c*.9});return{S,tgt,done,miss:Math.max(0,Math.ceil(tgt*.9)-done)}}
 const rvFree=(n,k)=>(D.rfr||[]).some(f=>f.member===n&&String(f.day)===(k||today()));
@@ -3801,7 +3813,7 @@ const mjCoins=lv=>lv===1?[100,200,500]:lv===2?[100,200,500,1000,2000]:[10,20,50,
 const mjCoin=(c,at)=>`<button ${at} class="mj-c ${c>=500?"bi":"co"} v${c}">${c>=100?c/100+" €":c+" c"}</button>`;
 function mjSol(c,L){const r=[];[...L].sort((a,b)=>b-a).forEach(x=>{while(c>=x){r.push(x);c-=x}});return r}
 function mjTile(m){
-  if(D.mjErr||MJ_S().on===false||!MJ_G.some(g=>+MJ_S().lv[g[0]]>0))return"";if(seaLock(m))return seaMoon("🎲","Je joue");const n=(D.mjs||[]).filter(s=>s.member===m&&String(s.day)===today()).length;
+  if(D.mjErr||MJ_S().on===false||!MJ_G.some(g=>+MJ_S().lv[g[0]]>0))return"";if(seaLock(m))return seaMoon("🎲","Je joue");const n=(D.mjs||[]).filter(s=>s.member===m&&String(s.day)===today()&&!/^piano/.test(s.game)).length;
   return`<button class="sm-tile${n?" ok":""}" data-mj="menu"><span>🎲</span>Je joue<i>${n?`✅ ${n} partie${n>1?"s":""}`:"Mots et nombres"}</i></button>`;
 }
 function mjScreen(m){
@@ -3851,8 +3863,8 @@ document.addEventListener("click",async e=>{
     if(c==="menu"){ecStop();smView="mj";mjView="menu";if(MJ)MJ.ask=false;top()}
     else if(c==="home"){ecStop();smView="home";top()}
     else if(c==="album"){ecStop();mjBack=x||"menu";smView="mj";mjView="album";top()}
-    else if(c==="albx"){if(mjBack==="dictee"){smView="ecr"}else if(mjBack==="darija"){smView="dar"}else if(mjBack==="seance"){smView="sea"}else if(mjBack==="mult"){smView="mul"}else mjView=mjBack==="jeu"&&MJ&&MJ.step==="end"?"play":"menu";top()}
-    else if(c==="st"){const o=x==="jeu"?MJ:x==="dictee"?EC:x==="seance"?SE:x==="mult"?MU:DY;if(!o||!o.st||o.st.got)return;o.st.got=y;if(x==="dictee")ecSave();if(x==="seance")seaSave();D.stk=[...(D.stk||[]),{member:m,emoji:y}];render();mjSay("Il est dans ton album !",.9);await db(sb.from("stickers").insert({member:m,emoji:y,src:x}))}
+    else if(c==="albx"){if(mjBack==="dictee"){smView="ecr"}else if(mjBack==="darija"){smView="dar"}else if(mjBack==="seance"){smView="sea"}else if(mjBack==="mult"){smView="mul"}else if(mjBack==="piano"){smView="pn"}else mjView=mjBack==="jeu"&&MJ&&MJ.step==="end"?"play":"menu";top()}
+    else if(c==="st"){const o=x==="jeu"?MJ:x==="dictee"?EC:x==="seance"?SE:x==="mult"?MU:x==="piano"?PN:DY;if(!o||!o.st||o.st.got)return;o.st.got=y;if(x==="dictee")ecSave();if(x==="seance")seaSave();D.stk=[...(D.stk||[]),{member:m,emoji:y}];render();mjSay("Il est dans ton album !",.9);await db(sb.from("stickers").insert({member:m,emoji:y,src:x}))}
     else if(c==="go"){if(!(MJ&&MJ.m===m&&MJ.g===x&&MJ.step==="q"))mjNew(m,x);mjView="play";MJ.msg="";top();mjSay(MJ.Q.say)}
     else if(!MJ)return;
     else if(c==="say")mjSay(Q.say,.75);
@@ -3877,7 +3889,7 @@ document.addEventListener("click",async e=>{
 });
 // --- Parents : jeux affichés, niveau, résultats
 function mjPanel(){
-  if(D.mjErr)return needSql("30_lot25.sql");const S=MJ_S(),n=SIMPLE()[0],L=(D.mjs||[]).filter(s=>s.member===n).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if(D.mjErr)return needSql("30_lot25.sql");const S=MJ_S(),n=SIMPLE()[0],L=(D.mjs||[]).filter(s=>s.member===n&&!/^piano/.test(s.game)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   return`<label class="gchk"><input type="checkbox" data-mjon="1"${S.on!==false?" checked":""}> Afficher « 🎲 Je joue » sur sa tablette</label>${MJ_G.map(g=>{const d=mjDue(n,g[0]);return`<div class="row"><span class="ic">${g[1]}</span><div class="t"><b>${g[2]}</b><span class="mute">${L.filter(s=>s.game===g[0]).length} partie(s)${d.length?` · à revoir : ${esc(d.slice(0,4).map(k=>mjTxt(g[0],k)).join(", "))}`:""}</span></div><select class="inp sm" data-mjl="${g[0]}" aria-label="Niveau de ${g[2]}" style="max-width:110px">${[[0,"Masqué"],[1,"Niveau 1"],[2,"Niveau 2"],[3,"Niveau 3"]].map(([k,l])=>`<option value="${k}"${+S.lv[g[0]]===k?" selected":""}>${l}</option>`).join("")}</select></div>`}).join("")}
   <h3>📊 Dernières parties</h3>${L.slice(0,8).map(s=>`<div class="mute pmv">${quand(s.created_at)} · ${mjName(s.game)} · ${"⭐".repeat(s.stars)} · ${s.good}/${s.total}</div>`).join("")||`<p class="mute">Pas encore de partie.</p>`}<p class="mute">🌟 ${(D.stk||[]).filter(s=>s.member===n).length} autocollants. Une partie compte pour 10 min de révision.</p>`;
 }
@@ -4177,8 +4189,8 @@ const mjKeys=()=>`<div class="mj-key">${[1,2,3,4,5,6,7,8,9,"del",0,"ok"].map(k=>
 // ---------- Lot 29 : 🆘 appel à l'aide
 const sosMine=m=>(D.aid||[]).filter(a=>a.from_member===m&&a.status!=="end").sort((a,b)=>b.id-a.id)[0];
 let sosBack="home",sosSaid=null;
-const SOS_V=["ecr","dar","mj","lire","mul","sea"];
-function sosCtx(){const v=smView==="sos"?sosBack:smView;return v==="ecr"?"Dictée"+(EC?` · ${{copy:"elle copie",ready:"elle commence",dict:"en pleine dictée",corr:"correction",end:"terminée"}[EC.step]||""}`:""):v==="mj"&&MJ&&MJ.Q&&mjView==="play"?`${mjName(MJ.g)}${MJ.Q.q?` · ${String(MJ.Q.q).slice(0,90)}`:""}`:v==="mul"?"Leçon de multiplications":v==="dar"?"Darija":v==="lire"?"Lecture":"Devoirs ou autre"}
+const SOS_V=["pn","ecr","dar","mj","lire","mul","sea"];
+function sosCtx(){const v=smView==="sos"?sosBack:smView;return v==="ecr"?"Dictée"+(EC?` · ${{copy:"elle copie",ready:"elle commence",dict:"en pleine dictée",corr:"correction",end:"terminée"}[EC.step]||""}`:""):v==="mj"&&MJ&&MJ.Q&&mjView==="play"?`${mjName(MJ.g)}${MJ.Q.q?` · ${String(MJ.Q.q).slice(0,90)}`:""}`:v==="pn"?"Piano":v==="mul"?"Leçon de multiplications":v==="dar"?"Darija":v==="lire"?"Lecture":"Devoirs ou autre"}
 function sosTop(m){
   if(D.l27Err||smView==="sos")return"";const a=sosMine(m);
   if(a){if(a.status==="ok"&&sosSaid!==a.id){sosSaid=a.id;setTimeout(()=>{if(EC&&EC.step==="dict"&&!ER.pause&&smView==="ecr")ecPause();ecStop();ecSay(`${dn(a.taken_by)} arrive !`,.9)},300)}
@@ -4198,7 +4210,7 @@ function sosBan(m){
 document.addEventListener("click",async e=>{
   const b=e.target.closest&&e.target.closest("[data-sos]");if(!b||!me||b.disabled)return;const i=b.dataset.sos.indexOf("|"),c=i<0?b.dataset.sos:b.dataset.sos.slice(0,i),x=i<0?"":b.dataset.sos.slice(i+1),m=me.member,A=(D.aid||[]).find(a=>String(a.id)===x);b.disabled=true;
   try{
-    if(c==="open"){if(EC&&EC.step==="dict"&&!ER.pause&&smView==="ecr"){ecStop();ER.pause=true}else ecStop();dyHush();sosBack=smView;smView="sos";render();window.scrollTo(0,0);ecSay("Qui peut t’aider ?",.9)}
+    if(c==="open"){if(EC&&EC.step==="dict"&&!ER.pause&&smView==="ecr"){ecStop();ER.pause=true}else ecStop();dyHush();pnHalt();sosBack=smView;smView="sos";render();window.scrollTo(0,0);ecSay("Qui peut t’aider ?",.9)}
     else if(c==="back"){smView=sosBack;render();window.scrollTo(0,0)}
     else if(c==="to"){const to=x==="*"?ALLM().filter(n=>n!==m&&!isSimple(n)):[x],ctx=sosCtx();const r=await db(sb.from("aides").insert({from_member:m,to_members:to,ctx}).select());if(r.data&&r.data[0])D.aid=[...(D.aid||[]),r.data[0]];smView=sosBack;render();window.scrollTo(0,0);ecSay(x==="*"?"J’ai appelé tout le monde.":`J’ai appelé ${dn(x)}.`,.9);load()}
     else if(c==="fin"&&A){A.status="end";render();await db(sb.from("aides").update({status:"end",updated_at:now()}).eq("id",A.id));load()}
@@ -4209,6 +4221,214 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("change",async e=>{if(!me||e.target.id!=="sosmin")return;openT.add("seaset");try{await saveSet({aide:{min:+e.target.value}});toast("🆘 Enregistré ✓")}catch(_){}});
 const sosSet=()=>{const v=D.set.aide&&D.set.aide.min!==undefined?+D.set.aide.min:5;return D.l27Err?"":`<label class="mute">🆘 Appel à l’aide sans réponse : prévenir Dalys et Maïssane après<select class="inp" id="sosmin">${[[0,"jamais"],[2,"2 min"],[5,"5 min"],[10,"10 min"],[15,"15 min"]].map(([k,l])=>`<option value="${k}"${v===k?" selected":""}>${l}</option>`).join("")}</select></label>`};
+
+// ---------- Lot 31 : 🎹 piano (table de partition en chiffres ou do ré mi)
+const PN_S=()=>({on:true,name:"Music Fairy",keys:61,first:36,sys:"deg",lab:"both",col:true,...(D.set.piano||{})});
+const PN_N=["do","do#","ré","ré#","mi","fa","fa#","sol","sol#","la","la#","si"],PN_D=["1","1#","2","2#","3","4","4#","5","5#","6","6#","7"],PN_C=["#e5484d","#e5484d","#ee7b22","#ee7b22","#e0ab00","#3f9d50","#3f9d50","#1f93c9","#1f93c9","#5b6ee1","#5b6ee1","#b04fd0"];
+const PN_F={25:48,32:53,37:48,49:36,54:36,61:36,76:28,88:21},PN_B=[.25,.5,.75,1,1.5,2,3,4,5,6,8];
+const pn12=n=>((n%12)+12)%12,pnBlk=n=>PN_N[pn12(n)].endsWith("#"),pnCol=n=>n==null?"#8a97a0":PN_S().col===false?"#0E7C86":PN_C[pn12(n)];
+const pnMk=n=>{const o=Math.floor((n-60)/12);return o>0?"'".repeat(o):",".repeat(-o)},pnEndK=()=>PN_S().first+PN_S().keys-1;
+const pnWi=n=>{let k=0;for(let i=PN_S().first;i<=n;i++)if(!pnBlk(i))k++;return k};
+const pnNum=n=>PN_S().sys==="key"?(n<PN_S().first?"?":pnWi(n)+(pnBlk(n)?"#":"")):PN_D[pn12(n)]+pnMk(n),pnName=n=>PN_N[pn12(n)]+pnMk(n);
+const pnDur=b=>b===.25?"//":b===.5?"/":b===.75?"/.":b===1.5?".":"-".repeat(Math.max(0,Math.round(b)-1));
+const pnTok=([n,b],nom)=>(n==null?"0":nom?pnName(n):pnNum(n))+pnDur(b);
+const pnText=(L,nom)=>L.map(l=>l.map(x=>pnTok(x,nom)).join(" ")).join("\n");
+const pnSnap=b=>PN_B.reduce((a,x)=>Math.abs(x-b)<Math.abs(a-b)?x:a,1);
+// lit « 3 3 4 5 », « 33455 », « mi mi fa sol », 5# = dièse, 1' = aigu, 5, = grave, 5- = long, 5/ = court, 0 = silence
+function pnParse(txt){
+  const key=PN_S().sys==="key",err=[],W=[];if(key)for(let i=PN_S().first;i<=pnEndK();i++)if(!pnBlk(i))W.push(i);
+  const L=String(txt||"").split("\n").map(raw=>{
+    let s=raw.normalize("NFC");const T=s.trim().split(/\s+/);if(T.length>2&&T.slice(0,-1).every(t=>/^[^,]+,$/.test(t))&&!/,$/.test(T[T.length-1]))s=s.replace(/,/g," ");
+    const out=[],re=/\s+|[|()[\]]+|(sol|do|r[éeè]|mi|fa|la|si|\d{1,2})([#♯b♭'’‘´`+,.\-–_\/]*)|([-–_]+)|(\S+?(?=\s|$))/gi;let m;
+    if(!key)re.lastIndex=0;
+    const one=(d,mod)=>{let n=null;const k=d.toLowerCase().replace(/[eè]$/,x=>/^r/i.test(d)?"é":x);
+      if(/^\d+$/.test(k)){const v=+k;if(v===0)n=null;else if(key){if(!W[v-1]){err.push(d);return}n=W[v-1]}else{n=60+[0,2,4,5,7,9,11][(v-1)%7]+(v>7?12:0)}}else n=60+PN_N.indexOf(k);
+      let b=1;for(const c of mod){if(/[#♯]/.test(c)){if(n!=null)n++}else if(/[b♭]/i.test(c)){if(n!=null)n--}else if(/['’‘´`+]/.test(c)){if(n!=null)n+=12}else if(c===","){if(n!=null)n-=12}else if(c===".")b*=1.5;else if(c==="/")b/=2;else b+=1}
+      out.push([n,pnSnap(b)])};
+    while((m=re.exec(s))){
+      if(m[1]){if(!key&&/^\d\d$/.test(m[1])){one(m[1][0],"");one(m[1][1],m[2]||"")}else one(m[1],m[2]||"")}
+      else if(m[3]){const p=out[out.length-1];if(p)p[1]=pnSnap(p[1]+m[3].length)}
+      else if(m[4])err.push(m[4]);
+      if(m.index===re.lastIndex)re.lastIndex++;
+    }return out}).filter(l=>l.length);
+  return{L,err:[...new Set(err)].slice(0,5)};
+}
+// --- Son du piano
+let pnC=null,pnTk=0,pnTm=null,pnG=[];
+const pnCtx=()=>{try{pnC=pnC||new(window.AudioContext||window.webkitAudioContext)();if(pnC.state==="suspended")pnC.resume()}catch(_){}return pnC};
+function pnBeep(n,d){
+  const c=n==null?null:pnCtx();if(!c)return;
+  try{const t=c.currentTime+.01,g=c.createGain(),L=Math.max(.45,d*1.15),f=440*Math.pow(2,(n-69)/12);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.012);g.gain.exponentialRampToValueAtTime(.09,t+Math.min(L*.6,.8));g.gain.exponentialRampToValueAtTime(.0001,t+L);g.connect(c.destination);
+    [[1,"triangle",1],[2,"sine",.35],[3,"sine",.12]].forEach(([k,ty,v])=>{const o=c.createOscillator(),q=c.createGain();o.type=ty;o.frequency.value=f*k;q.gain.value=v;o.connect(q);q.connect(g);o.start(t);o.stop(t+L+.05)});
+    pnG=pnG.slice(-5);pnG.push(g)}catch(_){}
+}
+function pnStop(){pnTk++;clearTimeout(pnTm);const t=pnC?pnC.currentTime:0;pnG.forEach(g=>{try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(.0001,t,.04)}catch(_){}});pnG=[]}
+function pnRun(seq,bpm,on,end){
+  pnStop();pnCtx();const tk=pnTk;let i=0,at=performance.now()+120;
+  const go=()=>{if(tk!==pnTk)return;if(i>=seq.length){end&&end();return}const x=seq[i],d=x[1]*60/bpm;on(x,i);pnBeep(x[0],d);i++;at+=d*1000;pnTm=setTimeout(go,Math.max(0,at-performance.now()))};
+  pnTm=setTimeout(go,120);
+}
+// --- Dessins
+function pnKeys(lo,hi,cur){
+  const S=PN_S(),A=Math.max(lo,S.first),Z=Math.min(hi,pnEndK()),W=[],B=[];for(let i=A;i<=Z;i++)pnBlk(i)?B.push([i,W.length]):W.push(i);const w=100/Math.max(1,W.length);
+  const lb=n=>`${S.lab!=="nom"?`<b>${esc(pnNum(n))}</b>`:""}${S.lab!=="num"?`<i>${esc(S.lab==="nom"?pnName(n):PN_N[pn12(n)])}</i>`:""}`;
+  return`<div class="pn-k${W.length>9?" many":""}">${W.map(n=>`<button type="button" class="w${n===cur?" on":""}" data-pk="${n}" style="--c:${pnCol(n)}" aria-label="${pnName(n)}">${lb(n)}</button>`).join("")}${B.map(([n,k])=>`<button type="button" class="b${n===cur?" on":""}" data-pk="${n}" style="--c:${pnCol(n)};left:${k*w-w*.3}%;width:${w*.6}%" aria-label="${pnName(n)}">${n===cur?`<b>${esc(S.lab==="nom"?pnName(n):pnNum(n))}</b>`:""}</button>`).join("")}</div>`;
+}
+function pnMini(lo,hi,cur){
+  const S=PN_S(),Z=pnEndK(),W=[],B=[];let x0=null,x1=0;for(let i=S.first;i<=Z;i++){if(pnBlk(i))B.push([i,W.length]);else{if(i>=lo&&i<=hi){if(x0===null)x0=W.length;x1=W.length+1}W.push(i)}}
+  return`<svg class="pn-m" viewBox="-1 -1 ${W.length*10+2} 44" aria-hidden="true">${W.map((n,i)=>`<rect x="${i*10}" y="0" width="10" height="40" fill="${n===cur?pnCol(n):n>=lo&&n<=hi?"#fff3c4":"#fff"}" stroke="#5E7480" stroke-width=".6"/>`).join("")}${B.map(([n,k])=>`<rect x="${k*10-3}" y="0" width="6" height="25" fill="${n===cur?pnCol(n):"#16262E"}"/>`).join("")}${x0!==null?`<rect x="${x0*10}" y="-.5" width="${(x1-x0)*10}" height="41" fill="none" stroke="#E4572E" stroke-width="2.4" rx="2"/>`:""}</svg>`;
+}
+const pnWhere=lo=>{const S=PN_S();let k=0;for(let i=S.first;i<=lo;i++)if(pn12(i)===0)k++;return k?`Repère le <b>${k===1?"1er":k+"e"} do</b> en partant de la gauche`:"Commence tout à gauche"};
+function pnWin(L,cur){
+  const w=(window.innerWidth<560?1:2)*12,N=L.map(x=>x[0]).filter(n=>n!=null),mn=Math.min(...N),mx=Math.max(...N);if(!N.length)return[60,60+w];
+  let lo=mn-pn12(mn);if(mx>lo+w){const c=cur==null?mn:cur;lo=c-pn12(c);if(w===24&&lo-12>=PN_S().first&&mx<=lo+12)lo-=12}
+  while(lo+12>pnEndK()&&lo-12>=PN_S().first)lo-=12;return[lo,lo+w];
+}
+const pnCell=(x,on,at,ed)=>{const S=PN_S(),[n,b]=x,num=n==null?"𝄽":pnNum(n),nom=n==null?"":pnName(n);return`<button type="button" class="pn-c${on?" now":""}${ed?" sm":""}" ${at} style="--c:${pnCol(n)};min-width:${ed?30+Math.min(b,4)*10:44+Math.min(b,4)*22}px"><b>${n==null?"chut":esc(S.lab==="nom"?nom:num)}</b>${S.lab==="both"&&n!=null?`<i>${esc(PN_N[pn12(n)])}</i>`:""}<u>${b>1?"━".repeat(Math.min(6,Math.round(b))):b<1?"vite":"&nbsp;"}</u></button>`};
+// --- Écran de Mellina
+let PN=null;
+const pnSongs=()=>(D.pno||[]).filter(s=>s.published&&(s.notes||[]).length).sort((a,b)=>a.sort-b.sort||a.id-b.id),pnSong=id=>(D.pno||[]).find(s=>String(s.id)===String(id));
+const pnPl=(m,id)=>(D.mjs||[]).filter(s=>s.member===m&&(id?s.game==="piano:"+id:/^piano:/.test(s.game)));
+const pnOk=id=>{try{return JSON.parse(localStorage.getItem("fm_pn")||"{}")[id]||[]}catch(_){return[]}},pnOkSet=(id,a)=>{try{const o=JSON.parse(localStorage.getItem("fm_pn")||"{}");o[id]=a;localStorage.setItem("fm_pn",JSON.stringify(o))}catch(_){}};
+function pnTile(m){
+  if(D.pnErr||PN_S().on===false)return"";const n=pnPl(m).filter(s=>String(s.day)===today()).length;
+  return`<button class="sm-tile pno${n?" ok":""}" data-pn="open"><span>🎹</span>Mon piano<i>${n?`✅ ${n} chanson${n>1?"s":""}`:`${pnSongs().length} chanson${pnSongs().length>1?"s":""}`}</i></button>`;
+}
+const pnBar=(t,c,b)=>`<div class="sm-bar"><button class="sm-back" data-pn="${b}" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
+const pnView=m=>`<div id="pnz">${pnCore(m)}</div>`;
+function pnCore(m){
+  const S=PN_S(),s=PN&&PN.id!=="free"&&pnSong(PN.id);
+  if(PN&&PN.id==="free"){const w=(window.innerWidth<560?1:2)*12,lo=Math.max(S.first-pn12(S.first),Math.min(PN.lo,pnEndK()-pn12(pnEndK())-12)),cl=[lo,lo+w];return pnBar("🎹 Je joue librement","","list")+`<p class="ec-how">${pnWhere(lo)}</p>${pnMini(cl[0],cl[1],PN.k)}${pnKeys(cl[0],cl[1],PN.k)}<div class="ec-nav"><button class="btn ghost" data-pn="oct|-1"${lo<=S.first?" disabled":""}>⬅️ Plus grave</button><button class="btn ghost" data-pn="oct|1"${lo+w>=pnEndK()?" disabled":""}>Plus aigu ➡️</button></div>`}
+  if(!s){const L=pnSongs();return pnBar("🎹 Mon piano","","home")+`<p class="ec-how">Choisis ta chanson</p><div class="sm-cards">${L.map(x=>{const st=pnPl(m,x.id).reduce((a,p)=>Math.max(a,p.stars),0),k=pnOk(x.id).filter(i=>i<x.notes.length).length;return`<button class="sm-card${st?" mj":""}" data-pn="go|${x.id}"><span>${esc(x.icon||"🎵")}</span><b>${esc(x.title)}</b><small>${st?"⭐".repeat(st):k?`${k} ligne${k>1?"s":""} sur ${x.notes.length}`:"&nbsp;"}</small></button>`}).join("")}<button class="sm-card" data-pn="free"><span>🎹</span><b>Je joue librement</b><small>&nbsp;</small></button></div>`}
+  const t=`${esc(s.icon||"🎵")} ${esc(s.title)}`,ten=s.tenuto?`<p class="pn-t">🔆 Allume le bouton <b>TENUTO</b> sur ton piano</p>`:"";
+  if(PN.v==="end")return pnBar("🎹 Bravo !","","list")+`<div class="sm-bravo">${"⭐".repeat(PN.stars)}<br>Bravo ${esc(m)} !<br><small>${t}</small></div>${PN.gift?stBox(PN,m,"piano"):""}<button class="sm-send" data-pn="go|${s.id}">🔁 Encore une fois</button>`;
+  if(PN.v==="ask")return pnBar(t,"","all")+`<p class="ec-how" style="font-size:28px">C’était comment ?</p><div class="pn-sm"><button data-pn="fin|1"><span>😅</span>Difficile</button><button data-pn="fin|2"><span>🙂</span>Presque</button><button data-pn="fin|3"><span>🤩</span>J’ai réussi !</button></div>`;
+  const N=s.notes,all=PN.v==="all",l=Math.min(PN.l,N.length-1),Ln=N[l],fin=PN.i>=Ln.length,cur=fin?null:Ln[PN.i][0],[lo,hi]=pnWin(all?N.flat():Ln,cur),ok=pnOk(s.id);
+  const ctl=`<div class="ec-ctl">${PN.play?`<button data-pn="stop"><span>⏹️</span>Stop</button>`:`<button data-pn="play"><span>🔊</span>Écouter</button>`}<button data-pn="slow" class="${PN.slow?"on":""}" aria-pressed="${!!PN.slow}"><span>🐢</span>Doucement${PN.slow?" ✓":""}</button><button data-pn="loop" class="${PN.loop?"on":""}" aria-pressed="${!!PN.loop}"><span>🔁</span>En boucle${PN.loop?" ✓":""}</button>${all?`<button data-pn="lines"><span>👣</span>Ligne par ligne</button>`:`<button data-pn="all"><span>🎵</span>Toute la chanson</button>`}</div>`;
+  const kb=`<p class="mute" style="margin:8px 0 2px;font-size:17px">${pnWhere(Math.max(lo,PN_S().first))}</p>${pnMini(lo,hi,cur)}${pnKeys(lo,hi,cur)}`;
+  if(all)return pnBar(t,"","list")+ten+`<div class="pn-all">${N.map((q,k)=>`<div class="pn-l${k===l&&PN.play?" cur":""}">${q.map((x,i)=>pnCell(x,PN.play&&k===l&&i===PN.i,`data-pn="at|${k}|${i}"`)).join("")}</div>`).join("")}</div>${kb}${ctl}<button class="sm-send" data-pn="ask">🎉 J’ai joué toute la chanson</button>`;
+  return pnBar(t,`${l+1}/${N.length}`,"list")+ten+`<div class="pn-n">${N.map((_,k)=>`<button data-pn="ln|${k}" class="${k===l?"on":""}${ok.includes(k)?" ok":""}" aria-label="Ligne ${k+1}">${ok.includes(k)?"✅":k+1}</button>`).join("")}</div><div class="pn-l big">${Ln.map((x,i)=>pnCell(x,i===PN.i,`data-pn="at|${l}|${i}"`)).join("")}</div>${kb}${PN.play?"":fin?`<button class="sm-send" data-pn="ok">👍 Je sais jouer cette ligne</button><button class="btn ghost" data-pn="re" style="margin-top:12px;font-size:20px;width:100%;padding:14px">🔁 Je recommence la ligne</button>`:`<button class="sm-send" data-pn="nx">${cur==null?"🤫 Silence, puis suite":"➡️ C’est joué, note suivante"}</button>`}${ctl}`;
+}
+const pnDraw=()=>{if(smView!=="pn"||!me)return;const z=$("pnz");if(z)z.innerHTML=pnCore(me.member);else render()};
+const pnGo=id=>{const s=pnSong(id),ok=pnOk(id),k=s.notes.findIndex((_,i)=>!ok.includes(i));PN={id:s.id,v:"line",l:k<0?0:k,i:0,play:false,slow:PN&&PN.slow,loop:false}};
+function pnListen(){
+  const s=pnSong(PN.id);if(!s)return;ecStop();const all=PN.v==="all",seq=(all?s.notes.flatMap((q,k)=>q.map((x,i)=>[x[0],x[1],k,i])):s.notes[PN.l].map((x,i)=>[x[0],x[1],PN.l,i]));PN.play=true;
+  pnRun(seq,(s.bpm||80)*(PN.slow?.55:1),x=>{if(smView!=="pn"||!PN){pnStop();return}const ch=PN.l!==x[2];PN.l=x[2];PN.i=x[3];pnDraw();if(all&&ch){const e=document.querySelector(".pn-l.cur");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}},()=>{if(PN&&PN.loop&&smView==="pn"){pnListen();return}if(PN){PN.play=false;PN.i=0;if(PN.v==="all")PN.l=0}pnDraw()});
+}
+const pnHalt=()=>{pnStop();if(PN)PN.play=false};
+function pnStep(){const Ln=pnSong(PN.id).notes[PN.l];PN.i++;while(PN.i<Ln.length&&Ln[PN.i][0]==null)PN.i++;pnDraw()}
+document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest&&e.target.closest("[data-pk]");if(!b||!me)return;const n=+b.dataset.pk;pnBeep(n,.8);
+  if(pnED){pnED.key(n);return}if(smView!=="pn"||!PN)return;
+  if(PN.id==="free"){PN.k=n;document.querySelectorAll("#pnz [data-pk]").forEach(x=>x.classList.toggle("on",+x.dataset.pk===n));return}
+  if(PN.v==="line"&&!PN.play){const x=(pnSong(PN.id)||{notes:[]}).notes[PN.l]?.[PN.i];if(x&&x[0]===n)pnStep()}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&(PN&&PN.play||pnED)){pnHalt();if(pnED)pnED.halt();else pnDraw()}});
+async function pnEnd(m,st){
+  const s=pnSong(PN.id),k=s.notes.length;PN.v="end";PN.stars=st;PN.st=null;PN.gift=!pnPl(m,s.id).some(x=>String(x.day)===today());pnOkSet(s.id,s.notes.map((_,i)=>i));
+  const row={member:m,day:today(),game:"piano:"+s.id,good:k,total:k,stars:st,miss:[],okk:[]};D.mjs=[...(D.mjs||[]),{...row,created_at:now()}];render();window.scrollTo(0,0);mjSay(st>2?`Bravo ${m} ! Tu as joué toute la chanson.`:`Bravo ${m} ! Continue, tu progresses.`,.9);await db(sb.from("mini_sess").insert(row));load();
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest("[data-pn]");if(!b||!me||b.disabled)return;const [c,x,y]=b.dataset.pn.split("|"),m=me.member,top=()=>{render();window.scrollTo(0,0)};
+  try{
+    if(c==="open"){ecStop();pnCtx();PN=null;smView="pn";ecAwake(true);top()}
+    else if(c==="home"){pnHalt();PN=null;ecAwake(false);smView="home";top()}
+    else if(c==="list"){pnHalt();PN=null;top()}
+    else if(c==="go"){pnHalt();pnGo(x);top();mjSay("Joue la touche allumée sur ton piano, puis touche le bouton vert.",.9)}
+    else if(c==="free"){pnHalt();PN={id:"free",lo:60,k:null};top()}
+    else if(c==="oct"){PN.lo=Math.max(PN_S().first-pn12(PN_S().first),Math.min(PN.lo+12*x,pnEndK()));PN.k=null;pnDraw()}
+    // Parents
+    else if(c==="new")pnEdit(null);
+    else if(c==="ed")pnEdit(pnSong(x));
+    else if(c==="hear"){const s=pnSong(x);if(pnHr===x){pnStop();pnHr=null}else{pnHr=x;pnRun(s.notes.flat(),s.bpm||80,()=>{},()=>{pnHr=null;openT.add("pnset");if(!busy())render()})}openT.add("pnset");render()}
+    else if(c==="pub"){const s=pnSong(x);await db(sb.from("piano_songs").update({published:!s.published,updated_at:now()}).eq("id",s.id));s.published=!s.published;toast(s.published?"👧 Visible sur sa tablette":"📝 Remis en brouillon");openT.add("pnset");render();load()}
+    else if(c==="del"){const s=pnSong(x);if(s&&confirm(`Supprimer « ${s.title} » ?`)){await db(sb.from("piano_songs").delete().eq("id",s.id));toast("Supprimé");load()}}
+    else if(!PN||!pnSong(PN.id))return;
+    else if(c==="play")pnListen();
+    else if(c==="stop"){pnHalt();PN.i=0;pnDraw()}
+    else if(c==="slow"){PN.slow=!PN.slow;if(PN.play)pnListen();else pnDraw()}
+    else if(c==="loop"){PN.loop=!PN.loop;pnDraw()}
+    else if(c==="all"){pnHalt();PN.v="all";PN.l=0;PN.i=0;top()}
+    else if(c==="lines"){pnHalt();PN.v="line";PN.l=0;PN.i=0;top()}
+    else if(c==="ln"){pnHalt();PN.l=+x;PN.i=0;pnDraw()}
+    else if(c==="at"){pnHalt();ecStop();const q=pnSong(PN.id).notes[+x][+y];PN.l=+x;PN.i=+y;pnBeep(q[0],.8);pnDraw()}
+    else if(c==="nx"){ecStop();pnStep()}
+    else if(c==="re"){PN.i=0;pnDraw()}
+    else if(c==="ok"){const s=pnSong(PN.id),ok=[...new Set([...pnOk(s.id),PN.l])];pnOkSet(s.id,ok);const k=s.notes.findIndex((_,i)=>!ok.includes(i));if(k<0){PN.v="all";PN.l=0;PN.i=0;top();mjSay("Tu connais toutes les lignes ! Maintenant, joue toute la chanson.",.9)}else{PN.l=k;PN.i=0;pnDraw();mjSay("Bravo ! Ligne suivante.",.95)}}
+    else if(c==="ask"){pnHalt();PN.v="ask";top()}
+    else if(c==="fin"){b.disabled=true;await pnEnd(m,+x)}
+  }catch(_){}
+});
+// --- Parents : table de partition
+let pnED=null,pnHr=null;
+function pnEdit(s){
+  pnStop();const o=document.createElement("div");o.className="hov pop";
+  const E={id:s?s.id:null,title:s?s.title:"",icon:s?s.icon:"🎵",L:s?JSON.parse(JSON.stringify(s.notes)):[],bpm:s?s.bpm:80,ten:s?s.tenuto:false,pub:s?s.published:false,nom:PN_S().lab==="nom",sel:null,lo:60,nl:false,dirty:false,play:-1,err:[]};
+  const q=k=>o.querySelector(`[data-e="${k}"]`),last=()=>E.L.length&&!E.nl?E.L[E.L.length-1]:null,at=()=>E.sel?E.L[E.sel[0]]&&E.L[E.sel[0]][E.sel[1]]:last()&&last()[last().length-1];
+  const prev=()=>{const out=E.L.flat().filter(x=>x[0]!=null&&(x[0]<PN_S().first||x[0]>pnEndK())).length;let k=-1;
+    q("prev").innerHTML=E.L.map((l,a)=>`<div class="pn-l">${l.map((x,i)=>{k++;return pnCell(x,k===E.play||(E.sel&&E.sel[0]===a&&E.sel[1]===i),`data-x="cell|${a}|${i}"`,true)}).join("")}</div>`).join("")||`<p class="mute">Écris des notes au-dessus, ou touche le clavier.</p>`;
+    q("err").innerHTML=(E.err.length?`❓ Pas compris : <b>${esc(E.err.join("  "))}</b><br>`:"")+(out?`⚠️ ${out} note${out>1?"s":""} hors de ton clavier : change d’octave.`:"");
+    q("kb").innerHTML=pnKeys(E.lo,E.lo+12,E.sel&&at()?at()[0]:null);q("oct").textContent=E.lo===60?"do du milieu":E.lo>60?`aigu +${(E.lo-60)/12}`:`grave −${(60-E.lo)/12}`;
+    q("mode").textContent=E.sel?"✏️ Case choisie : touche une note pour la remplacer":"✍️ Chaque touche ajoute une note à la fin";q("play").textContent=E.play>=0?"⏹️ Stop":"▶️ Écouter"};
+  const sync=()=>{E.dirty=true;E.err=[];q("txt").value=pnText(E.L,E.nom)+(E.nl?"\n":"");prev()};
+  const halt=()=>{pnStop();E.play=-1;if(o.isConnected)prev()};
+  const move=d=>{E.L.forEach(l=>l.forEach(x=>{if(x[0]!=null)x[0]=Math.max(12,Math.min(115,x[0]+d))}));sync()};
+  pnED={halt,key:n=>{if(E.play>=0)halt();if(E.sel&&at())at()[0]=n;else{if(!last()){E.L.push([]);E.nl=false}E.L[E.L.length-1].push([n,1])}sync()}};
+  const off=()=>{pnStop();pnED=null;o.remove();if(!busy())render()};
+  o.innerHTML=`<div class="hpanel pn-e"><div class="line"><b style="font-size:19px;flex:1">🎼 ${s?"Modifier la musique":"Nouvelle musique"}</b><button type="button" class="btn ghost sm" data-x="x" aria-label="Fermer">✕</button></div>
+  <div class="line"><input class="inp" data-e="icon" maxlength="8" value="${esc(E.icon)}" aria-label="Image" style="width:64px;flex:none;text-align:center;font-size:22px"><input class="inp" data-e="title" maxlength="80" placeholder="Titre de la musique" value="${esc(E.title)}" style="flex:1"></div>
+  <div class="seg2"><button type="button" data-x="num" aria-pressed="${!E.nom}">1 2 3</button><button type="button" data-x="nom" aria-pressed="${E.nom}">do ré mi</button></div>
+  <textarea class="inp pn-ta" data-e="txt" rows="5" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="${E.nom?"do do sol sol la la sol-":"1 1 5 5 6 6 5-"}">${esc(pnText(E.L,E.nom))}</textarea>
+  <details class="more"><summary>❔ Comment écrire</summary><p class="mute">1 ligne = 1 phrase de la chanson. Chiffres ou do ré mi, les deux marchent.<br><b>1'</b> aigu · <b>5,</b> grave · <b>5#</b> dièse · <b>7b</b> bémol<br><b>5-</b> plus long (5-- encore plus) · <b>5.</b> un peu plus long · <b>5/</b> court · <b>0</b> silence</p></details>
+  <p class="mute" data-e="err" style="margin:4px 0"></p><div data-e="prev" class="pn-pv"></div>
+  <div class="line"><button type="button" class="btn" data-x="play" data-e="play" style="flex:1">▶️ Écouter</button><label class="mute" style="flex:1">Vitesse<select class="inp" data-e="bpm">${[50,60,70,80,90,100,110,120,140,160,180].concat([50,60,70,80,90,100,110,120,140,160,180].includes(+E.bpm)?[]:[+E.bpm]).sort((a,b)=>a-b).map(v=>`<option${+E.bpm===v?" selected":""}>${v}</option>`).join("")}</select></label></div>
+  <p class="mute" data-e="mode" style="margin:8px 0 2px"></p><div data-e="kb"></div>
+  <div class="line"><button type="button" class="btn ghost sm" data-x="lo|-12">⬅️</button><span class="mute" data-e="oct" style="flex:1;text-align:center"></span><button type="button" class="btn ghost sm" data-x="lo|12">➡️</button></div>
+  <div class="chips wrap" style="margin-top:6px"><button type="button" data-x="long">➕ long</button><button type="button" data-x="court">➖ court</button><button type="button" data-x="sil">🤫 silence</button><button type="button" data-x="ins">⤵️ insérer après</button><button type="button" data-x="rm">⌫ enlever</button><button type="button" data-x="nl">↵ nouvelle ligne</button></div>
+  <p class="mute" style="margin:6px 0 2px">Décaler toute la chanson</p><div class="chips wrap"><button type="button" data-x="mv|-1">⬇️ ½ ton</button><button type="button" data-x="mv|1">⬆️ ½ ton</button><button type="button" data-x="mv|-12">⬇️ octave</button><button type="button" data-x="mv|12">⬆️ octave</button></div>
+  <label class="gchk"><input type="checkbox" data-e="ten"${E.ten?" checked":""}> 🔆 Lui dire d’allumer TENUTO</label><label class="gchk"><input type="checkbox" data-e="pub"${E.pub?" checked":""}> 👧 Visible sur sa tablette (sinon brouillon)</label>
+  <button type="button" class="btn" data-x="save" style="width:100%;margin-top:8px">✓ Enregistrer</button>${s?`<button type="button" class="btn ghost" data-x="copy" style="width:100%;margin-top:8px">📄 Garder comme nouvelle version</button>`:""}</div>`;
+  o.addEventListener("input",e=>{E.dirty=true;if(e.target.dataset.e==="txt"){if(E.play>=0)pnStop(),E.play=-1;const r=pnParse(e.target.value);E.L=r.L;E.err=r.err;E.sel=null;E.nl=/\n\s*$/.test(e.target.value);prev()}});
+  o.onclick=async e=>{
+    e.stopPropagation();const b=e.target.closest("[data-x]");if(!b||b.disabled)return;const [c,x,y]=b.dataset.x.split("|"),n=at();
+    if(c==="x"){if(!E.dirty||confirm("Fermer sans enregistrer ?"))off()}
+    else if(c==="num"||c==="nom"){E.nom=c==="nom";o.querySelectorAll(".seg2 button").forEach(z=>z.setAttribute("aria-pressed",z.dataset.x===c));const d=E.dirty;if(!E.err.length)sync();E.dirty=d}
+    else if(c==="play"){if(E.play>=0){halt();return}if(!E.L.length){toast("Écris d’abord quelques notes");return}const st=E.sel?E.L.slice(0,E.sel[0]).flat().length+E.sel[1]:0;E.sel=null;pnRun(E.L.flat().slice(st),+q("bpm").value||80,(_,i)=>{E.play=st+i;prev()},()=>{E.play=-1;prev()})}
+    else if(c==="cell"){halt();const k=[+x,+y];E.sel=E.sel&&E.sel[0]===k[0]&&E.sel[1]===k[1]?null:k;const z=E.L[k[0]][k[1]];if(z[0]!=null){pnBeep(z[0],.8);E.lo=z[0]-pn12(z[0])}prev()}
+    else if(c==="lo"){const v=E.lo+ +x;if(v+12>PN_S().first&&v<=pnEndK())E.lo=v;prev()}
+    else if(c==="long"||c==="court"){if(n){const i=PN_B.indexOf(pnSnap(n[1]))+(c==="long"?1:-1);n[1]=PN_B[Math.max(0,Math.min(PN_B.length-1,i))];pnBeep(n[0],n[1]*60/(+q("bpm").value||80));sync()}}
+    else if(c==="sil"){if(E.sel&&n)n[0]=null;else{if(!last()){E.L.push([]);E.nl=false}E.L[E.L.length-1].push([null,1])}sync()}
+    else if(c==="ins"){if(!E.sel){toast("Touche d’abord une case");return}E.L[E.sel[0]].splice(E.sel[1]+1,0,[n[0],1]);E.sel=[E.sel[0],E.sel[1]+1];sync()}
+    else if(c==="rm"){if(E.nl&&!E.sel)E.nl=false;else if(n){const l=E.sel?E.sel[0]:E.L.length-1;E.L[l].splice(E.sel?E.sel[1]:-1,1);if(!E.L[l].length)E.L.splice(l,1);E.sel=null}sync()}
+    else if(c==="nl"){if(E.sel){const [l,i]=E.sel,r=E.L[l].splice(i+1);if(r.length)E.L.splice(l+1,0,r);E.sel=null}else if(E.L.length)E.nl=true;sync()}
+    else if(c==="mv")move(+x);
+    else if(c==="save"||c==="copy"){
+      const t=q("title").value.trim();if(!t){toast("Donne un titre");q("title").focus();return}if(!E.L.length){toast("Écris d’abord quelques notes");return}if(E.err.length&&!confirm("Certains signes ne sont pas compris et seront ignorés. Enregistrer quand même ?"))return;
+      const r={title:t,icon:q("icon").value.trim()||"🎵",notes:E.L,bpm:+q("bpm").value||80,tenuto:q("ten").checked,published:q("pub").checked,updated_at:now()};b.disabled=true;
+      try{
+        if(c==="copy"){const bs=t.replace(/ \(version \d+\)$/,""),k=(D.pno||[]).filter(z=>z.title.replace(/ \(version \d+\)$/,"")===bs).length+1;r.title=`${bs.slice(0,66)} (version ${k})`;r.published=false}
+        if(E.id&&c==="save")await db(sb.from("piano_songs").update(r).eq("id",E.id));else await db(sb.from("piano_songs").insert({...r,created_by:me.member}));
+        toast(c==="copy"?"📄 Nouvelle version en brouillon":r.published?"🎹 Enregistré, visible sur sa tablette":"📝 Brouillon enregistré");openT.add("pnset");E.dirty=false;off();load()
+      }catch(_){b.disabled=false}}
+  };
+  document.body.appendChild(o);prev();
+}
+function pnPanel(){
+  if(D.pnErr)return needSql("33_lot31.sql");const S=PN_S(),n=SIMPLE()[0],L=(D.pno||[]).slice().sort((a,b)=>a.sort-b.sort||a.id-b.id),P=pnPl(n).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)),d=PN_F[S.keys]||36,F=[];for(let i=d-6;i<d+6;i++)if(!pnBlk(i)&&i>=12)F.push(i);
+  const sel=(k,O,v)=>`<select class="inp" data-pns="${k}">${O.map(([a,l])=>`<option value="${a}"${String(a)===String(v)?" selected":""}>${l}</option>`).join("")}</select>`;
+  return`<button type="button" class="btn sun" data-pn="new" style="width:100%;font-size:17px;padding:12px">🎼 Ajouter une musique</button><p class="mute">En chiffres (1 2 3) ou en do ré mi. Tu écoutes, tu corriges, puis tu la montres.</p>
+  ${L.map(s=>`<div class="row"><span class="ic">${esc(s.icon)}</span><div class="t"><b>${esc(s.title)}</b><span class="mute">${s.published?"👧 visible":"📝 brouillon"} · ${s.notes.length} ligne${s.notes.length>1?"s":""}${pnPl(n,s.id).length?` · jouée ${pnPl(n,s.id).length} fois`:""}</span></div><button type="button" class="btn ghost sm" data-pn="hear|${s.id}" aria-label="Écouter">${pnHr===String(s.id)?"⏹️":"🔊"}</button><button type="button" class="btn ghost sm" data-pn="pub|${s.id}" aria-label="${s.published?"Cacher":"Montrer"}">${s.published?"🙈":"👁️"}</button><button type="button" class="btn ghost sm" data-pn="ed|${s.id}" aria-label="Modifier">✏️</button><button type="button" class="btn ghost sm" data-pn="del|${s.id}" aria-label="Supprimer">🗑️</button></div>`).join("")}
+  <h3>📊 Dernières fois</h3>${P.slice(0,6).map(p=>`<div class="mute pmv">${quand(p.created_at)} · ${esc((pnSong(p.game.slice(6))||{title:"?"}).title)} · ${"⭐".repeat(p.stars)}</div>`).join("")||`<p class="mute">Pas encore joué.</p>`}
+  <h3>⚙️ Mon piano</h3><label class="gchk"><input type="checkbox" data-pns="on"${S.on!==false?" checked":""}> Afficher « 🎹 Mon piano » sur sa tablette</label>
+  <label class="mute">Nom<input class="inp" data-pns="name" maxlength="40" value="${esc(S.name)}"></label>
+  <div class="line"><label class="mute" style="flex:1">Nombre de touches${sel("keys",Object.keys(PN_F).map(k=>[k,k]),S.keys)}</label><label class="mute" style="flex:1">1re touche à gauche${sel("first",F.map(i=>[i,PN_N[pn12(i)]]),S.first)}</label></div>
+  ${pnMini(60,71,null)}<p class="mute">Compare avec ton clavier : même début, même fin. En rouge, le do ré mi du milieu.</p>
+  <label class="mute">Numéros${sel("sys",[["deg","1 à 7 (1 = do, 2 = ré…)"],["key",`1 à ${pnWi(pnEndK())} (chaque touche blanche a son numéro)`]],S.sys)}</label>
+  <label class="mute">Écrit sur les notes${sel("lab",[["both","chiffre et do ré mi"],["num","chiffre seulement"],["nom","do ré mi seulement"]],S.lab)}</label>
+  <label class="gchk"><input type="checkbox" data-pns="col"${S.col!==false?" checked":""}> Une couleur par note</label>`;
+}
+document.addEventListener("change",async e=>{const k=e.target.dataset&&e.target.dataset.pns;if(!k||!me)return;openT.add("pnset");const v=e.target.type==="checkbox"?e.target.checked:e.target.value,S={...PN_S(),[k]:["keys","first"].includes(k)?+v:v};if(k==="keys")S.first=PN_F[v]||36;document.activeElement.blur();try{await saveSet({piano:S});toast("🎹 Enregistré ✓")}catch(_){}});
 
 async function start(){
   const {data:{session}}=await sb.auth.getSession();
