@@ -266,6 +266,15 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .pn-w{font-size:18px;font-weight:700;margin:8px 0 2px}.pn-2{display:grid;grid-template-columns:1fr;gap:4px 18px}@media(min-width:640px){.pn-2{grid-template-columns:1fr 1fr}}.pn-2 .pn-k{height:170px}
 .pn-h{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.pn-h button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 4px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.pn-h span{display:block;font-size:28px;line-height:1.2}.pn-h button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--card))}
 .pn-tb{position:relative;max-height:42vh;overflow:auto;border:2px solid var(--line);border-radius:14px;margin:8px 0;background:var(--card)}.pn-tb table{width:100%;border-collapse:collapse;font-size:19px}.pn-tb th{position:sticky;top:0;background:var(--card);padding:8px 4px;font-size:15px;border-bottom:2px solid var(--line);z-index:1}.pn-tb td{padding:5px 4px;text-align:center;border-bottom:1px solid var(--line);cursor:pointer}.pn-tb td:first-child{color:var(--mute);font-size:14px;width:44px}.pn-tb td b{display:inline-block;min-width:1.7em;line-height:1.7em;border-radius:99px;background:var(--c);color:var(--t,#fff);padding:0 4px}.pn-tb td i{font-style:normal;font-weight:700;margin-left:6px}.pn-tb tr.nl td{border-top:4px solid var(--line)}.pn-tb tr.now{background:color-mix(in srgb,var(--sun) 34%,var(--card))}.pn-tb td.sel{outline:3px solid var(--teal);outline-offset:-3px;border-radius:8px}.pn-pv .pn-tb{max-height:190px;margin:0;border:0}
+.ec-stp{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:18px;color:var(--teal);margin:4px 0 10px}.ec-stp span{display:flex;gap:6px}.ec-stp i{width:22px;height:10px;border-radius:6px;background:var(--line)}.ec-stp i.d{background:#46a758}.ec-stp i.n{background:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+.seyes u{text-decoration:none;background:#ffe27a80;border-radius:6px}.seyes.ec-rv{text-align:center;margin-bottom:12px}.seyes.ec-rv span{white-space:nowrap}.seyes button em{color:inherit}
+.ec-do{max-width:620px;margin:6px auto 12px;text-align:left}.ec-do p{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;margin:0 0 8px;background:var(--card);border-radius:16px;padding:10px 14px;flex-wrap:wrap}.ec-do p>b{background:var(--teal);color:#fff;border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;font-size:19px;flex:none}.ec-do em{font-style:normal;color:#e64980}.ec-do strong,.ec-how strong{color:var(--teal)}
+.ec-chk{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 10px}.ec-chk button{display:flex;align-items:center;gap:10px;border:3px solid var(--line);background:#fff;color:#1b2d6b;border-radius:16px;padding:4px 14px;font-size:24px;cursor:pointer}.ec-chk button[aria-pressed=true]{border-color:#46a758}.ec-f{font:400 30px/1.7em "Ecole",cursive}.ec-f em{font-style:normal;color:#d6336c}
+.hmv .sm-h{font-size:24px;margin:2px 0}.hmv .sm-clock{font-size:16px;margin:0 0 8px}.hmv .sm-vac{font-size:17px;padding:6px;margin-bottom:8px;border-radius:12px}.hmv .sm-who{gap:6px;margin-bottom:8px}.hmv .sm-who span{padding:3px 10px;font-size:14px;min-width:70px;border-radius:14px}.hmv .sm-who i{font-size:24px}.hmv .sm-who small{font-size:11px}.hmv .sos-l{margin-bottom:4px}.hmv .sos-l button{font-size:15px;padding:6px 12px;border-width:2px}
+.hmv .sm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hmv .sm-tile{min-height:104px;font-size:15px;line-height:1.15;padding:6px 4px;border-width:2px;border-radius:18px;gap:2px;position:relative}.hmv .sm-tile span{font-size:36px}.hmv .sm-tile i{font-size:12px}.hmv .sm-tile.inbox{grid-column:auto;min-height:104px}.hmv .sm-badge{top:4px;right:6px;min-width:26px;height:26px;line-height:26px;font-size:15px}
+.hmv .sm-tile.ask{min-height:60px;flex-direction:row;gap:10px;margin-bottom:8px;font-size:17px;padding:6px 44px 6px 12px}.hmv .sm-new{font-size:18px;padding:8px 14px;border-radius:16px;margin-bottom:8px;gap:10px}.hmv .sm-new span,.hmv .sm-new b{font-size:27px}.hmv .sm-new.sea small{font-size:13px}.hmv .sm-quit{margin:14px auto 4px}
+@media(min-width:640px){.hmv .sm-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hmv .sm-tile,.hmv .sm-tile.inbox{min-height:118px;font-size:18px}.hmv .sm-tile span{font-size:44px}.hmv .sm-tile i{font-size:14px}.hmv .sm-tile.ask{min-height:60px}}
+@media(max-width:480px){.sm-back{font-size:26px;padding:6px 11px}}
 </style>
 </head>
 <body>
@@ -1445,7 +1454,7 @@ function simpleView(){
     if(sent.length)v+=`<h2 class="sm-h2">📤 Mes messages envoyés</h2>`+sent.slice(0,8).map(a=>{const H=heardBy(a);return`<button class="sm-msg sent" data-vplay="${a.id}"><span>▶️</span><b>Pour ${a.targets&&a.targets.length?a.targets.map(x=>esc(dn(x))).join(", "):"tout le monde"}</b><i>${quand(a.created_at)}${H.length?` · 👂 ${H.map(x=>esc(dn(x))).join(", ")} a écouté`:" · pas encore écouté"}</i></button>`}).join("");
   }
   document.body.classList.add("smode");
-  $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple">${seaBar(m)?"":head}${sosTop(m)}${seaBar(m)}${v}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
+  $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple${smView==="home"?" hmv":""}">${seaBar(m)?"":head}${sosTop(m)}${seaBar(m)}${smHm(v)}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
 }
 // ---------- Lot 11 : rubrique Messages (adultes) et Mes messages (Mellina)
 const MS14=14*864e5;
@@ -2083,6 +2092,7 @@ const HELP=[
 ["valider","✅","Valider (photos, récompenses, routines)","p","valider photo recompense routine verifier","Maison → ✅ À valider / Fait par les enfants",["Regarde la photo ou la demande","Touche ✓ ou ✗"],"do||"],
 ["espace","⚙️","Espace parents (vacances, routines, points)","p","reglage parametre vacances routines euros points donner","Tâches → ✏️ Gérer les tâches",["Vacances et jours sans école","Routines des enfants, euros, donner des points"],"taches||"],
 ["mellina","👧","La tablette de Mellina","p","tablette mellina simple","Sur sa tablette",["Grosses cases : Lever, École finie, Coucher","« Parler à… » pour un message vocal","📺 compte à rebours et 🙋 « J’ai besoin d’aide »"],""],
+["dictfix","🔍","Corriger la dictée de Mellina sur sa photo","p","corriger correction dictee photo cahier faute erreur mellina","Maison → ✏️ Dictée à corriger → 🔍 Corriger",["Elle envoie la photo de son cahier à la fin de la dictée","Touche les mots mal écrits","Elle reçoit les mots à regarder, et ils reviennent les jours suivants"],"do||"],
 ["ecriture","✏️","Écriture et dictée de Mellina","p","ecriture dictee orthographe phrase copier cahier ecole mellina voix","Tâches → ✏️ Gérer les tâches → ✏️ Écriture",["Ajoute tes phrases, une par ligne : elles passent en premier","🎤 : enregistre ta voix à la place de celle de la tablette","Réglages : nombre de phrases, niveau, coups d’œil, temps pour écrire","Sur sa tablette : case ✏️ J’écris"],"taches||[data-todo=ecr]"],
 ["reviser","📚","Réviser, contrôles, lecture","a","reviser revision devoirs bac brevet controle lecture lire livre planning culture","Maison → 📚 Révisions",["▶️ Je révise : le minuteur démarre (⏸️ pause possible)","⏹️ J’ai fini : écris en quelques mots ce que tu as travaillé","＋ J’ai un contrôle : l’appli te propose 20 min par jour avant","📖 Je lis : livre, page et minutes"],"do||[data-sec=rev]"],
 ["revparent","🔒","Créneaux de révision et jeu bloqué","p","reviser revision creneau bloquer jeu debloquer examen bac brevet alerte","Tâches → ✏️ Gérer les tâches → 📚 Révisions",["✏️ change un créneau, ＋ en ajoute un","Maison → 📚 Révisions : 🔓 débloquer le jeu pour aujourd’hui","Règles : bloquer ou non le jeu, alerte aux parents, points"],"taches||[data-todo=rvset]"],
@@ -2137,7 +2147,7 @@ function smNow(m){
   if(A.length)return`<button class="sm-nowc" data-smnow="asks" data-say="Maintenant : ${esc(A[0].task_name)}"><small>👉 Maintenant</small><span>${esc(A[0].icon||"👉")}</span><b>${esc(A[0].task_name)}</b></button>`;
   return"";
 }
-const SMEXPL="Touche la grosse case qui brille pour savoir quoi faire. Les cases Lever, École finie et Coucher, c’est tes routines : touche chaque image quand c’est fait. J’écris, c’est pour copier des phrases et faire une dictée. Darija, pour apprendre des mots. Je joue, c’est des jeux avec les mots et les nombres. Parler à, pour envoyer un message à Papa ou Maman. Et si tu as besoin d’aide, touche J’ai besoin d’aide.";
+const SMEXPL="Touche la grosse case qui brille pour savoir quoi faire. Les cases Lever, École finie et Coucher, c’est tes routines : touche chaque image quand c’est fait. J’écris, c’est pour copier des phrases et faire une dictée. La flèche revient en arrière, et la maison revient au menu. Darija, pour apprendre des mots. Je joue, c’est des jeux avec les mots et les nombres. Parler à, pour envoyer un message à Papa ou Maman. Et si tu as besoin d’aide, touche J’ai besoin d’aide.";
 // ---------- Lot 20 : photos, annulation, sorties prévues, bonus, noter à la place, tuiles
 // Photos de profil (gardées sur l'appareil)
 const PHA=(()=>{try{return JSON.parse(localStorage.getItem("fm_pha")||"{}")}catch(_){return{}}})(),PHQ=new Set();
@@ -2541,7 +2551,7 @@ function render(){
   let v="",app2="";
   if(tab==="do"){
     v+=installBox();
-    v+=rvValBox();
+    v+=rvValBox()+ecFixBox();
     v+=qdfBox(m);
     if(!D.famErr)v+=reminders(m);
     v+=approvals(m);
@@ -3310,7 +3320,7 @@ function ecNew(m,other){
   put(mix(mine),1);
   put(mix(bank.filter(p=>!old(p))),n);put(bank.slice().sort((a,b)=>old(a)-old(b)),n);put(mine,n);
   if(EC&&!EC.sent)(EC.pk||[]).forEach(k=>rmPhoto(k)); // photos jamais envoyées
-  EC={day:today(),step:"copy",ph:pick.map(p=>({b:p.b,au:p.au||null})),i:0,peeks:0,miss:{},pk:[]};ecPic={};ecStop();ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;ecSave();
+  EC={day:today(),step:"see",c:0,cs:0,cv:[],cd:false,fq:null,q:0,k:0,ph:pick.map(p=>({b:p.b,au:p.au||null})),i:0,peeks:0,miss:{},pk:[]};ecPic={};ecStop();ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;ecSave();
 }
 // --- Voix
 function ecVoice(){try{const V=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));return V.find(v=>/fr.FR/i.test(v.lang)&&v.localService)||V.find(v=>/fr.FR/i.test(v.lang))||V[0]||null}catch(_){return null}}
@@ -3362,39 +3372,129 @@ const ecStars=n=>"⭐".repeat(n)+"☆".repeat(Math.max(0,3-n));
 function ecTile(m){
   if(D.ecErr||EC_S().on===false)return"";
   if(seaLock(m))return seaMoon("✏️","J’écris");
-  const T=(D.ecss||[]).filter(s=>s.member===m&&s.day===today()),run=EC&&EC.day===today()&&EC.step!=="end"&&EC.step!=="copy";
+  const T=(D.ecss||[]).filter(s=>s.member===m&&s.day===today()),run=EC&&EC.day===today()&&EC.step!=="end"&&(EC.step!=="see"||EC.c||EC.cd);
   return`<button class="sm-tile ecr${T.length?" ok":""}" data-ec="open"><span>✏️</span>J’écris<i>${run?"▶️ Continuer":T.length?"✅ Fait "+"⭐".repeat(Math.max(...T.map(s=>s.stars))):`${EC_S().n} phrases`}</i></button>`;
 }
-function ecShow(p){ // phrase en écriture attachée, mots difficiles en couleur
-  const auto=!/\*/.test(p.b);let on=false;
-  return p.b.trim().replace(/\s+([?!:;])/g,"\u00a0$1").split(/ +/).map(w=>{const a=/\*/.test(w),c=ecTxt(w),h=auto?ecW(c).length>=6:a;return h?`<em>${esc(c)}</em>`:esc(c)}).join(" ");
+// --- Lot 33 : fins de mots à surveiller (s = début du mot, e = fin, p = ponctuation, o = choix du petit jeu)
+const EC_AUD=new Set("bus sept huit ours hier hiver cher enfer amer super ouest tennis maïs virus cactus".split(" "));
+function ecEnd(w,prev){
+  const m=/^(.*?)([\u00a0.,;:!?…«»"()]*)$/.exec(w),c=m[1],k=ecW(c).split("'").pop(),P=ecW(prev||"");let e="",o=null,t;
+  if(k.length<4||EC_SM.has(k)||EC_AUD.has(k))return null;
+  const pl=/^(ils|elles)$/.test(P)||(/[sxz]$/.test(P)&&P.length>3&&!EC_SM.has(P));
+  if(/ent$/.test(k)&&pl&&!/^(souvent|vraiment|rarement|doucement|lentement|seulement|comment|toujours)$/.test(k)){e="ent";o=["e","es","ent"]}
+  else if(t=/(ées|ée|és|é)$/.exec(k)){e=t[1];o=[e,"er","ez"]}
+  else if(/er$/.test(k)){e="er";o=["é","er","ez"]}
+  else if(/ez$/.test(k)){e="ez";o=["é","er","ez"]}
+  else if(/[^eè]es$/.test(k)){e="es";o=["e","es","ent"]}
+  else if(/[^é]e$/.test(k)){if(/^(un|une|le|la|mon|ma|ton|ta|son|sa|ce|cette|notre|votre|au|du)$/.test(P)||/^[ldjmst]'/.test(ecW(c))&&!/^[jmst]'/.test(ecW(c)))return null;e="e";o=["e","es","ent"]}
+  else if(/[stxd]$/.test(k)){e=k.slice(-1);o=e==="x"?["s","x",""]:e==="d"?["d","t","s"]:["s","t",""]}
+  else return null;
+  if(/^[A-ZÀ-Ü]/.test(c)&&prev||(/^(e|es|s|x)$/.test(e)&&(/^(en|de|sans|par|d')$/.test(P)||/^d'/.test(ecW(c)))))o=null; // « en fleur(s) » : les deux sont possibles
+  return{s:c.slice(0,-e.length),e,p:m[2],o};
+}
+const ecEm=(w,prev)=>{const f=ecEnd(w,prev);return f?`${esc(f.s)}<em>${esc(f.e)}</em>${esc(f.p)}`:esc(w)};
+// phrase en écriture attachée : fins de mots en rouge, mots difficiles surlignés
+function ecShow(p){const R=p.b.trim().replace(/\s+([?!:;])/g,"\u00a0$1").split(/ +/);return R.map((w,i)=>{const h=ecEm(ecTxt(w),i?ecTxt(R[i-1]):"");return/\*/.test(w)?`<u>${h}</u>`:h}).join(" ")}
+const ecEnds=p=>{const T=ecTok(p.b);return T.map((w,x)=>({w,x,f:ecEnd(w,T[x-1])})).filter(z=>z.f)};
+function ecFins(m){
+  const due=new Set(ecDue(m)),A=[],n={},q={};
+  EC.ph.forEach((p,i)=>{const st=p.b.trim().replace(/\s+([?!:;])/g,"\u00a0$1").split(/ +/);ecEnds(p).forEach(({w,x,f})=>{if(f.o)A.push({i,x,e:f.e,r:(due.has(ecW(w))?3:0)+(f.e==="ent"?2:0)+(/\*/.test(st[x]||"")?1:0)+Math.random()})})});
+  EC.fq=[];A.sort((a,b)=>b.r-a.r).forEach(a=>{if(EC.fq.length<4&&(n[a.i]||0)<2&&(q[a.e]||0)<2){n[a.i]=(n[a.i]||0)+1;q[a.e]=(q[a.e]||0)+1;EC.fq.push({i:a.i,x:a.x,no:[],ok:false})}});EC.q=0;
+}
+function ecAide(f,prev){
+  const P=ecW(prev||"");
+  if(f.e==="ent")return"Ils sont plusieurs à faire l’action.";
+  if(/[sx]$/.test(f.e)&&/^(les|des|mes|tes|ses|nos|vos|leurs|ces|aux|deux|trois|quatre|cinq|six|dix)$/.test(P))return`« ${P} » : il y en a plusieurs !`;
+  if(f.e.endsWith("s")&&P==="tu")return"Avec « tu », on met un s.";
+  if(f.e==="er"&&/^(peux|peut|veux|veut|voudrais|faut|dois|doit|vais|va|à|pour|de|viens)$/.test(P))return`Essaie avec « vendre » : « ${P} vendre ». Ça marche ? Alors c’est -er.`;
+  return"Relis bien toute la phrase, puis essaie encore.";
+}
+const EC_ST={see:1,copy:2,fins:3,ready:4,dict:4,corr:5};
+// petite consigne dite à voix haute à chaque étape
+function ecHint(){
+  ecStop();if(!EC)return;const s=EC.step,c=EC.c||0;
+  if(s==="see")ecSay("Voici tes phrases. Écoute et lis. N’écris pas encore.",.85);
+  else if(s==="copy")ecSay(EC.cs?"Vérifie la fin des mots dans ton cahier.":c?`Phrase ${c+1}. Écris-la une seule fois.`:"Regarde bien les fins de mots en rouge. Puis écris la phrase, une seule fois.",.85);
+  else if(s==="fins"&&EC.fq[EC.q])ecSay((EC.q?"":"Choisis la bonne fin. ")+ecTxt(EC.ph[EC.fq[EC.q].i].b),.8);
+  else if(s==="ready")ecSay("Tourne la page de ton cahier, et prends ton crayon.",.85);
+  else if(s==="corr")ecSay(EC.k?`Phrase ${EC.k+1}. Regarde bien.`:"Regarde ton cahier. Touche les mots où tu t’es trompée.",.85);
+}
+// ⬅️ : une étape en arrière, sans rien perdre
+function ecBack(){
+  const N=EC.ph.length;ecStop();ER.peek=0;
+  if(ER.ask){ER.ask=false;return}
+  if(EC.step==="copy"){if(EC.cs)EC.cs=0;else if(EC.c){EC.c--;EC.cs=1}else EC.step="see"}
+  else if(EC.step==="fins"){if(EC.q)EC.q--;else{EC.step="copy";EC.c=N-1;EC.cs=1}}
+  else if(EC.step==="ready"){if((EC.fq||[]).length){EC.step="fins";EC.q=EC.fq.length-1}else{EC.step="copy";EC.c=N-1;EC.cs=1}}
+  else if(EC.step==="dict"){ER.pause=true;EC.step="ready"}
+  else if(EC.step==="corr"){if(EC.k)EC.k--;else{EC.step="dict";EC.i=N-1;ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false}}
+  ecSave();
 }
 function ecView(m){
-  const bar=(t,c)=>`<div class="sm-bar"><button class="sm-back" data-ec="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
-  if(!EC||!EC.ph.length)return bar("✏️ J’écris")+`<p class="sm-h">Pas de phrase pour l’instant</p>`;
-  const N=EC.ph.length;
+  const N=EC?EC.ph.length:0,st=EC&&EC_ST[EC.step],bar=(t,c,b)=>`<div class="sm-bar"><button class="sm-back" data-ec="${b||"bk"}" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1></div>${st?`<div class="ec-stp"><b>Étape ${st} sur 5</b><span>${[1,2,3,4,5].map(k=>`<i class="${k<st?"d":k===st?"n":""}"></i>`).join("")}</span>${c?`<b>${c}</b>`:""}</div>`:""}`;
+  if(!EC||!N)return bar("✏️ J’écris","","home")+`<p class="sm-h">Pas de phrase pour l’instant</p>`;
   if(ER.ask)return bar("↩️ Recommencer ?")+`<div class="sm-bravo">Tu veux recommencer ?</div><button class="sm-send" data-ec="askno" style="padding:28px">▶️ Non, je continue</button><div class="ec-askb"><button data-ec="redo"><span>🎧</span>Refaire la dictée</button><button data-ec="redoall"><span>✏️</span>Tout recommencer</button></div>`;
-  const redo=`<button class="ec-redo" data-ec="ask">↩️ Recommencer</button>`;
-  if(EC.step==="copy")return bar("✏️ Je copie")+`<p class="ec-how">📓 Recopie dans ton cahier. Regarde bien les mots en couleur !</p>`+
-    EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecShow(p)}</div></div>`).join("")+
-    `<button class="sm-send" data-ec="ready">✅ J’ai fini de copier</button><button class="btn ghost" data-ec="other" style="margin-top:14px;font-size:18px">🎲 D’autres phrases</button>`;
-  if(EC.step==="ready")return bar("🎧 La dictée")+`<div class="sm-bravo">📓<br>Tourne la page<br><small>Prends ton crayon. Les phrases vont se cacher.</small></div><button class="sm-send" data-ec="start">▶️ Je suis prête</button><button class="btn ghost" data-ec="back" style="margin-top:14px;font-size:18px">👀 Revoir les phrases</button>`;
+  const redo=`<button class="ec-redo" data-ec="ask">↩️ Recommencer</button>`,row=(i,h)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${h}</div></div>`,ph=i=>`Phrase ${i+1} sur ${N}`;
+  if(EC.step==="see"){const R=[...new Set(ecDue(m).filter(w=>!EC_SM.has(w)))].slice(0,6),go=EC.cd||EC.c||EC.cs;
+    return bar("👀 Je découvre","","home")+`<p class="ec-how">🔊 Écoute et lis les phrases.<br>✋ N’écris pas encore !</p>`+EC.ph.map((p,i)=>row(i,ecShow(p))).join("")+
+    (R.length?`<p class="ec-how">🔁 Mots à revoir</p><div class="seyes ec-rv">${R.map(w=>`<span>${ecEm(w)}</span>`).join(" &nbsp; ")}</div>`:"")+
+    (EC.cd?`<button class="sm-send" data-ec="ready">➡️ Je retourne à la dictée</button>`:`<button class="sm-send" data-ec="cgo">${go?"➡️ Je continue ma copie":"✏️ Je commence à copier"}</button>`)+(go?"":`<button class="btn ghost" data-ec="other" style="margin-top:14px;font-size:18px">🎲 D’autres phrases</button>`)}
+  if(EC.step==="copy"){const c=Math.min(EC.c||0,N-1),p=EC.ph[c],E=ecEnds(p).map(z=>({...z,o:z.f.e==="e"?1:0})).sort((a,b)=>a.o-b.o).slice(0,4).sort((a,b)=>a.x-b.x);
+    if(!EC.cs)return bar("✏️ Je copie",ph(c))+row(c,ecShow(p))+`<div class="ec-do"><p><b>1</b> 👀 Regarde les fins de mots en <em>rouge</em></p><p><b>2</b> ✍️ Écris la phrase <strong>1 seule fois</strong></p></div><button class="sm-send" data-ec="cw">✅ C’est écrit</button>`;
+    return bar("🔍 Je vérifie",ph(c))+row(c,ecShow(p))+(E.length?`<p class="ec-how">Dans ton cahier, as-tu bien écrit ces fins ?<br>Touche chaque mot quand c’est bon.</p><div class="ec-chk">${E.map(({w,x})=>{const on=(EC.cv||[]).includes(x);return`<button data-ec="cv|${x}" aria-pressed="${on}"><span class="ec-f">${ecEm(w.replace(/[\u00a0.,;:!?…]+$/,""),ecTok(p.b)[x-1])}</span>${on?"✅":"⬜"}</button>`}).join("")}</div><p class="ec-how">Une erreur ? Corrige juste ce mot.</p>`:`<p class="ec-how">Relis ta phrase dans ton cahier.</p>`)+
+      `<button class="sm-send${E.every(z=>(EC.cv||[]).includes(z.x))?"":" soft"}" data-ec="cn">${c<N-1?"➡️ Phrase suivante":"🎉 J’ai fini de copier"}</button>`}
+  if(EC.step==="fins"){const Q=EC.fq[EC.q],p=EC.ph[Q.i],T=ecTok(p.b),f=ecEnd(T[Q.x],T[Q.x-1]);
+    return bar("🧩 Les fins de mots",`${EC.q+1} sur ${EC.fq.length}`)+row(Q.i,T.map((w,x)=>x===Q.x?`<u>${esc(f.s)}<em>${Q.ok?esc(f.e):"…"}</em>${esc(f.p)}</u>`:esc(w)).join(" "))+`<p class="ec-how">${Q.ok?"✅ Bravo !":Q.no.length?`💡 ${esc(ecAide(f,T[Q.x-1]))}`:"Quelle est la bonne fin ?"}</p><div class="mj-ch">${f.o.map((o,k)=>`<button data-ec="fa|${k}" class="${Q.ok&&o===f.e?"ok":Q.no.includes(k)?"no":""}"${Q.ok||Q.no.includes(k)?" disabled":""}>${o||"<small>rien</small>"}</button>`).join("")}</div>${Q.ok?`<button class="sm-send" data-ec="fn">${EC.q<EC.fq.length-1?"➡️ Mot suivant":"🎧 Je passe à la dictée"}</button>`:""}`}
+  if(EC.step==="ready")return bar("🎧 La dictée")+`<div class="ec-do"><p><b>1</b> 📓 Tourne la page de ton cahier</p><p><b>2</b> 👂 Écoute : chaque morceau est dit 2 fois</p><p><b>3</b> ✍️ Écris, et pense aux <em>fins de mots</em></p></div><button class="sm-send" data-ec="start">▶️ ${EC.i?`Je reprends à la phrase ${EC.i+1}`:"Je suis prête"}</button><button class="btn ghost" data-ec="back" style="margin-top:14px;font-size:18px">👀 Revoir les phrases</button>`;
   if(EC.step==="dict"){
     const s=ER.steps[ER.k]||{},left=Math.max(0,(+EC_S().peek||0)-EC.peeks),pk=ER.peek>Date.now(),last=EC.i>=N-1;
     const box=pk?`<div class="seyes">${ecShow(EC.ph[EC.i])}</div>`:ER.full?`<div class="ec-st say">🔊<b>Toute la phrase…</b></div>`:ER.fin?`<div class="ec-st">🎉<b>Phrase finie !</b></div>`:ER.pause?`<div class="ec-st">⏸️<b>En pause</b></div>`:s.wait&&!s.all?`<div class="ec-st">✍️<b>Écris…</b><u><i style="animation-duration:${ER.w1}ms;animation-delay:-${Math.min(ER.w1,Date.now()-ER.w0)}ms"></i></u></div>`:`<div class="ec-st say">🔊<b>Écoute…</b></div>`;
-    return bar("🎧 Dictée",`${EC.i+1}/${N}`)+box+
+    const how=pk?"👀 Regarde bien la fin des mots":ER.fin?last?"Relis ta phrase, puis touche le bouton vert":"Relis ta phrase, puis passe à la suivante":ER.pause?"Touche ▶️ quand tu es prête":s.re?"👂 Suis avec ton doigt et vérifie":s.all?"👂 Écoute, n’écris pas encore":s.wait?"✍️ Écris ce morceau, sans te presser":"👂 Écoute le morceau";
+    return bar("🎧 Dictée",ph(EC.i))+`<p class="ec-how">${how}</p>`+box+
      `<div class="ec-ctl">${ER.fin||pk?"":`<button data-ec="${ER.pause?"play":"pause"}"><span>${ER.pause?"▶️":"⏸️"}</span>${ER.pause?(ER.steps.length?"Continuer":"Commencer"):"Pause"}</button>`}${pk||!ER.steps.length?"":`<button data-ec="again"><span>🔁</span>Le morceau</button>`}${pk?"":`<button data-ec="full"><span>🔊</span>Toute la phrase</button>`}${ER.fin||pk||!ER.steps.length?"":`<button data-ec="skip"><span>⏩</span>J’ai écrit, la suite</button>`}${pk?"":`<button data-ec="peek"${left?"":" disabled"}><span>👀</span>Voir 4 secondes<small>${left?`encore ${left}`:"fini"}</small></button>`}</div>
      <div class="ec-nav"><button class="btn ghost" data-ec="prev"${EC.i?"":" disabled"}>⬅️ Phrase d’avant</button>${last?"":`<button class="btn${ER.fin?"":" ghost"}" data-ec="next">Phrase suivante ➡️</button>`}</div>${last?`<button class="sm-send${ER.fin?"":" soft"}" data-ec="check">✅ J’ai fini la dictée</button>`:""}${redo}`;
   }
-  if(EC.step==="corr")return bar("🔍 Je corrige")+`<p class="ec-how">Compare avec ton cahier. Touche les mots où tu t’es trompée.</p>`+
-    EC.ph.map((p,i)=>`<div class="ec-row"><button class="ec-ear" data-ec="say|${i}" aria-label="Écouter la phrase ${i+1}">🔊</button><div class="seyes">${ecTok(p.b).map((w,x)=>`<button data-ec="w|${i}|${x}" aria-pressed="${(EC.miss[i]||[]).includes(x)}">${esc(w)}</button>`).join(" ")}</div></div>`).join("")+`<button class="sm-send" data-ec="done">✅ J’ai tout vérifié</button>`+redo;
+  if(EC.step==="corr"){const k=Math.min(EC.k||0,N-1),T=ecTok(EC.ph[k].b),M=(EC.miss[k]||[]).slice().sort((a,b)=>a-b);
+    return bar("🔍 Je corrige",ph(k))+`<p class="ec-how">Compare avec ton cahier, mot par mot.<br>Touche les mots où tu t’es trompée.</p>`+row(k,T.map((w,x)=>`<button data-ec="w|${k}|${x}" aria-pressed="${M.includes(x)}">${ecEm(w,T[x-1])}</button>`).join(" "))+
+      (M.length?`<p class="ec-how">✍️ Réécris ${M.length>1?"ces mots":"ce mot"} <strong>1 fois</strong></p><div class="seyes ec-rv">${M.map(x=>`<span>${ecEm(T[x].replace(/[\u00a0.,;:!?…]+$/,""),T[x-1])}</span>`).join(" &nbsp; ")}</div>`:"")+
+      (k<N-1?`<button class="sm-send" data-ec="kn">${M.length?"➡️ C’est réécrit, phrase suivante":"➡️ Tout est juste, phrase suivante"}</button>`:`<button class="sm-send" data-ec="done">✅ J’ai tout vérifié</button>`)+redo}
   const bad=[...new Set(EC.bad||[])];
-  return bar("✏️ Bravo !")+`<div class="sm-bravo">${"⭐".repeat(EC.stars||1)}<br>Bravo ${esc(m)} !<br><small>${bad.length?"Tu vas revoir ces mots un autre jour":"Zéro faute, magnifique !"}</small></div>${bad.length?`<div class="seyes">${bad.map(w=>`<em>${esc(w)}</em>`).join(" &nbsp; ")}</div>`:""}`+
-    stBox(EC,m,"dictee")+(EC.sent?`<p class="sm-h">📩 Papa et Maman sont prévenus !</p>`:`<p class="ec-how">📷 Prends ton cahier en photo</p>${(EC.pk||[]).length?`<div class="ec-phs">${EC.pk.map((k,i)=>`<div>${ecPic[k]?`<img src="${ecPic[k]}" alt="Photo ${i+1} du cahier">`:`<img data-photo="${esc(k)}" alt="Photo ${i+1} du cahier">`}<button data-ec="phx|${i}" aria-label="Enlever la photo ${i+1}">✖️</button></div>`).join("")}</div>`:""}${(EC.pk||[]).length<6?`<button class="btn ghost" data-ec="photo" style="font-size:22px;padding:16px;margin-top:8px;width:100%"${ecUp?" disabled":""}>${ecUp?"⏳ Un instant…":(EC.pk||[]).length?"📷 Encore une photo":"📷 Photo de mon cahier"}</button>`:""}<button class="sm-send${(EC.pk||[]).length?"":" soft"}" data-ec="send"${ecUp?" disabled":""}>📩 Envoyer à Papa et Maman</button>`)+
+  return bar("✏️ Bravo !","","home")+`<div class="sm-bravo">${"⭐".repeat(EC.stars||1)}<br>Bravo ${esc(m)} !<br><small>${bad.length?"Tu vas revoir ces mots un autre jour":"Zéro faute, magnifique !"}</small></div>${bad.length?`<div class="seyes ec-rv">${bad.map(w=>`<span>${ecEm(w)}</span>`).join(" &nbsp; ")}</div>`:""}`+
+    stBox(EC,m,"dictee")+(EC.sent?`<p class="sm-h">📩 C’est envoyé ! Papa ou Maman vont corriger.</p>`:`<p class="ec-how">📷 Prends ta dictée en photo : Papa ou Maman vont la corriger</p>${(EC.pk||[]).length?`<div class="ec-phs">${EC.pk.map((k,i)=>`<div>${ecPic[k]?`<img src="${ecPic[k]}" alt="Photo ${i+1} du cahier">`:`<img data-photo="${esc(k)}" alt="Photo ${i+1} du cahier">`}<button data-ec="phx|${i}" aria-label="Enlever la photo ${i+1}">✖️</button></div>`).join("")}</div>`:""}${(EC.pk||[]).length<6?`<button class="btn ghost" data-ec="photo" style="font-size:22px;padding:16px;margin-top:8px;width:100%"${ecUp?" disabled":""}>${ecUp?"⏳ Un instant…":(EC.pk||[]).length?"📷 Encore une photo":"📷 Photo de mon cahier"}</button>`:""}<button class="sm-send${(EC.pk||[]).length?"":" soft"}" data-ec="send"${ecUp?" disabled":""}>📩 Envoyer à Papa et Maman</button>`)+
     `<button class="btn ghost" data-ec="new" style="margin-top:14px;font-size:18px">🔁 Encore des phrases</button>`;
 }
+// --- Correction par un parent, à partir de la photo
+function ecPics(s){
+  const t0=+new Date(s.created_at)-6e4,nx=(D.ecss||[]).filter(x=>x.member===s.member&&+new Date(x.created_at)>+new Date(s.created_at)).map(x=>+new Date(x.created_at)),t1=nx.length?Math.min(...nx):Infinity;
+  return[...new Set((D.alerts||[]).filter(a=>a.author===s.member&&+new Date(a.created_at)>=t0&&+new Date(a.created_at)<t1).flatMap(alKeys).filter(k=>/^ecriture-/.test(k)))];
+}
+function ecFixBox(){
+  if(!me.is_parent||D.ecErr)return"";const L=(D.ecss||[]).filter(s=>!s.checked_at&&Date.now()-new Date(s.created_at)<5*864e5&&ecPics(s).length);
+  return L.length?`<div class="box rvval"><b>✏️ Dictée à corriger</b>${L.map(s=>`<div class="rvv"><div><b>${nm(s.member)}</b> · ${quand(s.created_at)} · ${ecStars(s.stars)}</div><button type="button" class="btn sm" data-ec="fix|${s.id}">🔍 Corriger</button></div>`).join("")}</div>`:"";
+}
+function ecFix(s){
+  const K=ecPics(s),I=s.items||[],S=new Set(),o=document.createElement("div");o.className="hov pop";let note="",busyF=false;
+  I.forEach((it,i)=>{const M=new Set((it.miss||[]).map(ecW));ecTok(it.t).forEach((w,x)=>{if(M.has(ecW(w)))S.add(i+"|"+x)})});
+  const draw=()=>{const p=o.querySelector(".hpanel"),y=p?p.scrollTop:0;o.innerHTML=`<div class="hpanel"><div class="line"><b style="font-size:19px;flex:1">🔍 Dictée de ${nm(s.member)}</b><button type="button" class="btn ghost sm" data-f="x" aria-label="Fermer">✕</button></div>${K.map((k,i)=>`<img data-photo="${esc(k)}"${PH[k]?` src="${PH[k]}"`:""} alt="Photo ${i+1} du cahier" style="width:100%;border-radius:12px;margin:6px 0">`).join("")||`<p class="mute">Pas de photo pour cette dictée.</p>`}<p class="mute">Touche les mots mal écrits. Ceux qu’elle a trouvés sont déjà marqués.</p>${I.map((it,i)=>{const T=ecTok(it.t);return`<div class="seyes" style="margin-bottom:8px;font-size:25px">${T.map((w,x)=>`<button type="button" data-f="w|${i}|${x}" aria-pressed="${S.has(i+"|"+x)}">${esc(w)}</button>`).join(" ")}</div>`}).join("")}<input class="inp" data-f="note" maxlength="150" placeholder="Un petit mot pour elle (facultatif)" value="${esc(note)}"><button type="button" class="btn" data-f="ok" style="width:100%;margin-top:8px"${busyF?" disabled":""}>📩 ${S.size?`Envoyer la correction (${S.size} mot${S.size>1?"s":""})`:"Zéro faute, lui dire bravo"}</button></div>`;const q=o.querySelector(".hpanel");if(q)q.scrollTop=y;fillPhotos()};
+  o.oninput=e=>{if(e.target.dataset.f==="note")note=e.target.value};
+  o.onclick=async e=>{e.stopPropagation();const b=e.target.closest("[data-f]");if(!b||busyF)return;const [c,i,x]=b.dataset.f.split("|");
+    if(c==="x")o.remove();
+    else if(c==="w"){const k=i+"|"+x;S.has(k)?S.delete(k):S.add(k);draw()}
+    else if(c==="ok"){busyF=true;draw();try{
+      const fin=[],mot=[],items=I.map((it,a)=>{const T=ecTok(it.t),M=[...new Set(T.map((w,z)=>S.has(a+"|"+z)?ecW(w):"").filter(Boolean))];T.forEach((w,z)=>{if(S.has(a+"|"+z))(ecEnd(w,T[z-1])?fin:mot).push(ecW(w))});return{...it,miss:M}}),u=L=>[...new Set(L)].slice(0,8).join(", ");
+      await db(sb.from("ecr_sess").update({items,checked_by:me.member,checked_at:now()}).eq("id",s.id));
+      await db(sb.from("alerts").insert({author:me.member,targets:[s.member],kind:"msg",body:`🔍 J’ai corrigé ta dictée. ${S.size?[fin.length?`Regarde bien la fin de : ${u(fin)}.`:"",mot.length?`À revoir : ${u(mot)}.`:""].filter(Boolean).join(" "):"Zéro faute, bravo ! 🎉"}${note.trim()?" "+note.trim():""}`}));
+      o.remove();toast("📩 Correction envoyée");load()}catch(_){busyF=false;draw()}}};
+  document.body.appendChild(o);draw();
+}
+// 🏠 à côté de ⬅️ quand ⬅️ ne mène pas au menu
+const smHm=v=>v.replace(/<button class="sm-back" data-[a-z]+="([^"]*)" aria-label="Retour">⬅️<\/button>/,(a,x)=>x==="home"?a:a+`<button class="sm-back" data-smhome="1" aria-label="Menu">🏠</button>`);
+document.addEventListener("click",e=>{
+  if(!me||!e.target.closest||!e.target.closest("[data-smhome]"))return;
+  ecStop();dyHush();pnHalt();PN=null;if(smView==="ecr"){ER.ask=false;ER.peek=0;ER.pause=true;ecSave()}if(MJ)MJ.ask=false;if(SE&&SE.ph!=="new")seaSave(true);ecAwake(false);smView="home";render();window.scrollTo(0,0);
+});
 async function ecDone(m){
-  const items=EC.ph.map((p,i)=>{const T=ecTok(p.b);return{t:ecTxt(p.b),miss:[...new Set((EC.miss[i]||[]).map(x=>ecW(T[x])).filter(Boolean))]}}),bad=items.flatMap(x=>x.miss),tot=items.reduce((a,x)=>a+ecTok(x.t).length,0);
+  const items=EC.ph.map((p,i)=>{const T=ecTok(p.b);return{t:ecTxt(p.b),miss:[...new Set((EC.miss[i]||[]).map(x=>ecW(T[x])).filter(Boolean))],fin:(EC.fq||[]).filter(q=>q.i===i&&q.no.length).map(q=>ecW(T[q.x]))}}),bad=items.flatMap(x=>x.miss),tot=items.reduce((a,x)=>a+ecTok(x.t).length,0);
   const stars=bad.length<=1?3:bad.length<=Math.ceil(tot*.2)?2:1;
   await db(sb.from("ecr_sess").insert({member:m,day:today(),items,stars,peeks:EC.peeks}));
   EC.bad=bad;EC.stars=stars;EC.step="end";ecSave();ecAwake(false);render();window.scrollTo(0,0);ecSay(stars===3?`Bravo ${m} ! Trois étoiles !`:`Bravo ${m}, tu as bien travaillé !`,.9);load();
@@ -3409,26 +3509,35 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest&&e.target.closest("[data-ec]");if(!b||!me||b.disabled)return;
   const [c,x,y]=b.dataset.ec.split("|"),m=me.member,top=()=>{render();window.scrollTo(0,0)};
   try{
-    if(c==="open"){if(!EC||EC.day!==today()||EC.step==="end")ecNew(m);smView="ecr";ER.ask=false;ER.pause=true;if(!EC.ph[EC.i])EC.i=0;top();if(EC.step==="copy"){ecStop();ecSay("Recopie les phrases dans ton cahier. Regarde bien les mots en couleur.",.85)}}
+    if(c==="open"){if(!EC||EC.day!==today()||EC.step==="end")ecNew(m);smView="ecr";ER.ask=false;ER.pause=true;if(!EC.ph[EC.i])EC.i=0;if(EC.step==="fins"&&!EC.fq)EC.step="see";top();ecHint()}
+    else if(c==="bk"){ecBack();top();if(EC.step!=="dict")ecHint()}
+    else if(c==="cgo"){EC.step="copy";ecSave();top();ecHint()}
+    else if(c==="cw"){EC.cs=1;EC.cv=[];ecSave();top();ecHint()}
+    else if(c==="cv"){const L=EC.cv=EC.cv||[],k=L.indexOf(+x);k<0?L.push(+x):L.splice(k,1);ecSave();render()}
+    else if(c==="cn"){EC.cs=0;EC.cv=[];if((EC.c||0)<EC.ph.length-1)EC.c=(EC.c||0)+1;else{EC.cd=true;if(!EC.fq)ecFins(m);EC.step=EC.fq.length?"fins":"ready"}ecSave();top();ecHint()}
+    else if(c==="fa"){const Q=EC.fq[EC.q],T=ecTok(EC.ph[Q.i].b),f=ecEnd(T[Q.x],T[Q.x-1]);if(f.o[+x]===f.e){Q.ok=true;ecSave();render();ecStop();ecSay("Bravo !",.9)}else{Q.no.push(+x);ecSave();render();ecStop();ecSay(ecAide(f,T[Q.x-1]),.85)}}
+    else if(c==="fn"){if(EC.q<EC.fq.length-1)EC.q++;else EC.step="ready";ecSave();top();ecHint()}
+    else if(c==="kn"){EC.k=(EC.k||0)+1;ecSave();top();ecHint()}
+    else if(c==="fix"){const s=(D.ecss||[]).find(z=>String(z.id)===x);if(s)ecFix(s)}
     else if(c==="home"){ecStop();ER.ask=false;ER.pause=true;ecAwake(false);smView="home";top()}
     else if(c==="say"){ecStop();const p=EC.ph[+x];p.au?ecAudio(p.au,ecTxt(p.b)):ecSay(ecTxt(p.b),.7)}
-    else if(c==="other"||c==="new"){ecNew(m,true);top()}
-    else if(c==="ready"){ecStop();EC.step="ready";ecSave();top();ecSay("Tourne la page de ton cahier, et prends ton crayon.",.85)}
-    else if(c==="back"){ecStop();EC.step="copy";ecSave();top()}
-    else if(c==="start"){EC.step="dict";ecAwake(true);window.scrollTo(0,0);ecPhrase(0)}
+    else if(c==="other"||c==="new"){ecNew(m,true);top();ecHint()}
+    else if(c==="ready"){ecStop();EC.step="ready";ecSave();top();ecHint()}
+    else if(c==="back"){ecStop();EC.step="see";ecSave();top()}
+    else if(c==="start"){EC.step="dict";ecAwake(true);window.scrollTo(0,0);ER.steps.length?ecGo(ER.fin?0:ER.k):ecPhrase(EC.i||0)}
     else if(c==="pause")ecPause();
     else if(c==="play"){ecAwake(true);ER.steps.length?ecGo(ER.k):ecPhrase(EC.i)}
     else if(c==="again"){const S=ER.steps,s=S[ER.k];let k=!s||s.re?S.findIndex(z=>z.re):s.g!==undefined?S.findIndex(z=>z.g===s.g):0;ecGo(Math.max(0,k))}
     else if(c==="full")ecFull();
     else if(c==="ask"){ER.askRun=EC.step==="dict"&&!ER.pause&&!ER.fin;ecStop();ER.peek=0;if(ER.askRun)ER.pause=true;ER.ask=true;top();ecSay("Tu veux recommencer ? Si tu as touché sans faire exprès, appuie sur le gros bouton vert.",.85)}
     else if(c==="askno"){ER.ask=false;ecStop();window.scrollTo(0,0);ER.askRun&&ER.steps.length?ecGo(ER.k):render()}
-    else if(c==="redo"||c==="redoall"){ER.ask=false;ecStop();EC.miss={};EC.peeks=0;EC.i=0;ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;EC.step=c==="redo"?"dict":"copy";ecSave();top();if(c==="redo"){ecAwake(true);ecPhrase(0)}}
+    else if(c==="redo"||c==="redoall"){ER.ask=false;ecStop();EC.miss={};EC.peeks=0;EC.i=0;ER.steps=[];ER.k=0;ER.pause=true;ER.fin=false;EC.k=0;if(c==="redoall"){EC.c=0;EC.cs=0;EC.cv=[];EC.cd=false;EC.fq=null}EC.step=c==="redo"?"dict":"see";ecSave();top();if(c==="redo"){ecAwake(true);ecPhrase(0)}}
     else if(c==="skip"){const S=ER.steps,s=S[ER.k]||{},g=s.g===undefined?-1:s.g;let k=s.re?S.length:S.findIndex(z=>z.g>g);if(k<0)k=S.findIndex(z=>z.re);ecGo(k<0?S.length:k)}
     else if(c==="peek"){const run=!ER.pause&&!ER.fin;if(EC.peeks>=(+EC_S().peek||0))return;ecStop();EC.peeks++;ecSave();ER.peek=Date.now()+4000;render();const i=EC.i;setTimeout(()=>{ER.peek=0;if(run&&EC&&EC.step==="dict"&&EC.i===i&&!ER.pause)ecGo(ER.k);else ecDraw()},4050)}
     else if(c==="prev"&&EC.i>0){ER.peek=0;ecPhrase(EC.i-1)}
     else if(c==="next"&&EC.i<EC.ph.length-1){ER.peek=0;ecPhrase(EC.i+1)}
-    else if(c==="check"){ecStop();ER.peek=0;ER.pause=true;EC.step="corr";ecSave();top();ecSay("Compare avec ton cahier. Touche les mots où tu t’es trompée.",.85)}
-    else if(c==="w"){const L=EC.miss[x]=EC.miss[x]||[],k=L.indexOf(+y);k<0?L.push(+y):L.splice(k,1);ecSave();b.setAttribute("aria-pressed",String(k<0))}
+    else if(c==="check"){ecStop();ER.peek=0;ER.pause=true;EC.step="corr";EC.k=0;ecSave();top();ecHint()}
+    else if(c==="w"){const L=EC.miss[x]=EC.miss[x]||[],k=L.indexOf(+y);k<0?L.push(+y):L.splice(k,1);ecSave();render()}
     else if(c==="done"){b.disabled=true;try{await ecDone(m)}finally{b.disabled=false}}
     else if(c==="photo"){const i=document.createElement("input"),E0=EC;i.type="file";i.accept="image/*";i.capture="environment";i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;ecUp=true;ecDraw();
       try{const bl=await shrink(f),k=`ecriture-${norm(m).replace(/[^a-z0-9]/g,"")}-${Date.now()}.jpg`,up=await sb.storage.from("preuves").upload(k,bl,{contentType:"image/jpeg"});if(up.error)throw up.error;if(EC===E0){EC.pk=[...(EC.pk||[]),k];ecPic[k]=URL.createObjectURL(bl);ecSave()}else rmPhoto(k)}catch(_){toast("Photo non enregistrée, réessaie",5000)}finally{ecUp=false;ecDraw()}};i.click()}
@@ -3447,7 +3556,7 @@ function ecPanel(){
   return`<form id="fecadd"><label class="mute">Ajouter des phrases (une par ligne, vérifie l’orthographe)<textarea class="inp" id="ectx" rows="3" placeholder="Ex. : Papa, est-ce que je peux sortir ?"></textarea></label><button class="btn" style="width:100%">＋ Ajouter</button></form>
   <p class="mute" style="margin:8px 0 2px">Tes phrases passent en premier, puis l’appli complète avec les siennes.</p>
   ${P.map(p=>`<div class="row"><div class="t"><b>${esc(ecTxt(p.body))}</b><span class="mute">${p.audio?"🎤 voix enregistrée":"🔊 voix de la tablette"}</span></div><button type="button" class="btn ghost sm" data-ec="psay|${p.id}" aria-label="Écouter">🔊</button><button type="button" class="btn ghost sm" data-ec="prec|${p.id}" aria-label="Enregistrer ma voix">🎤</button><button type="button" class="btn ghost sm" data-ec="pdel|${p.id}" aria-label="Supprimer">🗑️</button></div>`).join("")||`<p class="mute">Aucune phrase à toi pour l’instant.</p>`}
-  <h3>📊 Dernières séances</h3>${L.slice(0,6).map(s=>{const b=(s.items||[]).flatMap(i=>i.miss||[]);return`<div class="mute pmv">${quand(s.created_at)} · ${ecStars(s.stars)} · ${(s.items||[]).length} phrases${s.peeks?` · 👀 ${s.peeks}`:""}${b.length?` · raté : ${esc([...new Set(b)].join(", "))}`:" · zéro faute"}</div>`}).join("")||`<p class="mute">Pas encore de séance.</p>`}${due.length?`<p class="mute">🔁 Mots à revoir : <b>${esc(due.slice(0,15).join(", "))}</b></p>`:""}
+  <h3>📊 Dernières séances</h3>${L.slice(0,6).map(s=>{const b=(s.items||[]).flatMap(i=>i.miss||[]),fi=[...new Set((s.items||[]).flatMap(i=>i.fin||[]))];return`<div class="mute pmv">${quand(s.created_at)} · ${ecStars(s.stars)} · ${(s.items||[]).length} phrases${s.peeks?` · 👀 ${s.peeks}`:""}${b.length?` · raté : ${esc([...new Set(b)].join(", "))}`:" · zéro faute"}${fi.length?` · fins à revoir : ${esc(fi.join(", "))}`:""}${s.checked_at?` · ✅ corrigée par ${nm(s.checked_by)}`:""} <button type="button" class="btn ghost sm" data-ec="fix|${s.id}">🔍 ${s.checked_at?"Revoir":"Corriger"}</button></div>`}).join("")||`<p class="mute">Pas encore de séance.</p>`}${due.length?`<p class="mute">🔁 Mots à revoir : <b>${esc(due.slice(0,15).join(", "))}</b></p>`:""}
   <form id="fecset"><h3>⚙️ Réglages</h3><label class="gchk"><input type="checkbox" id="econ"${S.on!==false?" checked":""}> Afficher « ✏️ J’écris » sur sa tablette</label><div class="line"><label class="mute" style="flex:1">Phrases${sel("ecn",S.n,[[2,2],[3,3],[4,4],[5,5],[6,6]])}</label><label class="mute" style="flex:1">Niveau${sel("eclv",S.lv,[[1,"1 · courtes"],[2,"2 · moyennes"],[3,"3 · longues"]])}</label></div><div class="line"><label class="mute" style="flex:1">👀 Coups d’œil${sel("ecpk",S.peek,[0,1,2,3,5,10].map(k=>[k,k]))}</label><label class="mute" style="flex:1">Temps pour écrire${sel("ecpc",S.pace,[[1.5,"🐢 long"],[1,"normal"],[.65,"🐇 court"]])}</label></div><button class="btn" style="width:100%">Enregistrer</button></form>`;
 }
 document.addEventListener("submit",async e=>{
@@ -3508,7 +3617,7 @@ function dyQuiz(m){
 }
 const dyAsk=()=>{const q=DY.q[DY.i];if(q&&q.t==="img")dyPlay(dyW(q.id));else if(q){dyHush();const w=dyW(q.id);if(isSimple(DY.m)&&w)speak(`Comment on dit : ${w.fr} ?`)}};
 function dyView(m){
-  const simple=isSimple(m),bar=(t,c)=>`<div class="sm-bar"><button class="sm-back" data-dy="home" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
+  const simple=isSimple(m),bar=(t,c)=>`<div class="sm-bar"><button class="sm-back" data-dy="${simple&&DY&&DY.w.length&&(DY.step==="quiz"||DY.step==="learn"&&DY.i)?"bk":"home"}" aria-label="Retour">⬅️</button><h1 class="sm-h">${t}</h1>${c?`<span class="sm-cnt">${c}</span>`:""}</div>`;
   if(!DY||DY.m!==m||!DY.w.length)return bar("🇲🇦 Darija")+`<div class="sm-bravo">🎤<br><small>Papa ou Maman doivent d’abord enregistrer des mots.</small></div>`;
   if(DY.step==="learn"){const w=dyW(DY.w[DY.i]);if(!w)return bar("🇲🇦 Darija");
     return bar("🇲🇦 J’apprends",`${DY.i+1}/${DY.w.length}`)+`<div class="dy-card"><span>${esc(w.icon)}</span><b>${esc(w.word)}</b><i>${esc(w.fr)}</i></div><p class="ec-how">Écoute, puis répète tout haut !</p><div class="ec-ctl"><button data-dy="play|${w.id}"><span>🔊</span>Réécouter</button><button data-dy="slow|${w.id}"><span>🐢</span>Doucement</button></div><div class="ec-nav"><button class="btn ghost" data-dy="prev"${DY.i?"":" disabled"}>⬅️ Avant</button><button class="btn" data-dy="next">${DY.i<DY.w.length-1?"Je l’ai dit ➡️":"🎮 Je joue !"}</button></div>`}
@@ -3585,6 +3694,7 @@ document.addEventListener("click",async e=>{
   try{
     if(c==="open"){if(typeof ecStop==="function")ecStop();if(!DY||DY.m!==m||DY.step==="end"||!DY.w.length)dyNew(m);DY.on=true;if(isSimple(m))smView="dar";top();DY.step==="learn"?cur():dyAsk()}
     else if(c==="home"){dyHush();if(DY)DY.on=false;if(isSimple(m))smView="home";top()}
+    else if(c==="bk"){dyHush();if(DY.i>0)DY.i--;else if(DY.step==="quiz"){DY.step="learn";DY.i=DY.w.length-1}top()}
     else if(c==="play")dyPlay(dyW(x));
     else if(c==="slow")dyPlay(dyW(x),.7);
     else if(c==="prev"&&DY.i>0){DY.i--;top();cur()}
@@ -3975,7 +4085,7 @@ function seaGame(m,k){ // d'abord les jeux pas encore faits aujourd'hui, puis le
 }
 function seaOpen(m){
   const p=seaCur(SE);if(!p)return;ecStop();dyHush();ecAwake(true);seaT=Date.now();
-  if(p.a==="dictee"){if(!EC||EC.day!==today()||(EC.step==="end"&&!p.s))ecNew(m);smView="ecr";ER.ask=false;ER.pause=true;if(!EC.ph[EC.i])EC.i=0;if(EC.step==="copy")ecSay("Recopie les phrases dans ton cahier. Regarde bien les mots en couleur.",.85)}
+  if(p.a==="dictee"){if(!EC||EC.day!==today()||(EC.step==="end"&&!p.s))ecNew(m);smView="ecr";ER.ask=false;ER.pause=true;if(!EC.ph[EC.i])EC.i=0;if(EC.step==="fins"&&!EC.fq)EC.step="see";ecHint()}
   else if(p.a==="calcul"||p.a==="francais"){const k=seaKind(m),ln=k==="ma"&&!muToday(m)&&!(MJ&&MJ.m===m&&MJ.step==="q"&&mjG(MJ.g)[3]===k)?muNext(m):null;
     if(ln!==null||(k==="ma"&&MU&&MU.m===m&&!MU.end)){if(!(MU&&MU.m===m&&!MU.end))muStart(m,ln);smView="mul";muSay();render();window.scrollTo(0,0);return}
     if(!(MJ&&MJ.m===m&&MJ.step==="q"&&mjG(MJ.g)[3]===k))mjNew(m,seaGame(m,k));MJ.ask=false;MJ.msg="";mjView="play";smView="mj";if(MJ.Q)mjSay(MJ.Q.say)}
@@ -4156,7 +4266,7 @@ function muView(m){
   const L=MU_L[MU.l];
   if(MU.end)return bar("✖️ Bravo !","","list")+`<div class="sm-bravo">${"⭐".repeat(MU.stars)}<br>Bravo ${esc(m)} !<br><small>Leçon ${MU.l+1} finie : ${L.t}</small></div>${stBox(MU,m,"mult")}${seaKind(m)?(seaCan(seaCur(SE))?"":`<button class="sm-send" data-sea="game">➡️ Je m’entraîne</button>`):`<button class="sm-send" data-mj="go|pack">🎁 Je m’entraîne</button>${MU.l<MU_L.length-1?`<button class="btn ghost" data-mu="go|${MU.l+1}" style="margin-top:12px;font-size:18px">Leçon suivante ➡️</button>`:""}`}`;
   const S=L.s[MU.s];
-  return bar(`${L.ic} ${L.t}`,`${MU.s+1}/${L.s.length}`,"list")+(S.p?muP(...S.p):S.g?muG(...S.g):S.tb?muT(S.tb):"")+(S.eq?`<div class="mj-q big">${MU.ok&&S.a?S.eq.replace("?",S.a):S.eq}</div>`:"")+`<p class="ec-how">${esc(S.x)} <button class="mj-ear" data-mu="say" aria-label="Écouter">🔊</button></p>`+
+  return bar(`${L.ic} ${L.t}`,`${MU.s+1}/${L.s.length}`,MU.s?"prev":"list")+(S.p?muP(...S.p):S.g?muG(...S.g):S.tb?muT(S.tb):"")+(S.eq?`<div class="mj-q big">${MU.ok&&S.a?S.eq.replace("?",S.a):S.eq}</div>`:"")+`<p class="ec-how">${esc(S.x)} <button class="mj-ear" data-mu="say" aria-label="Écouter">🔊</button></p>`+
     (S.o?`<div class="mj-ch">${S.o.map(o=>`<button data-mu="a|${esc(o)}" class="${MU.ok&&o===S.a?"ok":MU.no.includes(o)?"no":""}"${MU.ok||MU.no.includes(o)?" disabled":""}>${esc(o)}</button>`).join("")}</div>${MU.no.length&&!MU.ok?`<p class="ec-how">Compte sur l’image, puis essaie encore 😊</p>`:""}`:"")+
     `<div class="ec-nav">${MU.s?`<button class="btn ghost" data-mu="prev">⬅️ Avant</button>`:""}${!S.o||MU.ok?`<button class="btn" data-mu="next">${MU.s<L.s.length-1?"➡️ Suite":"🎉 J’ai compris !"}</button>`:""}</div>`;
 }
@@ -4193,7 +4303,7 @@ const mjKeys=()=>`<div class="mj-key">${[1,2,3,4,5,6,7,8,9,"del",0,"ok"].map(k=>
 const sosMine=m=>(D.aid||[]).filter(a=>a.from_member===m&&a.status!=="end").sort((a,b)=>b.id-a.id)[0];
 let sosBack="home",sosSaid=null;
 const SOS_V=["pn","ecr","dar","mj","lire","mul","sea"];
-function sosCtx(){const v=smView==="sos"?sosBack:smView;return v==="ecr"?"Dictée"+(EC?` · ${{copy:"elle copie",ready:"elle commence",dict:"en pleine dictée",corr:"correction",end:"terminée"}[EC.step]||""}`:""):v==="mj"&&MJ&&MJ.Q&&mjView==="play"?`${mjName(MJ.g)}${MJ.Q.q?` · ${String(MJ.Q.q).slice(0,90)}`:""}`:v==="pn"?"Piano":v==="mul"?"Leçon de multiplications":v==="dar"?"Darija":v==="lire"?"Lecture":"Devoirs ou autre"}
+function sosCtx(){const v=smView==="sos"?sosBack:smView;return v==="ecr"?"Dictée"+(EC?` · ${{see:"elle découvre",copy:"elle copie",fins:"fins de mots",ready:"elle commence",dict:"en pleine dictée",corr:"correction",end:"terminée"}[EC.step]||""}`:""):v==="mj"&&MJ&&MJ.Q&&mjView==="play"?`${mjName(MJ.g)}${MJ.Q.q?` · ${String(MJ.Q.q).slice(0,90)}`:""}`:v==="pn"?"Piano":v==="mul"?"Leçon de multiplications":v==="dar"?"Darija":v==="lire"?"Lecture":"Devoirs ou autre"}
 function sosTop(m){
   if(D.l27Err||smView==="sos")return"";const a=sosMine(m);
   if(a){if(a.status==="ok"&&sosSaid!==a.id){sosSaid=a.id;setTimeout(()=>{if(EC&&EC.step==="dict"&&!ER.pause&&smView==="ecr")ecPause();ecStop();ecSay(`${dn(a.taken_by)} arrive !`,.9)},300)}
@@ -4340,11 +4450,11 @@ function pnCore(m){
   const src=all?N.flat():Ln,hw=k=>{const Q=src.map(x=>x[k]).filter(n=>n!=null);if(!Q.length)return null;let c=X[k];if(c==null){const F=(fin?[]:Ln.slice(PN.i)).concat(Ln.slice(0,PN.i).reverse()).map(x=>x[k]).find(n=>n!=null);c=F==null?Q[0]:F}return pnWin(Q,c,h==="2")},wd=h!=="g"?hw(0):null,wg=h!=="d"?hw(2):null,same=wd&&wg&&wd[0]===wg[0],bk=(w,c,t)=>`<div><p class="pn-w">${t}${pnWhere(Math.max(w[0],PN_S().first),w[1])}</p>${pnKeys(w[0],w[1],c)}</div>`,ws=[wg,wd].filter(Boolean);
   const kb=ws.length?pnMini(same?[wd]:ws,cur)+(ws.length>1&&!same?`<div class="pn-2">${bk(wg,[X[2]],"🤚 Main gauche · ")}${bk(wd,[X[0]],"✋ Main droite · ")}</div>`:bk(ws[0],cur,two?h==="2"?"✋🤚 ":h==="g"?"🤚 Main gauche · ":"✋ Main droite · ":"")):"";
   const hs=two?`<div class="pn-h">${[["d","✋","Main droite"],["g","🤚","Main gauche"],["2","✋🤚","Les deux"]].map(([k,i,l])=>`<button data-pn="hd|${k}" class="${h===k?"on":""}" aria-pressed="${h===k}"><span>${i}</span>${l}</button>`).join("")}</div>`:"";
-  if(all)return pnBar(t,"","list")+ten+hs+(two?pnTable(N.map(q=>q.map(x=>pnH(x,h))),[l,PN.i],(a,i)=>`data-pn="at|${a}|${i}"`):`<div class="pn-all">${N.map((q,k)=>`<div class="pn-l${k===l&&PN.play?" cur":""}">${q.map((x,i)=>pnCell(x,PN.play&&k===l&&i===PN.i,`data-pn="at|${k}|${i}"`)).join("")}</div>`).join("")}</div>`)+`${kb}${ctl}<button class="sm-send" data-pn="ask">🎉 J’ai joué toute la chanson</button>`;
+  if(all)return pnBar(t,"","lines")+ten+hs+(two?pnTable(N.map(q=>q.map(x=>pnH(x,h))),[l,PN.i],(a,i)=>`data-pn="at|${a}|${i}"`):`<div class="pn-all">${N.map((q,k)=>`<div class="pn-l${k===l&&PN.play?" cur":""}">${q.map((x,i)=>pnCell(x,PN.play&&k===l&&i===PN.i,`data-pn="at|${k}|${i}"`)).join("")}</div>`).join("")}</div>`)+`${kb}${ctl}<button class="sm-send" data-pn="ask">🎉 J’ai joué toute la chanson</button>`;
   return pnBar(t,`${l+1}/${N.length}`,"list")+ten+hs+`<div class="pn-n">${N.map((_,k)=>`<button data-pn="ln|${k}" class="${k===l?"on":""}${ok.includes(k)?" ok":""}" aria-label="Ligne ${k+1}">${ok.includes(k)?"✅":k+1}</button>`).join("")}</div><div class="pn-l big">${Ln.map((x,i)=>pnCell(pnH(x,h),i===PN.i,`data-pn="at|${l}|${i}"`,false,h==="2")).join("")}</div>${kb}${PN.play?"":fin?`<button class="sm-send" data-pn="ok">👍 Je sais jouer cette ligne</button><button class="btn ghost" data-pn="re" style="margin-top:12px;font-size:20px;width:100%;padding:14px">🔁 Je recommence la ligne</button>`:`<button class="sm-send" data-pn="nx">${!cur.length?"🤫 Silence, puis suite":cur.length>1?"➡️ Les deux sont jouées, suite":"➡️ C’est joué, note suivante"}</button>`}${ctl}`;
 }
 const pnHd=s=>PN&&PN.h&&pnHasL(s.notes)?PN.h:"d",pnOid=s=>{const h=pnHd(s);return h==="d"?s.id:s.id+"|"+h};
-const pnDraw=()=>{if(smView!=="pn"||!me)return;const z=$("pnz");if(z){z.innerHTML=pnCore(me.member);pnTbTo(z)}else render()};
+const pnDraw=()=>{if(smView!=="pn"||!me)return;const z=$("pnz");if(z){z.innerHTML=smHm(pnCore(me.member));pnTbTo(z)}else render()};
 const pnZero=()=>{const s=pnSong(PN.id),h=pnHd(s),Ln=s.notes[PN.l];PN.i=0;PN.hit=[];while(PN.i<Ln.length&&pnNo(pnH(Ln[PN.i],h)))PN.i++}; // première note de la ligne
 const pnNextL=()=>{const s=pnSong(PN.id),ok=pnOk(pnOid(s)),k=s.notes.findIndex((_,i)=>!ok.includes(i));PN.l=k<0?0:k;pnZero();return k};
 const pnGo=id=>{PN={id:pnSong(id).id,v:"line",l:0,i:0,h:"d",hit:[],play:false,slow:PN&&PN.slow,loop:false};pnNextL()};
