@@ -283,6 +283,14 @@ details.sec:not([open])>summary h2::before,.infd:not([open])>summary::before,.pt
 .pr-hd{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 10px}.pr-hd button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.pr-hd button[aria-pressed=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--card))}.pr-h{border:0;background:var(--line);color:var(--mute);border-radius:8px;font:inherit;padding:2px 8px;cursor:pointer}
 .pr-od{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:84px;border:3px dashed var(--line);border-radius:20px;padding:8px;margin-bottom:12px}.pr-od span{display:flex;flex-direction:column;align-items:center;font-size:34px;min-width:70px;position:relative}.pr-od em{font-style:normal;font-size:13px;font-weight:900;color:var(--teal)}.pr-od small{font-size:13px;font-weight:700}
 .pr-ar{display:block;font-size:22px;line-height:1.6;text-align:right;font-family:"Noto Naskh Arabic","Geeza Pro",serif}.hpanel.pr-pv{max-width:820px;height:88vh}
+.pf{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) 27vh 19vh auto;height:100vh;height:100dvh;overflow:hidden;text-align:center;user-select:none;-webkit-user-select:none}.pf .sm-bar{margin:0;padding:5px 8px;gap:6px}.pf .sm-h{font-size:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.pf .sm-back{font-size:22px;padding:4px 10px}
+.pf-l{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;max-width:66vw}.pf-l button{flex:none;min-width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:800;cursor:pointer}.pf-l button.w{border-radius:14px;padding:0 10px}.pf-l button.on{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 30%,var(--card))}
+.pf-c{position:relative;min-height:0;overflow:hidden;background:color-mix(in srgb,var(--card) 70%,var(--bg))}.pf-c canvas{width:100%;height:100%;display:block}.pf-tip{position:absolute;top:8px;left:0;right:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;pointer-events:none}.pf-tip span{background:var(--c,#5E7480);color:#fff;border-radius:99px;padding:5px 18px;font-size:22px;font-weight:900}.pf-tip em{font-style:normal;background:#f0c000;color:#16262E;border-radius:99px;padding:5px 16px;font-size:19px;font-weight:800}.pf-tip .n{font-size:84px;line-height:1;color:var(--teal)}
+.pf-k .pn-k{height:27vh;margin:0}.pf-k .pn-k .w b,.pf-k .pn-k.many .w b{font-size:clamp(14px,2.2vw,28px)}.pf-k .pn-k .w i,.pf-k .pn-k.many .w i{font-size:clamp(11px,1.7vw,20px)}.pf-h{overflow:hidden;background:#3b2f2a}.pf-h svg{display:block}
+.pf-b{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:6px}.pf-b button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.pf-b button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 18%,var(--card))}
+.pf-o{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 88%,transparent);overflow:auto;padding:4px 10px}.pf-o>div{width:min(760px,100%);margin:auto}.pf-t2{font-size:28px;font-weight:900;margin:0 0 4px}.pf-p{font-size:22px;font-weight:700;margin:2px 0}.pf-f{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.pf-f span{background:var(--c);color:#fff;border-radius:99px;padding:3px 13px;font-size:16px;font-weight:800}.pf-m{max-width:620px;margin:0 auto}.pf-o .sm-send{margin-top:6px;padding:12px}
+@media(max-height:700px){.pf-t2{font-size:22px}.pf-p{font-size:18px}.pf-o .mute{display:none}.pf-o .sm-send{font-size:20px;padding:9px}}
+.smode main:has(.wide){max-width:none}.simple.wide{max-width:1500px}.simple.wide .pn-k{height:240px}.simple.wide .pf .pn-k{height:27vh}
 </style>
 </head>
 <body>
@@ -1464,7 +1472,7 @@ function simpleView(){
     if(sent.length)v+=`<h2 class="sm-h2">📤 Mes messages envoyés</h2>`+sent.slice(0,8).map(a=>{const H=heardBy(a);return`<button class="sm-msg sent" data-vplay="${a.id}"><span>▶️</span><b>Pour ${a.targets&&a.targets.length?a.targets.map(x=>esc(dn(x))).join(", "):"tout le monde"}</b><i>${quand(a.created_at)}${H.length?` · 👂 ${H.map(x=>esc(dn(x))).join(", ")} a écouté`:" · pas encore écouté"}</i></button>`}).join("");
   }
   document.body.classList.add("smode");
-  $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple${smView==="home"?" hmv":""}">${seaBar(m)?"":head}${sosTop(m)}${seaBar(m)}${smHm(v)}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
+  $("app").innerHTML=`${window.DEMO?demoBarHTML():""}<div class="simple${smView==="home"?" hmv":smView==="pn"?" wide":""}">${seaBar(m)?"":head}${sosTop(m)}${seaBar(m)}${smHm(v)}</div>`;$("app2").innerHTML="";$("calwrap").hidden=true;fillPhotos();
 }
 // ---------- Lot 11 : rubrique Messages (adultes) et Mes messages (Mellina)
 const MS14=14*864e5;
@@ -3502,7 +3510,7 @@ function ecFix(s){
 const smHm=v=>v.replace(/<button class="sm-back" data-[a-z]+="([^"]*)" aria-label="Retour">⬅️<\/button>/,(a,x)=>x==="home"?a:a+`<button class="sm-back" data-smhome="1" aria-label="Menu">🏠</button>`);
 document.addEventListener("click",e=>{
   if(!me||!e.target.closest||!e.target.closest("[data-smhome]"))return;
-  ecStop();dyHush();pnHalt();PN=null;prStop();PR=null;if(smView==="ecr"){ER.ask=false;ER.peek=0;ER.pause=true;ecSave()}if(MJ)MJ.ask=false;if(SE&&SE.ph!=="new")seaSave(true);ecAwake(false);smView="home";render();window.scrollTo(0,0);
+  ecStop();dyHush();pnHalt();PN=null;pfFs(false);prStop();PR=null;if(smView==="ecr"){ER.ask=false;ER.peek=0;ER.pause=true;ecSave()}if(MJ)MJ.ask=false;if(SE&&SE.ph!=="new")seaSave(true);ecAwake(false);smView="home";render();window.scrollTo(0,0);
 });
 async function ecDone(m){
   const items=EC.ph.map((p,i)=>{const T=ecTok(p.b);return{t:ecTxt(p.b),miss:[...new Set((EC.miss[i]||[]).map(x=>ecW(T[x])).filter(Boolean))],fin:(EC.fq||[]).filter(q=>q.i===i&&q.no.length).map(q=>ecW(T[q.x]))}}),bad=items.flatMap(x=>x.miss),tot=items.reduce((a,x)=>a+ecTok(x.t).length,0);
@@ -4441,7 +4449,7 @@ const pnTable=(N,now,td)=>{let k=0;return`<div class="pn-tb"><table><thead><tr><
 const pnTbTo=(box)=>{const b=box&&box.querySelector(".pn-tb"),r=b&&b.querySelector("tr.now");if(r)b.scrollTop=Math.max(0,r.offsetTop-b.clientHeight/2+r.offsetHeight/2)};
 // --- Écran de Mellina
 let PN=null;
-const pnSongs=()=>(D.pno||[]).filter(s=>s.published&&(s.notes||[]).length).sort((a,b)=>a.sort-b.sort||a.id-b.id),pnSong=id=>(D.pno||[]).find(s=>String(s.id)===String(id));
+const pnSongs=()=>(D.pno||[]).filter(s=>s.published&&(s.notes||[]).length).sort((a,b)=>a.sort-b.sort||a.id-b.id),pnSong=id=>id==="warm"?PF_WARM:(D.pno||[]).find(s=>String(s.id)===String(id));
 const pnPl=(m,id)=>(D.mjs||[]).filter(s=>s.member===m&&(id?s.game==="piano:"+id:/^piano:/.test(s.game)));
 const pnOk=id=>{try{return JSON.parse(localStorage.getItem("fm_pn")||"{}")[id]||[]}catch(_){return[]}},pnOkSet=(id,a)=>{try{const o=JSON.parse(localStorage.getItem("fm_pn")||"{}");o[id]=a;localStorage.setItem("fm_pn",JSON.stringify(o))}catch(_){}};
 function pnTile(m){
@@ -4453,33 +4461,136 @@ const pnView=m=>`<div id="pnz">${pnCore(m)}</div>`;
 function pnCore(m){
   const S=PN_S(),s=PN&&PN.id!=="free"&&pnSong(PN.id);
   if(PN&&PN.id==="free"){const w=(window.innerWidth<560?1:2)*12,lo=Math.max(S.first-pn12(S.first),Math.min(PN.lo,pnEndK()-pn12(pnEndK())-12)),cl=[lo,lo+w];return pnBar("🎹 Je joue librement","","list")+`<p class="ec-how">${pnWhere(lo,lo+w)}</p>${pnMini([cl],[PN.k])}${pnKeys(cl[0],cl[1],[PN.k])}<div class="ec-nav"><button class="btn ghost" data-pn="oct|-1"${lo<=S.first?" disabled":""}>⬅️ Plus grave</button><button class="btn ghost" data-pn="oct|1"${lo+w>=pnEndK()?" disabled":""}>Plus aigu ➡️</button></div>`}
-  if(!s){const L=pnSongs();return pnBar("🎹 Mon piano","","home")+`<p class="ec-how">Choisis ta chanson</p><div class="sm-cards">${L.map(x=>{const st=pnPl(m,x.id).reduce((a,p)=>Math.max(a,p.stars),0),k=pnOk(x.id).filter(i=>i<x.notes.length).length;return`<button class="sm-card${st?" mj":""}" data-pn="go|${x.id}"><span>${esc(x.icon||"🎵")}</span><b>${esc(x.title)}</b><small>${st?"⭐".repeat(st):k?`${k} ligne${k>1?"s":""} sur ${x.notes.length}`:"&nbsp;"}</small></button>`}).join("")}<button class="sm-card" data-pn="free"><span>🎹</span><b>Je joue librement</b><small>&nbsp;</small></button></div>`}
+  if(!s){const L=pnSongs();return pnBar("🎹 Mon piano","","home")+`<p class="ec-how">Choisis ta chanson</p><div class="sm-cards"><button class="sm-card" data-pn="go|warm"><span>🖐️</span><b>Je chauffe mes doigts</b><small>Commence par ça !</small></button>${L.map(x=>{const st=pnPl(m,x.id).reduce((a,p)=>Math.max(a,p.stars),0),k=pnOk(x.id).filter(i=>i<x.notes.length).length;return`<button class="sm-card${st?" mj":""}" data-pn="go|${x.id}"><span>${esc(x.icon||"🎵")}</span><b>${esc(x.title)}</b><small>${st?"⭐".repeat(st):k?`${k} ligne${k>1?"s":""} sur ${x.notes.length}`:"&nbsp;"}</small></button>`}).join("")}<button class="sm-card" data-pn="free"><span>🎹</span><b>Je joue librement</b><small>&nbsp;</small></button></div>`}
   const t=`${esc(s.icon||"🎵")} ${esc(s.title)}`,ten=s.tenuto?`<p class="pn-t">🔆 Allume le bouton <b>TENUTO</b> sur ton piano</p>`:"";
   if(PN.v==="end")return pnBar("🎹 Bravo !","","list")+`<div class="sm-bravo">${"⭐".repeat(PN.stars)}<br>Bravo ${esc(m)} !<br><small>${t}</small></div>${PN.gift?stBox(PN,m,"piano"):""}<button class="sm-send" data-pn="go|${s.id}">🔁 Encore une fois</button>`;
-  if(PN.v==="ask")return pnBar(t,"","all")+`<p class="ec-how" style="font-size:28px">C’était comment ?</p><div class="pn-sm"><button data-pn="fin|1"><span>😅</span>Difficile</button><button data-pn="fin|2"><span>🙂</span>Presque</button><button data-pn="fin|3"><span>🤩</span>J’ai réussi !</button></div>`;
+  if(PN.v==="ask")return pnBar(t,"","full")+`<p class="ec-how" style="font-size:28px">C’était comment ?</p><div class="pn-sm"><button data-pn="fin|1"><span>😅</span>Difficile</button><button data-pn="fin|2"><span>🙂</span>Presque</button><button data-pn="fin|3"><span>🤩</span>J’ai réussi !</button></div>`;
+  if(PN.v==="full")return pfView(s);
   const N=s.notes,all=PN.v==="all",l=Math.min(PN.l,N.length-1),Ln=N[l],fin=PN.i>=Ln.length,h=pnHd(s),two=pnHasL(N),X=fin?[null,1]:pnH(Ln[PN.i],h),cur=[X[0],X[2]].filter(n=>n!=null),ok=pnOk(pnOid(s));
   const ctl=`<div class="ec-ctl">${PN.play?`<button data-pn="stop"><span>⏹️</span>Stop</button>`:`<button data-pn="play"><span>🔊</span>Écouter</button>`}<button data-pn="slow" class="${PN.slow?"on":""}" aria-pressed="${!!PN.slow}"><span>🐢</span>Doucement${PN.slow?" ✓":""}</button><button data-pn="loop" class="${PN.loop?"on":""}" aria-pressed="${!!PN.loop}"><span>🔁</span>En boucle${PN.loop?" ✓":""}</button>${all?`<button data-pn="lines"><span>👣</span>Ligne par ligne</button>`:`<button data-pn="all"><span>🎵</span>Toute la chanson</button>`}</div>`;
   const src=all?N.flat():Ln,hw=k=>{const Q=src.map(x=>x[k]).filter(n=>n!=null);if(!Q.length)return null;let c=X[k];if(c==null){const F=(fin?[]:Ln.slice(PN.i)).concat(Ln.slice(0,PN.i).reverse()).map(x=>x[k]).find(n=>n!=null);c=F==null?Q[0]:F}return pnWin(Q,c,h==="2")},wd=h!=="g"?hw(0):null,wg=h!=="d"?hw(2):null,same=wd&&wg&&wd[0]===wg[0],bk=(w,c,t)=>`<div><p class="pn-w">${t}${pnWhere(Math.max(w[0],PN_S().first),w[1])}</p>${pnKeys(w[0],w[1],c)}</div>`,ws=[wg,wd].filter(Boolean);
   const kb=ws.length?pnMini(same?[wd]:ws,cur)+(ws.length>1&&!same?`<div class="pn-2">${bk(wg,[X[2]],"🤚 Main gauche · ")}${bk(wd,[X[0]],"✋ Main droite · ")}</div>`:bk(ws[0],cur,two?h==="2"?"✋🤚 ":h==="g"?"🤚 Main gauche · ":"✋ Main droite · ":"")):"";
-  const hs=two?`<div class="pn-h">${[["d","✋","Main droite"],["g","🤚","Main gauche"],["2","✋🤚","Les deux"]].map(([k,i,l])=>`<button data-pn="hd|${k}" class="${h===k?"on":""}" aria-pressed="${h===k}"><span>${i}</span>${l}</button>`).join("")}</div>`:"";
+  const gp=`<button class="btn sun" data-pn="full" style="width:100%;font-size:20px;padding:12px;margin:4px 0 8px">🎹 Grand piano, avec les mains</button>`,hs=gp+(two?`<div class="pn-h">${[["d","✋","Main droite"],["g","🤚","Main gauche"],["2","✋🤚","Les deux"]].map(([k,i,l])=>`<button data-pn="hd|${k}" class="${h===k?"on":""}" aria-pressed="${h===k}"><span>${i}</span>${l}</button>`).join("")}</div>`:"");
   if(all)return pnBar(t,"","lines")+ten+hs+(two?pnTable(N.map(q=>q.map(x=>pnH(x,h))),[l,PN.i],(a,i)=>`data-pn="at|${a}|${i}"`):`<div class="pn-all">${N.map((q,k)=>`<div class="pn-l${k===l&&PN.play?" cur":""}">${q.map((x,i)=>pnCell(x,PN.play&&k===l&&i===PN.i,`data-pn="at|${k}|${i}"`)).join("")}</div>`).join("")}</div>`)+`${kb}${ctl}<button class="sm-send" data-pn="ask">🎉 J’ai joué toute la chanson</button>`;
   return pnBar(t,`${l+1}/${N.length}`,"list")+ten+hs+`<div class="pn-n">${N.map((_,k)=>`<button data-pn="ln|${k}" class="${k===l?"on":""}${ok.includes(k)?" ok":""}" aria-label="Ligne ${k+1}">${ok.includes(k)?"✅":k+1}</button>`).join("")}</div><div class="pn-l big">${Ln.map((x,i)=>pnCell(pnH(x,h),i===PN.i,`data-pn="at|${l}|${i}"`,false,h==="2")).join("")}</div>${kb}${PN.play?"":fin?`<button class="sm-send" data-pn="ok">👍 Je sais jouer cette ligne</button><button class="btn ghost" data-pn="re" style="margin-top:12px;font-size:20px;width:100%;padding:14px">🔁 Je recommence la ligne</button>`:`<button class="sm-send" data-pn="nx">${!cur.length?"🤫 Silence, puis suite":cur.length>1?"➡️ Les deux sont jouées, suite":"➡️ C’est joué, note suivante"}</button>`}${ctl}`;
 }
 const pnHd=s=>PN&&PN.h&&pnHasL(s.notes)?PN.h:"d",pnOid=s=>{const h=pnHd(s);return h==="d"?s.id:s.id+"|"+h};
-const pnDraw=()=>{if(smView!=="pn"||!me)return;const z=$("pnz");if(z){z.innerHTML=smHm(pnCore(me.member));pnTbTo(z)}else render()};
+const pnDraw=()=>{if(smView!=="pn"||!me)return;const z=$("pnz");if(z){z.innerHTML=smHm(pnCore(me.member));pnTbTo(z);if(PN&&PN.v==="full"&&PF){pfPaint();pfDraw()}}else render()};
 const pnZero=()=>{const s=pnSong(PN.id),h=pnHd(s),Ln=s.notes[PN.l];PN.i=0;PN.hit=[];while(PN.i<Ln.length&&pnNo(pnH(Ln[PN.i],h)))PN.i++}; // première note de la ligne
 const pnNextL=()=>{const s=pnSong(PN.id),ok=pnOk(pnOid(s)),k=s.notes.findIndex((_,i)=>!ok.includes(i));PN.l=k<0?0:k;pnZero();return k};
-const pnGo=id=>{PN={id:pnSong(id).id,v:"line",l:0,i:0,h:"d",hit:[],play:false,slow:PN&&PN.slow,loop:false};pnNextL()};
+const pnGo=id=>{PF=null;PN={id:pnSong(id).id,v:"full",md:"wait",sc:"l",l:0,i:0,h:"d",hit:[],play:false,slow:PN&&PN.slow,loop:false};if(pnNextL()<0||id==="warm")PN.sc="all"};
 function pnListen(){
   const s=pnSong(PN.id);if(!s)return;ecStop();const all=PN.v==="all",h=pnHd(s),mk=(q,k)=>q.map((x,i)=>{const y=pnH(x,h);return[y[0],y[1],y[2],k,i]}),seq=all?s.notes.flatMap(mk):mk(s.notes[PN.l],PN.l);PN.play=true;
   pnRun(seq,(s.bpm||80)*(PN.slow?.55:1),x=>{if(smView!=="pn"||!PN){pnStop();return}const ch=PN.l!==x[3];PN.l=x[3];PN.i=x[4];pnDraw();if(all&&ch){const e=document.querySelector(".pn-l.cur");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}},()=>{if(PN&&PN.loop&&smView==="pn"){pnListen();return}if(PN){PN.play=false;if(PN.v==="all")PN.l=0;pnZero()}pnDraw()});
 }
-const pnHalt=()=>{pnStop();if(PN)PN.play=false};
+const pnHalt=()=>{pnStop();if(PN)PN.play=false;if(PF&&(PF.st==="run"||PF.st==="wait")){PF.st="pause";PF.tk++}};
+// --- Lot 35 : grand piano plein écran, notes qui descendent, mains et doigts
+const PF_D=[["pouce","#8b5cf6","👍"],["index","#2563eb","☝️"],["majeur","#f97316",""],["annulaire","#ec4899",""],["auriculaire","#0e9aa7",""]];
+const PF_W=[0,2,4,5,7,9,11],pfW=n=>7*Math.floor(n/12)+[0,.5,1,1.5,2,3,3.5,4,4.5,5,5.5,6][pn12(n)],pfM=w=>12*Math.floor(w/7)+PF_W[((w%7)+7)%7];
+const PF_WARM={id:"warm",title:"Je chauffe mes doigts",icon:"🖐️",bpm:70,tenuto:false,published:true,notes:[[60,62,64,65,67,65,64,62,60].map((n,i)=>[n,i===8?2:1,n-12])]};
+// doigtés : la main couvre 5 touches blanches à partir de p ; on la bouge le moins possible
+function pfFing(Q,g){ // Q = notes d'une main, dans l'ordre · g = main gauche
+  const fi=(w,p)=>{const o=w-p,f=w%1?Math.max(2,Math.min(4,Math.floor(o)+1)):Math.max(1,Math.min(5,o+1));return g?6-f:f};
+  let S=new Map();const B=[];
+  Q.forEach((n,i)=>{const w=pfW(n),T=new Map(),R={};for(let p=Math.ceil(w)-5;p<=Math.floor(w)+1;p++){
+      const o=w-p,own=(o<0||o>4?.35:0)+(((p%7)+7)%7===0?0:.03);let b=null;
+      if(!i)b=[own,null];else for(const[q,c]of S){const k=c+own+(q===p?(Q[i-1]!==n&&fi(pfW(Q[i-1]),q)===fi(w,p)?1.2:0):1+.03*Math.abs(q-p));if(!b||k<b[0])b=[k,q]}
+      T.set(p,b[0]);R[p]=b[1]}
+    S=T;B.push(R)});
+  if(!Q.length)return[];let p=[...S].sort((a,b)=>a[1]-b[1])[0][0];const out=[];for(let i=Q.length-1;i>=0;i--){out[i]={p,f:fi(pfW(Q[i]),p)};p=B[i][p]}return out;
+}
+let PF=null;
+function pfInit(keep){ // prépare les notes de la ligne ou de toute la chanson
+  const s=pnSong(PN.id),h=pnHd(s),all=PN.sc==="all",F=s.notes.flatMap((q,l)=>q.map((x,i)=>({x:pnH(x,h),l,i}))),fr=pfFing(F.filter(z=>z.x[0]!=null).map(z=>z.x[0]),false),fl=pfFing(F.filter(z=>z.x[2]!=null).map(z=>z.x[2]),true);
+  let a=0,b=0,t=0;const E=[];
+  F.forEach(z=>{const r=z.x[0]!=null?fr[a++]:null,g=z.x[2]!=null?fl[b++]:null;if(all||z.l===PN.l){E.push({t,b:z.x[1],n:z.x[0]==null?null:z.x[0],g:z.x[2]==null?null:z.x[2],r,gf:g,l:z.l});t+=z.x[1]}});
+  const ns=E.flatMap(e=>[e.r&&[e.r.p,e.r.p+4,pfW(e.n)],e.gf&&[e.gf.p,e.gf.p+4,pfW(e.g)]].filter(Boolean).flat());
+  let lo=Math.floor(Math.min(...ns)),hi=Math.ceil(Math.max(...ns));if(!ns.length){lo=35;hi=42}
+  const w0=Math.ceil(pfW(PN_S().first)),w1=Math.floor(pfW(pnEndK()));for(let k=0;hi-lo<7&&k<20;k++){if(k%2&&lo>w0)lo--;else if(hi<w1)hi++;else lo--}
+  PF={id:PN.id,E,lo:Math.max(lo,w0),hi:Math.min(hi,w1),len:t,T:-3,k:0,cur:-1,hit:[],st:keep?"go":"pose",md:PN.md||"wait",ts:0,bpm:s.bpm||80,tk:(PF?PF.tk:0)+1};
+  if(keep)pfGo();
+}
+const pfGeo=()=>{const n=PF.hi-PF.lo+1,W=window.innerWidth,w=W/n;return{W,w,x:m=>{const k=pfW(m);return k%1?(k+.5-PF.lo)*w:(k-PF.lo+.5)*w}}};
+const pfE=()=>PF.E[PF.cur]||null,pfNext=()=>PF.E.slice(Math.max(0,PF.cur+1)).find(e=>e.n!=null||e.g!=null);
+const pfHandAt=k=>{const A=PF.E,c=Math.max(0,PF.cur);return(A.slice(c).find(e=>e[k])||A.slice(0,c).reverse().find(e=>e[k])||{})[k]};
+// une main vue de dessus : bout des doigts au pied des touches
+function pfHand(G,H,g){
+  const q=pfHandAt(g?"gf":"r");if(!q)return"";const e=pfE(),on=PF.st==="pose"?null:e&&(g?e.gf:e.r),note=e&&(g?e.g:e.n),cx=(q.p+2-PF.lo+.5)*G.w,fw=Math.max(16,Math.min(G.w*.46,64)),by=H*.74,L=[.5,.16,.08,.14,.3];let o="",top="";
+  const pw=Math.max(fw*4.6,G.w*2.9);o+=`<path d="M${cx-pw/2} ${H+30} L${cx-pw/2} ${by+fw*.1} Q${cx} ${by-fw*.5} ${cx+pw/2} ${by+fw*.1} L${cx+pw/2} ${H+30} Z" fill="#e8b48c"/>`;
+  for(let i=0;i<5;i++){const f=g?4-i:i,act=on&&on.f===f+1,tx=act&&note!=null?G.x(note):(q.p+i-PF.lo+.5)*G.w,bx=cx+(i-2)*pw*.2,ty=H*L[f]*.9+fw*.5-(act?4:0),b0=f===0?by+fw*.9:by,c=PF_D[f][1],r=fw/2;
+    const s=`<path d="M${bx} ${b0} L${tx} ${ty}" stroke="${act?"#f6c9a4":"#e8b48c"}" stroke-width="${fw}" stroke-linecap="round" fill="none"/>${act?`<circle cx="${tx}" cy="${ty}" r="${r+7}" fill="${c}" opacity=".35"/>`:""}<circle cx="${tx}" cy="${ty}" r="${act?r+1:r*.68}" fill="${c}"${act?` stroke="#fff" stroke-width="4"`:""}/>`;act?top=s:o+=s}
+  return`<g opacity="${PF.st==="pose"||on?1:.6}">${o}${top}</g>`;
+}
+const pfSvg=()=>{const G=pfGeo(),H=Math.round(window.innerHeight*.19);return`<svg viewBox="0 0 ${G.W} ${H}" width="${G.W}" height="${H}" aria-hidden="true">${pfHand(G,H,true)}${pfHand(G,H,false)}</svg>`};
+const pfCur=()=>{const e=pfE();return PF.st==="pose"||!e?[]:[e.n,e.g].filter(n=>n!=null)};
+const pfKeys=()=>pnKeys(pfM(PF.lo),pfM(PF.hi),pfCur());
+function pfTip(){
+  if(PF.st==="pose"||PF.st==="done")return"";if(PF.T<0&&PF.cur<0&&PF.st!=="pause")return`<b class="n">${Math.ceil(-PF.T)}</b>`;
+  const e=pfE();if(!e)return"";const d=(q,n,g)=>q?`<span style="--c:${PF_D[q.f-1][1]}">${g?"🤚":"✋"} ${PF_D[q.f-1][0]}${q.f===1?" 👍":""} · ${esc(PN_N[pn12(n)])}</span>`:"";
+  const nx=pfNext(),mv=nx&&[["r","✋"],["gf","🤚"]].map(([k,i])=>{const a=pfHandAt(k),b=nx[k];return a&&b&&b.p!==a.p?`<em>${i} Ta main va bouger</em>`:""}).join("");
+  return d(e.gf,e.g,true)+d(e.r,e.n,false)+(e.n==null&&e.g==null?"<span>🤫 silence</span>":"")+(mv||"");
+}
+function pfPaint(){ // touches, mains et consigne
+  const k=$("pfk"),h=$("pfh"),t=$("pft");if(!k||!PF)return;k.innerHTML=pfKeys();h.innerHTML=pfSvg();t.innerHTML=pfTip();
+  const e=pfE();if(e&&PF.st!=="pose")[[e.n,e.r],[e.g,e.gf]].forEach(([n,q])=>{if(n==null||!q)return;const b=k.querySelector(`[data-pk="${n}"]`);if(b){b.style.setProperty("--c",PF_D[q.f-1][1]);b.style.setProperty("--t","#fff")}});
+}
+function pfDraw(){ // une image de la cascade
+  const c=$("pfc");if(!c||!c.getContext)return;const r=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*r)||c.height!==Math.round(H*r)){c.width=Math.round(W*r);c.height=Math.round(H*r)}
+  const x=c.getContext("2d");if(!x)return;const G=pfGeo(),pb=H/4.5;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);
+  for(let i=PF.lo;i<=PF.hi;i++){x.fillStyle=((i%7)+7)%7===0?"rgba(120,150,170,.45)":"rgba(120,150,170,.16)";x.fillRect((i-PF.lo)*G.w,0,((i%7)+7)%7===0?2:1,H)}
+  PF.E.forEach((e,i)=>{const y=H-(e.t-PF.T)*pb,h=e.b*pb;if(y<-4||y-h>H)return;
+    [[e.n,e.r],[e.g,e.gf]].forEach(([n,q])=>{if(n==null)return;const bl=pnBlk(n),w=G.w*(bl?.56:.8),l=G.x(n)-w/2,tp=y-h+5,hh=h-7,R=Math.min(14,w/3,hh/2);x.globalAlpha=i<PF.cur||(i===PF.cur&&PF.past)?.35:1;x.fillStyle=PF_D[q.f-1][1];x.beginPath();x.moveTo(l+R,tp);x.arcTo(l+w,tp,l+w,tp+hh,R);x.arcTo(l+w,tp+hh,l,tp+hh,R);x.arcTo(l,tp+hh,l,tp,R);x.arcTo(l,tp,l+w,tp,R);x.closePath();x.fill();
+      x.fillStyle="#fff";x.textAlign="center";const fs=Math.max(15,Math.min(w*.42,hh*.5,34));x.font=`800 ${fs}px system-ui,sans-serif`;const S=PN_S();x.fillText(S.lab==="nom"?pnNameV(n):S.lab==="num"?pnNumV(n):`${pnNumV(n)} ${PN_N[pn12(n)]}`,l+w/2,y-10,w-6);x.globalAlpha=1})});
+  x.fillStyle="#f0c000";x.fillRect(0,H-4,W,4);
+}
+function pfPass(){ // la note courante est jouée
+  PF.hit=[];PF.st="run";PF.past=true;PF.ts=0;
+}
+function pfAt(i){ // on arrive sur la note i
+  PF.cur=i;PF.k=i+1;PF.hit=[];PF.past=false;const e=PF.E[i],d=e.b*60/(PF.bpm*(PN.slow?.55:1));
+  if(PF.md==="ecoute"){pnBeep(e.n,d);pnBeep(e.g,d)}else if(PF.md==="wait"&&(e.n!=null||e.g!=null)){PF.T=e.t;PF.st="wait"}
+  pfPaint();
+}
+function pfGo(){
+  const tk=PF.tk;pnCtx();PF.st="run";PF.ts=0;PN.play=true;pfPaint();let n=Math.ceil(-PF.T);
+  const f=ts=>{if(!PF||PF.tk!==tk||!PN||PN.v!=="full"||smView!=="pn"||!me){return}
+    if(PF.st==="pause"||PF.st==="pose"||PF.st==="done"){return}
+    const el=$("pfc");if(el!==PF.el){PF.el=el;pfPaint()}
+    const dt=PF.ts?Math.min(.1,(ts-PF.ts)/1e3):0;PF.ts=ts;
+    if(PF.st==="run"){PF.T+=dt*PF.bpm*(PN.slow?.55:1)/60;if(PF.cur<0){const m=Math.ceil(-PF.T);if(m!==n){n=m;const t=$("pft");if(t)t.innerHTML=pfTip()}}
+      while(PF.st==="run"&&PF.k<PF.E.length&&PF.T>=PF.E[PF.k].t)pfAt(PF.k);
+      if(PF.k>=PF.E.length&&PF.T>=PF.len-(PF.md==="wait"?.3:0)&&PF.st==="run"){if(PN.loop){PF.T=-2;PF.k=0;PF.cur=-1;PF.ts=0;pfPaint()}else{PF.st="done";PN.play=false;pfDraw();pnDraw();mjSay(PF.md==="ecoute"?"À toi de jouer !":"Bravo !",.95);return}}}
+    pfDraw();requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+function pfHit(n){ // touche de l'écran (ou, plus tard, note entendue)
+  if(!PF||PF.st!=="wait")return;const e=pfE(),w=[e.n,e.g].filter(k=>k!=null);if(!w.includes(n))return;PF.hit=[...new Set([...PF.hit,n])];if(w.every(k=>PF.hit.includes(k)))pfPass();
+}
+const pfNm=w=>{const n=pfM(w),k=pnPi(n);return`${PN_N[pn12(n)]}${pnColM()==="past"&&k>=0?" "+PN_P[k][2]:""}`};
+function pfPose(){ // « pose ta main »
+  const r=pfHandAt("r"),g=pfHandAt("gf"),one=(q,l)=>q?`<p class="pf-p">${l?"🤚 Main gauche":"✋ Main droite"} : ton <b style="color:${PF_D[l?4:0][1]}">${l?"petit doigt":"pouce"}</b> sur <b>${pfNm(q.p)}</b>${l?`, ton <b style="color:${PF_D[0][1]}">pouce</b> sur <b>${pfNm(q.p+4)}</b>`:""}</p>`:"",w=[g,r].filter(Boolean).map(q=>[pfM(q.p),pfM(q.p+4)]);
+  const s=pnSong(PN.id);return`<div class="pf-o"><div><p class="pf-t2">🖐️ Pose ${g&&r?"tes mains":"ta main"}</p>${one(g,true)}${one(r,false)}<p class="pf-f">${PF_D.map(d=>`<span style="--c:${d[1]}">${d[0]}</span>`).join("")}</p><p class="mute" style="font-size:17px;margin:4px 0">Un doigt par touche, la main ronde, comme si tu tenais une petite balle</p>${s.tenuto?`<p class="mute">🔆 Allume TENUTO</p>`:""}<div class="pf-m">${pnMini(w,[])}</div><button class="sm-send" data-pn="pfgo">✅ ${g&&r?"Mes mains sont posées":"Ma main est posée"}</button></div></div>`;
+}
+const pfPoseSay=()=>{const r=pfHandAt("r"),g=pfHandAt("gf"),c=w=>{const k=pnPi(pfM(w));return pnColM()==="past"&&k>=0?`, pastille ${["rouge","verte","jaune"][k]}`:""};mjSay((g?`Main gauche : ton petit doigt sur ${PN_N[pn12(pfM(g.p))]}${c(g.p)}. `:"")+(r?`Main droite : ton pouce sur ${PN_N[pn12(pfM(r.p))]}${c(r.p)}. `:"")+"Puis un doigt par touche.",.85)};
+function pfDone(s){
+  const N=s.notes.length,all=PN.sc==="all",e=PF.md==="ecoute";
+  return`<div class="pf-o"><div><p class="pf-t2">${e?"👂 À toi de jouer !":"🎉 Bravo !"}</p>${e?`<button class="sm-send" data-pn="md|wait">⏳ Je joue, ça m’attend</button>`:all?`<button class="sm-send" data-pn="${PN.id==="warm"?"list":"ask"}">${PN.id==="warm"?"🎹 Je choisis une chanson":"🎉 J’ai joué toute la chanson"}</button>`:`<button class="sm-send" data-pn="fok">👍 Je sais la jouer${PN.l<N-1?", ligne suivante":""}</button>`}<button class="btn ghost" data-pn="pfre" style="margin-top:12px;font-size:20px;width:100%;padding:14px">🔁 Encore une fois</button></div></div>`;
+}
+function pfView(s){
+  if(!PF||PF.id!==PN.id)pfInit();const ok=pnOk(pnOid(s)),two=pnHasL(s.notes),h=pnHd(s),N=s.notes.length,on=PF.st==="run"||PF.st==="wait",md=(k,i,t)=>`<button data-pn="md|${k}" class="${PF.md===k?"on":""}" aria-pressed="${PF.md===k}">${i} ${t}</button>`;
+  return`<div class="pf"><div class="sm-bar"><button class="sm-back" data-pn="list" aria-label="Retour">⬅️</button><h1 class="sm-h">${esc(s.icon||"🎵")} ${esc(s.title)}</h1><div class="pf-l">${N>1?s.notes.map((_,k)=>`<button data-pn="fln|${k}" class="${PN.sc!=="all"&&k===PN.l?"on":""}" aria-label="Ligne ${k+1}">${ok.includes(k)?"✅":k+1}</button>`).join("")+`<button data-pn="fln|all" class="w${PN.sc==="all"?" on":""}">Tout</button>`:""}${PN.id==="warm"?"":`<button data-pn="all" aria-label="Voir les notes" class="w">📋</button>`}<button data-sos="open" class="w" aria-label="J’ai besoin d’aide">🆘</button></div></div>
+  <div class="pf-c" data-pn="pftap"><canvas id="pfc"></canvas><div id="pft" class="pf-tip">${pfTip()}</div>${PF.st==="pose"?pfPose():PF.st==="done"?pfDone(s):PF.st==="pause"?`<div class="pf-o"><div><p class="pf-t2">⏸️ En pause</p><button class="sm-send" data-pn="pfgo">▶️ Je continue</button></div></div>`:""}</div>
+  <div id="pfk" class="pf-k">${pfKeys()}</div><div id="pfh" class="pf-h">${pfSvg()}</div>
+  <div class="pf-b">${md("ecoute","👂","J’écoute")}${md("wait","⏳","Ça m’attend")}${md("rythme","🎵","En rythme")}<button data-pn="slow" class="${PN.slow?"on":""}" aria-pressed="${!!PN.slow}">🐢 Doucement</button><button data-pn="loop" class="${PN.loop?"on":""}" aria-pressed="${!!PN.loop}">🔁 Boucle</button>${two?[["d","✋"],["g","🤚"],["2","✋🤚"]].map(([k,i])=>`<button data-pn="hd|${k}" class="${h===k?"on":""}" aria-pressed="${h===k}" aria-label="${k==="d"?"Main droite":k==="g"?"Main gauche":"Les deux mains"}">${i}</button>`).join(""):""}${on?`<button data-pn="pfpa">⏸️ Pause</button>`:""}</div></div>`;
+}
+const pfFs=on=>{try{if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}};
+let pfRz=null;window.addEventListener("resize",()=>{if(!PF||!PN||PN.v!=="full"||smView!=="pn")return;clearTimeout(pfRz);pfRz=setTimeout(()=>{pfPaint();pfDraw()},120)});
 function pnStep(){const s=pnSong(PN.id),h=pnHd(s),Ln=s.notes[PN.l];PN.i++;PN.hit=[];while(PN.i<Ln.length&&pnNo(pnH(Ln[PN.i],h)))PN.i++;pnDraw()}
 document.addEventListener("pointerdown",e=>{
   const b=e.target.closest&&e.target.closest("[data-pk]");if(!b||!me)return;const n=+b.dataset.pk;pnBeep(n,.8);
   if(pnED){pnED.key(n);return}if(smView!=="pn"||!PN)return;
   if(PN.id==="free"){PN.k=n;document.querySelectorAll("#pnz [data-pk]").forEach(x=>x.classList.toggle("on",+x.dataset.pk===n));return}
+  if(PN.v==="full"){pfHit(n);return}
   if(PN.v==="line"&&!PN.play){const s=pnSong(PN.id),x=s&&(s.notes[PN.l]||[])[PN.i];if(!x)return;const y=pnH(x,pnHd(s)),w=[y[0],y[2]].filter(k=>k!=null);if(w.includes(n)){PN.hit=[...new Set([...(PN.hit||[]),n])];if(w.every(k=>PN.hit.includes(k)))pnStep()}}
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&(PN&&PN.play||pnED)){pnHalt();if(pnED)pnED.halt();else pnDraw()}});
@@ -4491,9 +4602,9 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest&&e.target.closest("[data-pn]");if(!b||!me||b.disabled)return;const [c,x,y]=b.dataset.pn.split("|"),m=me.member,top=()=>{render();window.scrollTo(0,0)};
   try{
     if(c==="open"){ecStop();pnCtx();PN=null;smView="pn";ecAwake(true);top()}
-    else if(c==="home"){pnHalt();PN=null;ecAwake(false);smView="home";top()}
-    else if(c==="list"){pnHalt();PN=null;top()}
-    else if(c==="go"){pnHalt();pnGo(x);top();mjSay("Joue la touche allumée sur ton piano, puis touche le bouton vert.",.9)}
+    else if(c==="home"){pnHalt();PN=null;pfFs(false);ecAwake(false);smView="home";top()}
+    else if(c==="list"){pnHalt();PN=null;pfFs(false);top()}
+    else if(c==="go"){pnHalt();pnGo(x);pfFs(true);top();pfPoseSay()}
     else if(c==="free"){pnHalt();PN={id:"free",lo:60,k:null};top()}
     else if(c==="oct"){PN.lo=Math.max(PN_S().first-pn12(PN_S().first),Math.min(PN.lo+12*x,pnEndK()));PN.k=null;pnDraw()}
     // Parents
@@ -4503,19 +4614,27 @@ document.addEventListener("click",async e=>{
     else if(c==="pub"){const s=pnSong(x);await db(sb.from("piano_songs").update({published:!s.published,updated_at:now()}).eq("id",s.id));s.published=!s.published;toast(s.published?"👧 Visible sur sa tablette":"📝 Remis en brouillon");openT.add("pnset");render();load()}
     else if(c==="del"){const s=pnSong(x);if(s&&confirm(`Supprimer « ${s.title} » ?`)){await db(sb.from("piano_songs").delete().eq("id",s.id));toast("Supprimé");load()}}
     else if(!PN||!pnSong(PN.id))return;
+    else if(c==="full"){pnHalt();ecStop();PF=null;PN.v="full";PN.md=PN.md||"wait";PN.sc=PN.sc||"l";pfFs(true);top();pfPoseSay()}
+    else if(c==="pfgo"){ecStop();pfGo();pnDraw()}
+    else if(c==="pftap"){if(PF&&PF.st==="wait"&&!e.target.closest(".pf-o"))pfPass()}
+    else if(c==="pfpa"){pnHalt();pnDraw()}
+    else if(c==="pfre"){pnHalt();pfInit(true);pnDraw()}
+    else if(c==="md"){const k=PF&&PF.st==="pose";pnHalt();PN.md=x;pfInit(!k);pnDraw()}
+    else if(c==="fln"){pnHalt();ecStop();if(x==="all"){PN.sc="all"}else{PN.sc="l";PN.l=+x}PF=null;pnDraw();pfPoseSay()}
+    else if(c==="fok"){const s=pnSong(PN.id),ok=[...new Set([...pnOk(pnOid(s)),PN.l])];pnOkSet(pnOid(s),ok);const k=pnNextL();PF=null;if(k<0)PN.sc="all";pnDraw();mjSay(k<0?"Tu connais toutes les lignes ! Maintenant, toute la chanson.":"Bravo ! Ligne suivante.",.95)}
     else if(c==="play")pnListen();
     else if(c==="stop"){pnHalt();pnZero();pnDraw()}
-    else if(c==="hd"){pnHalt();ecStop();PN.h=x;if(PN.v==="line")pnNextL();else{PN.l=0;pnZero()}pnDraw()}
-    else if(c==="slow"){PN.slow=!PN.slow;if(PN.play)pnListen();else pnDraw()}
+    else if(c==="hd"){pnHalt();ecStop();PN.h=x;PF=null;if(PN.v==="full"){pnDraw();pfPoseSay();return}if(PN.v==="line")pnNextL();else{PN.l=0;pnZero()}pnDraw()}
+    else if(c==="slow"){PN.slow=!PN.slow;if(PN.play&&PN.v!=="full")pnListen();else pnDraw()}
     else if(c==="loop"){PN.loop=!PN.loop;pnDraw()}
-    else if(c==="all"){pnHalt();PN.v="all";PN.l=0;pnZero();top()}
+    else if(c==="all"){pnHalt();pfFs(false);PN.v="all";PN.l=0;pnZero();top()}
     else if(c==="lines"){pnHalt();PN.v="line";pnNextL();top()}
     else if(c==="ln"){pnHalt();PN.l=+x;pnZero();pnDraw()}
     else if(c==="at"){pnHalt();ecStop();const s=pnSong(PN.id),q=pnH(s.notes[+x][+y],pnHd(s));PN.l=+x;PN.i=+y;PN.hit=[];pnBeep(q[0],.8);pnBeep(q[2],.8);pnDraw()}
     else if(c==="nx"){ecStop();pnStep()}
     else if(c==="re"){pnZero();pnDraw()}
     else if(c==="ok"){const s=pnSong(PN.id),ok=[...new Set([...pnOk(pnOid(s)),PN.l])];pnOkSet(pnOid(s),ok);const k=pnNextL();if(k<0){PN.v="all";top();mjSay("Tu connais toutes les lignes ! Maintenant, joue toute la chanson.",.9)}else{pnDraw();mjSay("Bravo ! Ligne suivante.",.95)}}
-    else if(c==="ask"){pnHalt();PN.v="ask";top()}
+    else if(c==="ask"){pnHalt();pfFs(false);PN.v="ask";top()}
     else if(c==="fin"){b.disabled=true;await pnEnd(m,+x)}
   }catch(_){}
 });
